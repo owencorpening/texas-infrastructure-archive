@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "name": "colorado_river_dams",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Austin Dam (1893-1900)",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1893,
+        "collapse_year": 1900,
+        "notes": "The original Austin Dam failed catastrophically and was later replaced by the Tom Miller Dam site."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-97.7806, 30.2975]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tom Miller Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1940,
+        "operator": "LCRA",
+        "notes": "Placed at the same general river crossing as the earlier Austin Dam."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-97.7806, 30.2975]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mansfield Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1941,
+        "impoundment": "Lake Travis",
+        "operator": "LCRA",
+        "notes": "Forms the upstream reservoir system west of Austin."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-97.9056, 30.3886]
+      }
+    }
+  ]
+}

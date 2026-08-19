@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "name": "1839_austin_trails",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Road to Pilot Knob",
+        "feature_type": "historic_trail",
+        "era": "Republic of Texas",
+        "map_source": "City of Austin and Vicinity (1839)",
+        "historical_alignment": "Approximate alignment with present-day Riverside Dr and Burleson Rd corridor",
+        "notes": "Approximate line digitized from the Sandusky map as a planning-grade route."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-97.7431, 30.2672],
+          [-97.7268, 30.2454],
+          [-97.7039, 30.2155],
+          [-97.6800, 30.1600]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Road to Nashville",
+        "feature_type": "historic_trail",
+        "era": "Republic of Texas",
+        "map_source": "City of Austin and Vicinity (1839)",
+        "historical_context": "Townsite departure route heading northeast toward the Manor and Brazos River corridor",
+        "notes": "Approximate line digitized from the Sandusky map as a planning-grade route."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-97.7200, 30.2850],
+          [-97.7065, 30.2965],
+          [-97.6890, 30.3085],
+          [-97.6700, 30.3200]
+        ]
+      }
+    }
+  ]
+}
