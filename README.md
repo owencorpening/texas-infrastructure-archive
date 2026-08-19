@@ -19,6 +19,8 @@ This repository preserves historical Texas civil infrastructure materials, with 
 
 - [Map JPG Gallery](assets/maps/index.md)
 - [Map metadata index](docs/maps/index.md)
+- [GeoJSON data README](data/geojson/README.md)
+- [Outputs README](outputs/README.md)
 
 ## Purpose
 
