@@ -15,6 +15,11 @@ This repository preserves historical Texas civil infrastructure materials, with 
 
 - `assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg` - 1839 map of City of Austin and Vicinity attributed to W. H. Sandusky
 
+## Browse
+
+- [Map JPG Gallery](assets/maps/index.md)
+- [Map metadata index](docs/maps/index.md)
+
 ## Purpose
 
 The archive is organized to keep source media, metadata, and derived data together so future research can trace every asset back to its provenance.
