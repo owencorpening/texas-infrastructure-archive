@@ -1,0 +1,14 @@
+{
+  "title": "Map of Texas",
+  "year": 1841,
+  "cartographer": "John Arrowsmith",
+  "source_url": "https://texashistory.unt.edu/ark:/67531/metapth493577/",
+  "key_features": [
+    "towns",
+    "roads",
+    "water bodies",
+    "Galveston Bay inset",
+    "western U.S. inset"
+  ],
+  "notes": "Atlas-style map with Texas and adjacent areas."
+}

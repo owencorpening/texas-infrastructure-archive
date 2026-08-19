@@ -1,0 +1,16 @@
+{
+  "title": "Map of the State of Texas from the Lastest Authorities",
+  "year": 1856,
+  "cartographer": "J. H. Young",
+  "source_url": "https://texashistory.unt.edu/ark:/67531/metapth50234/",
+  "key_features": [
+    "counties",
+    "cities",
+    "roads",
+    "bodies of water",
+    "geographic features",
+    "Galveston Bay inset",
+    "population notes"
+  ],
+  "notes": "Title spelling in the source record uses 'Lastest'."
+}

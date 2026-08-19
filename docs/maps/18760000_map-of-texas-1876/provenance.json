@@ -1,0 +1,20 @@
+{
+  "title": "Map of Texas - 1876",
+  "year": 1876,
+  "cartographers": [
+    "L. C. Woodruff",
+    "L. Sitgreaves"
+  ],
+  "source_url": "https://texashistory.unt.edu/ark:/67531/metapth493490/",
+  "key_features": [
+    "towns",
+    "roads",
+    "railroads",
+    "county lines",
+    "bodies of water",
+    "geologic features",
+    "West Texas inset",
+    "Mexico inset"
+  ],
+  "notes": "Published by Rand McNally and Company."
+}

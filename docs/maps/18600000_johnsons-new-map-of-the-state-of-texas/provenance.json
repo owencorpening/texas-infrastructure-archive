@@ -1,0 +1,18 @@
+{
+  "title": "Johnson's new map of the state of Texas",
+  "year": 1860,
+  "cartographer": "Johnson & Browning",
+  "source_url": "https://texashistory.unt.edu/ark:/67531/metapth20774/",
+  "key_features": [
+    "counties",
+    "cities",
+    "rivers",
+    "creeks",
+    "roads",
+    "railroads",
+    "topographical features",
+    "Galveston Bay inset",
+    "northern Texas inset"
+  ],
+  "notes": "Source record gives an approximate 1860s date."
+}

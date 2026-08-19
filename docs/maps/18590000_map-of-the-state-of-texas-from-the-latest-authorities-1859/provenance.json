@@ -1,0 +1,15 @@
+{
+  "title": "Map of the State of Texas from the Latest Authorities",
+  "year": 1859,
+  "cartographer": "J. H. Young",
+  "source_url": "https://texashistory.unt.edu/ark:/67531/metapth50224/",
+  "key_features": [
+    "counties",
+    "cities",
+    "major roads",
+    "bodies of water",
+    "geographic features",
+    "rail lines"
+  ],
+  "notes": "Later edition with rail infrastructure emphasized."
+}
