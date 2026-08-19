@@ -2,6 +2,8 @@
 
 Quick view of the current map assets in the archive.
 
+For the thumbnail gallery of the actual JPGs, see [assets/maps/index.md](../../assets/maps/index.md).
+
 ## 1830s
 
 - [1839 Austin and Vicinity](18390000_austin_sandusky_city-and-vicinity/) - [JPG](../../assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg)
