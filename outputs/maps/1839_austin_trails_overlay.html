@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_35bbf20651970c6acbe655f7e6de185d {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 10px; left: 60px; z-index: 9999;
+                background: white; padding: 8px 14px; border-radius: 6px;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.3); font-family: sans-serif;">
+      <b>1839 Republic-Era Trails, Austin & Vicinity</b><br>
+      <span style="font-size: 11px; color: #666;">Texas Infrastructure Archive — data/geojson/</span>
+    </div>
+    
+    
+            <div class="folium-map" id="map_35bbf20651970c6acbe655f7e6de185d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_35bbf20651970c6acbe655f7e6de185d = L.map(
+                "map_35bbf20651970c6acbe655f7e6de185d",
+                {
+                    center: [30.3, -97.8],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ecc144d76207d065d102db6d407e1bdd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ecc144d76207d065d102db6d407e1bdd.addTo(map_35bbf20651970c6acbe655f7e6de185d);
+        
+    
+            var feature_group_ef5d954399365995343149c5961eccff = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_7fd9a581bfe4855a0d1f796ca94090b8 = L.polyline(
+                [[30.2672, -97.7431], [30.2454, -97.7268], [30.2155, -97.7039], [30.16, -97.68]],
+                {"bubblingMouseEvents": true, "color": "#8a5a2b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8a5a2b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_ef5d954399365995343149c5961eccff);
+        
+    
+        var popup_f8914c341f2c92637cc98d044ceeb4c5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_08796ca1dd478237673f12650d38fd1c = $(`<div id="html_08796ca1dd478237673f12650d38fd1c" style="width: 100.0%; height: 100.0%;"><b>Road to Pilot Knob</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Modern alignment: Approximate alignment with present-day Riverside Dr and Burleson Rd corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
+                popup_f8914c341f2c92637cc98d044ceeb4c5.setContent(html_08796ca1dd478237673f12650d38fd1c);
+            
+        
+
+        poly_line_7fd9a581bfe4855a0d1f796ca94090b8.bindPopup(popup_f8914c341f2c92637cc98d044ceeb4c5)
+        ;
+
+        
+    
+    
+            var poly_line_170938018f4dc7287065a1f44396edf9 = L.polyline(
+                [[30.285, -97.72], [30.2965, -97.7065], [30.3085, -97.689], [30.32, -97.67]],
+                {"bubblingMouseEvents": true, "color": "#8a5a2b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8a5a2b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_ef5d954399365995343149c5961eccff);
+        
+    
+        var popup_72d51a3c15fab11b296e83438b24eaab = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a10c439f393e9cae27b31361cd8a9d05 = $(`<div id="html_a10c439f393e9cae27b31361cd8a9d05" style="width: 100.0%; height: 100.0%;"><b>Road to Nashville</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Context: Townsite departure route heading northeast toward the Manor and Brazos River corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
+                popup_72d51a3c15fab11b296e83438b24eaab.setContent(html_a10c439f393e9cae27b31361cd8a9d05);
+            
+        
+
+        poly_line_170938018f4dc7287065a1f44396edf9.bindPopup(popup_72d51a3c15fab11b296e83438b24eaab)
+        ;
+
+        
+    
+    
+            feature_group_ef5d954399365995343149c5961eccff.addTo(map_35bbf20651970c6acbe655f7e6de185d);
+        
+    
+            var layer_control_8a8a5399e6e2cdce55cd164142ca9f30_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_ecc144d76207d065d102db6d407e1bdd,
+                },
+                overlays :  {
+                    "1839 trail alignments (Republic era)" : feature_group_ef5d954399365995343149c5961eccff,
+                },
+            };
+            let layer_control_8a8a5399e6e2cdce55cd164142ca9f30 = L.control.layers(
+                layer_control_8a8a5399e6e2cdce55cd164142ca9f30_layers.base_layers,
+                layer_control_8a8a5399e6e2cdce55cd164142ca9f30_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_35bbf20651970c6acbe655f7e6de185d);
+
+        
+</script>
+</html>

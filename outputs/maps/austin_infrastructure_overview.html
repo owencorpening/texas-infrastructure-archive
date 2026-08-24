@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b46e348f39610b8019008d18c92ca055 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 10px; left: 60px; z-index: 9999;
+                background: white; padding: 8px 14px; border-radius: 6px;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.3); font-family: sans-serif;">
+      <b>Austin-Area Historical Infrastructure Overview</b><br>
+      <span style="font-size: 11px; color: #666;">Texas Infrastructure Archive — data/geojson/</span>
+    </div>
+    
+    
+            <div class="folium-map" id="map_b46e348f39610b8019008d18c92ca055" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b46e348f39610b8019008d18c92ca055 = L.map(
+                "map_b46e348f39610b8019008d18c92ca055",
+                {
+                    center: [30.3, -97.8],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b0f20040e844150f81a1b503294d4046 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b0f20040e844150f81a1b503294d4046.addTo(map_b46e348f39610b8019008d18c92ca055);
+        
+    
+            var feature_group_579f9d1237f48e1c4a958f4271e26378 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_532a0c3522491966f3779ac869527df0 = L.polyline(
+                [[30.2672, -97.7431], [30.2454, -97.7268], [30.2155, -97.7039], [30.16, -97.68]],
+                {"bubblingMouseEvents": true, "color": "#8a5a2b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8a5a2b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_579f9d1237f48e1c4a958f4271e26378);
+        
+    
+        var popup_762630a32b3e4e914a07bffe2cc910a8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a171c8db5de1cc1b4addb4eeea93b567 = $(`<div id="html_a171c8db5de1cc1b4addb4eeea93b567" style="width: 100.0%; height: 100.0%;"><b>Road to Pilot Knob</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Modern alignment: Approximate alignment with present-day Riverside Dr and Burleson Rd corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
+                popup_762630a32b3e4e914a07bffe2cc910a8.setContent(html_a171c8db5de1cc1b4addb4eeea93b567);
+            
+        
+
+        poly_line_532a0c3522491966f3779ac869527df0.bindPopup(popup_762630a32b3e4e914a07bffe2cc910a8)
+        ;
+
+        
+    
+    
+            var poly_line_eb441f8154c12bf3b36130a97170fcf2 = L.polyline(
+                [[30.285, -97.72], [30.2965, -97.7065], [30.3085, -97.689], [30.32, -97.67]],
+                {"bubblingMouseEvents": true, "color": "#8a5a2b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8a5a2b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_579f9d1237f48e1c4a958f4271e26378);
+        
+    
+        var popup_2f7d68df64f722c5a1188c42046102e2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d13aa8e88c0af55bed35a4b1c9e4620f = $(`<div id="html_d13aa8e88c0af55bed35a4b1c9e4620f" style="width: 100.0%; height: 100.0%;"><b>Road to Nashville</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Context: Townsite departure route heading northeast toward the Manor and Brazos River corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
+                popup_2f7d68df64f722c5a1188c42046102e2.setContent(html_d13aa8e88c0af55bed35a4b1c9e4620f);
+            
+        
+
+        poly_line_eb441f8154c12bf3b36130a97170fcf2.bindPopup(popup_2f7d68df64f722c5a1188c42046102e2)
+        ;
+
+        
+    
+    
+            feature_group_579f9d1237f48e1c4a958f4271e26378.addTo(map_b46e348f39610b8019008d18c92ca055);
+        
+    
+            var feature_group_58f842cd45548311b0f1f604f94b7553 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_2ee08bc05f50f36c319bf5892579c75d = L.circleMarker(
+                [30.2975, -97.7806],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b23a48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_58f842cd45548311b0f1f604f94b7553);
+        
+    
+        var popup_4062fc364329b5a0eb9f483dc44e834f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bd641eba630156a1d88f55b96ca7dc59 = $(`<div id="html_bd641eba630156a1d88f55b96ca7dc59" style="width: 100.0%; height: 100.0%;"><b>Austin Dam (1893-1900)</b><br>Construction year: 1893<br>Collapse year: 1900<br><i>The original Austin Dam failed catastrophically and was later replaced by the Tom Miller Dam site.</i></div>`)[0];
+                popup_4062fc364329b5a0eb9f483dc44e834f.setContent(html_bd641eba630156a1d88f55b96ca7dc59);
+            
+        
+
+        circle_marker_2ee08bc05f50f36c319bf5892579c75d.bindPopup(popup_4062fc364329b5a0eb9f483dc44e834f)
+        ;
+
+        
+    
+    
+            var circle_marker_a6ba59a9f15b1e92982d60ca65777ee8 = L.circleMarker(
+                [30.2975, -97.7806],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f6f4f", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_58f842cd45548311b0f1f604f94b7553);
+        
+    
+        var popup_97046758fe4a4fc4996faa34b6fe5250 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ab969b69eb250aa82bb433324c187d89 = $(`<div id="html_ab969b69eb250aa82bb433324c187d89" style="width: 100.0%; height: 100.0%;"><b>Tom Miller Dam</b><br>Construction year: 1940<br>Operator: LCRA<br><i>Placed at the same general river crossing as the earlier Austin Dam.</i></div>`)[0];
+                popup_97046758fe4a4fc4996faa34b6fe5250.setContent(html_ab969b69eb250aa82bb433324c187d89);
+            
+        
+
+        circle_marker_a6ba59a9f15b1e92982d60ca65777ee8.bindPopup(popup_97046758fe4a4fc4996faa34b6fe5250)
+        ;
+
+        
+    
+    
+            var circle_marker_33c7b4514553c336d066bc214b132df9 = L.circleMarker(
+                [30.3886, -97.9056],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c5f8a", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_58f842cd45548311b0f1f604f94b7553);
+        
+    
+        var popup_adba338fb319905fc642818365627b93 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c5b5f0b654774c9083cad1eeefbe5f97 = $(`<div id="html_c5b5f0b654774c9083cad1eeefbe5f97" style="width: 100.0%; height: 100.0%;"><b>Mansfield Dam</b><br>Construction year: 1941<br>Operator: LCRA<br>Impoundment: Lake Travis<br><i>Forms the upstream reservoir system west of Austin.</i></div>`)[0];
+                popup_adba338fb319905fc642818365627b93.setContent(html_c5b5f0b654774c9083cad1eeefbe5f97);
+            
+        
+
+        circle_marker_33c7b4514553c336d066bc214b132df9.bindPopup(popup_adba338fb319905fc642818365627b93)
+        ;
+
+        
+    
+    
+            feature_group_58f842cd45548311b0f1f604f94b7553.addTo(map_b46e348f39610b8019008d18c92ca055);
+        
+    
+            var layer_control_f17b446373329e65e63cf9b5aef2aa33_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_b0f20040e844150f81a1b503294d4046,
+                },
+                overlays :  {
+                    "1839 trail alignments (Republic era)" : feature_group_579f9d1237f48e1c4a958f4271e26378,
+                    "Colorado River dams" : feature_group_58f842cd45548311b0f1f604f94b7553,
+                },
+            };
+            let layer_control_f17b446373329e65e63cf9b5aef2aa33 = L.control.layers(
+                layer_control_f17b446373329e65e63cf9b5aef2aa33_layers.base_layers,
+                layer_control_f17b446373329e65e63cf9b5aef2aa33_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_b46e348f39610b8019008d18c92ca055);
+
+        
+</script>
+</html>
