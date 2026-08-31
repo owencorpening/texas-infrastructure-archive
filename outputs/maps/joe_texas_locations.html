@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d8f1f578327bf7eb12d0c3cc7add2899 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 10px; left: 60px; z-index: 9999;
+                background: white; padding: 8px 14px; border-radius: 6px;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.3); font-family: sans-serif;">
+      <b>Joe's Texas — Locations of Interest</b><br>
+      <span style="font-size: 11px; color: #666;">Owen's genealogy/oral-history project — data/geojson/joe_texas_locations.geojson</span>
+    </div>
+    
+    
+            <div class="folium-map" id="map_d8f1f578327bf7eb12d0c3cc7add2899" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d8f1f578327bf7eb12d0c3cc7add2899 = L.map(
+                "map_d8f1f578327bf7eb12d0c3cc7add2899",
+                {
+                    center: [31.0, -99.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7f307e946c498f47411793d3ac9bc0c5 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7f307e946c498f47411793d3ac9bc0c5.addTo(map_d8f1f578327bf7eb12d0c3cc7add2899);
+        
+    
+            var feature_group_6a002b52be6e791fe91046ff4c234948 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_dc8fec51a5a520dfe524d2c31b4f1200 = L.circleMarker(
+                [30.1741, -97.5959],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8a5a2b", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6a002b52be6e791fe91046ff4c234948);
+        
+    
+        var popup_e18bab45c4740418f30761b8a019c14d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_73944f1729dc1942cf28c227c08dcc55 = $(`<div id="html_73944f1729dc1942cf28c227c08dcc55" style="width: 100.0%; height: 100.0%;"><b>Garfield, TX</b><br>Category: Family origin<br>Birthplace; Joe's parents (Margaret and Joe's father) lived here and all their children were born here</div>`)[0];
+                popup_e18bab45c4740418f30761b8a019c14d.setContent(html_73944f1729dc1942cf28c227c08dcc55);
+            
+        
+
+        circle_marker_dc8fec51a5a520dfe524d2c31b4f1200.bindPopup(popup_e18bab45c4740418f30761b8a019c14d)
+        ;
+
+        
+    
+    
+            var circle_marker_a1d59bf5d68e4977501b3f93fd447ae3 = L.circleMarker(
+                [29.9236, -97.2934],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8a5a2b", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6a002b52be6e791fe91046ff4c234948);
+        
+    
+        var popup_60dc2c8070f5714aec0b8b4da47b7629 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5a43b0637380e56f975a42415e0635f8 = $(`<div id="html_5a43b0637380e56f975a42415e0635f8" style="width: 100.0%; height: 100.0%;"><b>Rosanky, TX</b><br>Category: Family origin<br>Paternal grandfather (Meuer) owned 400 acres of land here</div>`)[0];
+                popup_60dc2c8070f5714aec0b8b4da47b7629.setContent(html_5a43b0637380e56f975a42415e0635f8);
+            
+        
+
+        circle_marker_a1d59bf5d68e4977501b3f93fd447ae3.bindPopup(popup_60dc2c8070f5714aec0b8b4da47b7629)
+        ;
+
+        
+    
+    
+            var circle_marker_a38a5cdedbadafa217070b7c6e681cdd = L.circleMarker(
+                [30.2752, -98.872],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8a5a2b", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6a002b52be6e791fe91046ff4c234948);
+        
+    
+        var popup_61c0ea083251fccfd1fa80a2b34f1210 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ad8061b3544077d48baa77a29439dd96 = $(`<div id="html_ad8061b3544077d48baa77a29439dd96" style="width: 100.0%; height: 100.0%;"><b>Fredericksburg, TX</b><br>Category: Family origin<br>Paternal grandfather settled here after immigrating from Germany through Galveston; fought in the Civil War and rounded up longhorns</div>`)[0];
+                popup_61c0ea083251fccfd1fa80a2b34f1210.setContent(html_ad8061b3544077d48baa77a29439dd96);
+            
+        
+
+        circle_marker_a38a5cdedbadafa217070b7c6e681cdd.bindPopup(popup_61c0ea083251fccfd1fa80a2b34f1210)
+        ;
+
+        
+    
+    
+            var circle_marker_4180a288737eb8dab3ecf5e13c01519d = L.circleMarker(
+                [29.3013, -94.7977],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8a5a2b", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6a002b52be6e791fe91046ff4c234948);
+        
+    
+        var popup_25bd345ca0d9586775b5d551f37e185e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cff59dde365921c78b44d344079aefe1 = $(`<div id="html_cff59dde365921c78b44d344079aefe1" style="width: 100.0%; height: 100.0%;"><b>Galveston, TX</b><br>Category: Family origin<br>Port of entry for paternal grandfather's immigration from Germany, before moving up to Fredericksburg</div>`)[0];
+                popup_25bd345ca0d9586775b5d551f37e185e.setContent(html_cff59dde365921c78b44d344079aefe1);
+            
+        
+
+        circle_marker_4180a288737eb8dab3ecf5e13c01519d.bindPopup(popup_25bd345ca0d9586775b5d551f37e185e)
+        ;
+
+        
+    
+    
+            var circle_marker_4bb11e9088d2ad2d797ddc1b989e78c4 = L.circleMarker(
+                [30.261, -97.708],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8a5a2b", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6a002b52be6e791fe91046ff4c234948);
+        
+    
+        var popup_f5001cc69bc978e8e6cb6b69efb792b9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6892308d4a321cb65e0087dd2571e970 = $(`<div id="html_6892308d4a321cb65e0087dd2571e970" style="width: 100.0%; height: 100.0%;"><b>Govalle (Austin), TX</b><br>Category: Family origin<br>Paternal grandmother's home community</div>`)[0];
+                popup_f5001cc69bc978e8e6cb6b69efb792b9.setContent(html_6892308d4a321cb65e0087dd2571e970);
+            
+        
+
+        circle_marker_4bb11e9088d2ad2d797ddc1b989e78c4.bindPopup(popup_f5001cc69bc978e8e6cb6b69efb792b9)
+        ;
+
+        
+    
+    
+            var circle_marker_dacfa2c1a746d64be5ec4e70f9496db1 = L.circleMarker(
+                [30.24, -97.6875],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8a5a2b", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6a002b52be6e791fe91046ff4c234948);
+        
+    
+        var popup_0e7f154c5be7b84e4681e6794e7671e0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9d1993261a3922effa489cf24f175900 = $(`<div id="html_9d1993261a3922effa489cf24f175900" style="width: 100.0%; height: 100.0%;"><b>Boggy Creek Farms area (Austin), TX</b><br>Category: Family origin<br>Maternal grandparents bought this farm; the family moved here in 1902</div>`)[0];
+                popup_0e7f154c5be7b84e4681e6794e7671e0.setContent(html_9d1993261a3922effa489cf24f175900);
+            
+        
+
+        circle_marker_dacfa2c1a746d64be5ec4e70f9496db1.bindPopup(popup_0e7f154c5be7b84e4681e6794e7671e0)
+        ;
+
+        
+    
+    
+            feature_group_6a002b52be6e791fe91046ff4c234948.addTo(map_d8f1f578327bf7eb12d0c3cc7add2899);
+        
+    
+            var feature_group_d7a8dc6c9eeb9f576b270a4dc7dd3394 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_819d7a6230452f5967d93c1f6bfd18ed = L.circleMarker(
+                [30.19, -97.7],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f6f4f", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_d7a8dc6c9eeb9f576b270a4dc7dd3394);
+        
+    
+        var popup_44d22f9be5e5c42cf45c7aa49b85704a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c99431f4f233b6508407f63ba0c4978e = $(`<div id="html_c99431f4f233b6508407f63ba0c4978e" style="width: 100.0%; height: 100.0%;"><b>Burleson Road (Austin), TX</b><br>Category: Extended family<br>Aunt Minnie and her husband Bruno raised white leghorn chickens near here; Minnie delivered eggs by Model T</div>`)[0];
+                popup_44d22f9be5e5c42cf45c7aa49b85704a.setContent(html_c99431f4f233b6508407f63ba0c4978e);
+            
+        
+
+        circle_marker_819d7a6230452f5967d93c1f6bfd18ed.bindPopup(popup_44d22f9be5e5c42cf45c7aa49b85704a)
+        ;
+
+        
+    
+    
+            var circle_marker_7ebbf5b97730d807f1588336562e5496 = L.circleMarker(
+                [31.8046, -97.091],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f6f4f", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_d7a8dc6c9eeb9f576b270a4dc7dd3394);
+        
+    
+        var popup_3a100cda78462d26b838d6fe31e49d35 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_acb20b6dbf005a64dd80f9ac4e8a547c = $(`<div id="html_acb20b6dbf005a64dd80f9ac4e8a547c" style="width: 100.0%; height: 100.0%;"><b>West, TX</b><br>Category: Extended family<br>Brother Vinson (Korean War veteran, stationed in Alaska) lived here</div>`)[0];
+                popup_3a100cda78462d26b838d6fe31e49d35.setContent(html_acb20b6dbf005a64dd80f9ac4e8a547c);
+            
+        
+
+        circle_marker_7ebbf5b97730d807f1588336562e5496.bindPopup(popup_3a100cda78462d26b838d6fe31e49d35)
+        ;
+
+        
+    
+    
+            feature_group_d7a8dc6c9eeb9f576b270a4dc7dd3394.addTo(map_d8f1f578327bf7eb12d0c3cc7add2899);
+        
+    
+            var feature_group_01179ea0ebfcda4d22ae0de117315a93 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c56bf2acb170f48da55b9c40cb800aaf = L.circleMarker(
+                [30.1975, -97.6664],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c5f8a", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_01179ea0ebfcda4d22ae0de117315a93);
+        
+    
+        var popup_1f3127ee769fc5f1eb966de660f1120a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_02716e1c01be7153812d18f37c4399af = $(`<div id="html_02716e1c01be7153812d18f37c4399af" style="width: 100.0%; height: 100.0%;"><b>Bergstrom Air Force Base (Austin), TX</b><br>Category: Work<br>Joe worked on the construction beginning of this base as a teenager, around the time he left the family farm near Pearl Harbor</div>`)[0];
+                popup_1f3127ee769fc5f1eb966de660f1120a.setContent(html_02716e1c01be7153812d18f37c4399af);
+            
+        
+
+        circle_marker_c56bf2acb170f48da55b9c40cb800aaf.bindPopup(popup_1f3127ee769fc5f1eb966de660f1120a)
+        ;
+
+        
+    
+    
+            var circle_marker_175ff94e70fb055c70031d8fd81cb7b1 = L.circleMarker(
+                [32.7692, -97.4403],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c5f8a", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_01179ea0ebfcda4d22ae0de117315a93);
+        
+    
+        var popup_4b129a873863e14ce60c0627c3af2ead = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_afe1bd415181302b771c6244d0fff2e7 = $(`<div id="html_afe1bd415181302b771c6244d0fff2e7" style="width: 100.0%; height: 100.0%;"><b>Fort Worth, TX</b><br>Category: Work<br>Hauled gravel at a naval base here after Bergstrom, alongside his older brother Herman</div>`)[0];
+                popup_4b129a873863e14ce60c0627c3af2ead.setContent(html_afe1bd415181302b771c6244d0fff2e7);
+            
+        
+
+        circle_marker_175ff94e70fb055c70031d8fd81cb7b1.bindPopup(popup_4b129a873863e14ce60c0627c3af2ead)
+        ;
+
+        
+    
+    
+            var circle_marker_ea463ebdbf0e840e02ae254ce9d4b311 = L.circleMarker(
+                [33.6357, -97.1339],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c5f8a", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_01179ea0ebfcda4d22ae0de117315a93);
+        
+    
+        var popup_491cd24e9815c9eff6996ad6404aca45 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_34c66ce87b5131b601630c5e3d77f927 = $(`<div id="html_34c66ce87b5131b601630c5e3d77f927" style="width: 100.0%; height: 100.0%;"><b>Gainesville, TX</b><br>Category: Work<br>Hauled gravel here, alongside his older brother Herman</div>`)[0];
+                popup_491cd24e9815c9eff6996ad6404aca45.setContent(html_34c66ce87b5131b601630c5e3d77f927);
+            
+        
+
+        circle_marker_ea463ebdbf0e840e02ae254ce9d4b311.bindPopup(popup_491cd24e9815c9eff6996ad6404aca45)
+        ;
+
+        
+    
+    
+            feature_group_01179ea0ebfcda4d22ae0de117315a93.addTo(map_d8f1f578327bf7eb12d0c3cc7add2899);
+        
+    
+            var layer_control_0a386e932b3395a6c2e8f647de759bc8_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_7f307e946c498f47411793d3ac9bc0c5,
+                },
+                overlays :  {
+                    "Family origin" : feature_group_6a002b52be6e791fe91046ff4c234948,
+                    "Extended family" : feature_group_d7a8dc6c9eeb9f576b270a4dc7dd3394,
+                    "Work" : feature_group_01179ea0ebfcda4d22ae0de117315a93,
+                },
+            };
+            let layer_control_0a386e932b3395a6c2e8f647de759bc8 = L.control.layers(
+                layer_control_0a386e932b3395a6c2e8f647de759bc8_layers.base_layers,
+                layer_control_0a386e932b3395a6c2e8f647de759bc8_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_d8f1f578327bf7eb12d0c3cc7add2899);
+
+        
+</script>
+</html>

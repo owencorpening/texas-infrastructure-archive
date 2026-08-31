@@ -1,0 +1,116 @@
+{
+  "type": "FeatureCollection",
+  "name": "joe_texas_locations",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Garfield, TX",
+        "category": "origin",
+        "note": "Birthplace; Joe's parents (Margaret and Joe's father) lived here and all their children were born here",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.5959, 30.1741] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rosanky, TX",
+        "category": "origin",
+        "note": "Paternal grandfather (Meuer) owned 400 acres of land here",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.2934, 29.9236] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fredericksburg, TX",
+        "category": "origin",
+        "note": "Paternal grandfather settled here after immigrating from Germany through Galveston; fought in the Civil War and rounded up longhorns",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-98.8720, 30.2752] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Galveston, TX",
+        "category": "origin",
+        "note": "Port of entry for paternal grandfather's immigration from Germany, before moving up to Fredericksburg",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-94.7977, 29.3013] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Govalle (Austin), TX",
+        "category": "origin",
+        "note": "Paternal grandmother's home community",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.7080, 30.2610] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Boggy Creek Farms area (Austin), TX",
+        "category": "origin",
+        "note": "Maternal grandparents bought this farm; the family moved here in 1902",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.6875, 30.2400] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Burleson Road (Austin), TX",
+        "category": "extended-family",
+        "note": "Aunt Minnie and her husband Bruno raised white leghorn chickens near here; Minnie delivered eggs by Model T",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.7000, 30.1900] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bergstrom Air Force Base (Austin), TX",
+        "category": "work",
+        "note": "Joe worked on the construction beginning of this base as a teenager, around the time he left the family farm near Pearl Harbor",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.6664, 30.1975] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fort Worth, TX",
+        "category": "work",
+        "note": "Hauled gravel at a naval base here after Bergstrom, alongside his older brother Herman",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.4403, 32.7692] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gainesville, TX",
+        "category": "work",
+        "note": "Hauled gravel here, alongside his older brother Herman",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.1339, 33.6357] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West, TX",
+        "category": "extended-family",
+        "note": "Brother Vinson (Korean War veteran, stationed in Alaska) lived here",
+        "source": "Oral history, Owen's genealogy interviews with Joe"
+      },
+      "geometry": { "type": "Point", "coordinates": [-97.0910, 31.8046] }
+    }
+  ]
+}
