@@ -277,8 +277,7 @@ def build_dams_map():
         tl_ax.scatter([y], [0], s=55, color=DAM_ERA_COLORS.get(y, "#555555"), zorder=2, edgecolor="white")
         tl_ax.annotate(str(y), (y, 0), xytext=(0, 9 if up else -13), textcoords="offset points",
                         ha="center", fontsize=6.5, va="bottom" if up else "top")
-    if pd.notna(dams.iloc[0].get("collapse_year")):
-        cy = int(dams.iloc[0]["collapse_year"])
+    for cy in sorted({int(y) for y in dams.get("collapse_year", pd.Series(dtype=float)).dropna()}):
         tl_ax.scatter([cy], [0], s=35, marker="x", color="#b23a48", zorder=2)
         tl_ax.annotate(f"{cy} failure", (cy, 0), xytext=(-2, -13), textcoords="offset points",
                         ha="right", fontsize=6, color="#b23a48", va="top")
@@ -357,12 +356,13 @@ def build_overview_map():
         Line2D([0], [0], color="#c2c2c2", lw=1.3, linestyle=(0, (5, 2)), label="Modern road corridor (schematic)"),
         Line2D([0], [0], color="#7fb3d5", lw=6, alpha=0.5, label="Colorado River / lakes (schematic)"),
     ]
-    ax.legend(handles=legend_elems, loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9)
+    # A second ax.legend() replaces the first, so the first is added back by hand.
+    main_legend = ax.legend(handles=legend_elems, loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9)
 
     dam_legend = [plt.Line2D([0], [0], marker="s", color="none", markerfacecolor=c, markersize=8, label=f"{yr}")
                   for yr, c in DAM_ERA_COLORS.items()]
-    leg2 = ax.legend(handles=dam_legend, title="Dam year", loc="lower right", fontsize=7, title_fontsize=7.5, frameon=True, framealpha=0.9)
-    ax.add_artist(leg2)
+    ax.legend(handles=dam_legend, title="Dam year", loc="lower right", fontsize=7, title_fontsize=7.5, frameon=True, framealpha=0.9)
+    ax.add_artist(main_legend)
 
     add_scalebar_and_north(ax, gpd.GeoDataFrame(geometry=list(trails.geometry) + list(dams.geometry), crs=UTM14N))
     footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, data/geojson/colorado_river_dams.geojson. " + GENERATED_NOTE)

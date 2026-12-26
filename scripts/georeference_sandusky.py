@@ -17,8 +17,9 @@ from pathlib import Path
 from osgeo import gdal
 
 
-SOURCE_DEFAULT = Path("/home/owen/dev/texas-infrastructure-archive/assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg")
-OUTPUT_DEFAULT = Path("/home/owen/dev/texas-infrastructure-archive/outputs/georeferenced/18390000_austin_sandusky_city-and-vicinity_georef.tif")
+REPO = Path(__file__).resolve().parent.parent
+SOURCE_DEFAULT = REPO / "assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg"
+OUTPUT_DEFAULT = REPO / "outputs/georeferenced/18390000_austin_sandusky_city-and-vicinity_georef.tif"
 
 
 def build_gcps() -> list[gdal.GCP]:

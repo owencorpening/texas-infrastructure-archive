@@ -1,0 +1,25 @@
+# Every map can be traced to its source, and the map data is sound.
+# Nothing is installed; the tests that need map packages are skipped.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_archive.py
+      - run: python3 -m unittest discover -s tests -v
+        if: always()
