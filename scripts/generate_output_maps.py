@@ -2,14 +2,15 @@
 """
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
-Reads data/geojson/1839_austin_trails.geojson and data/geojson/colorado_river_dams.geojson
-(read-only) and writes static (PNG/SVG) and interactive (HTML) map artifacts to outputs/maps/.
+Reads 1839_austin_trails.geojson, colorado_river_dams.geojson and colorado_river_modern.geojson
+in data/geojson/ (read-only) and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
   This environment has no live basemap-tile access, so the static PNG/SVG maps do not carry
-  a photographic/street basemap. Instead they draw a small set of hand-placed modern reference
-  corridors and landmarks (river/lake course, a few arterial roads, the Capitol) as a schematic
-  overlay, in the same "planning-grade / approximate" spirit the repo already uses for its own
+  a photographic/street basemap. Instead they draw the river and lakes of today from public
+  survey data (scripts/fetch_river.py), and a small set of hand-placed modern reference
+  corridors and landmarks (a few arterial roads, the Capitol) as a schematic overlay, in the same "planning-grade / approximate" spirit the repo already uses for its own
   digitized trail lines (see data/geojson/1839_austin_trails.geojson properties). These
   reference coordinates are general-knowledge landmark locations, not surveyed data, and are
   labeled as approximate everywhere they appear.
@@ -27,7 +28,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 from matplotlib.lines import Line2D
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, box
 import folium
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,13 +38,20 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 TRAILS_PATH = os.path.join(DATA_DIR, "1839_austin_trails.geojson")
 DAMS_PATH = os.path.join(DATA_DIR, "colorado_river_dams.geojson")
+WATER_PATH = os.path.join(DATA_DIR, "colorado_river_modern.geojson")
 
 WGS84 = "EPSG:4326"
 UTM14N = "EPSG:32614"  # meters, appropriate for Austin, TX -- used only for accurate scale bars
 
-GENERATED_NOTE = (
-    "Generated from data/geojson/ (read-only source). Modern reference corridors are "
-    "schematic / approximate, not surveyed. See outputs/maps/index.md for methodology."
+# What the maps show, as west, south, east, north. The water goes on past the edge.
+FRAME = (-97.965, 30.15, -97.64, 30.445)
+DAMS_FRAME = (-97.965, 30.225, -97.665, 30.445)
+
+WATER_COLOR = "#a9cbe0"
+WATER_LABEL = "Colorado River and lakes today (modern course)"
+WATER_NOTE = (
+    "River and lakes: today's course, from TxGIO and USGS data (public domain). "
+    "The river of 1839 ran differently in places, and the lakes came with later dams. "
 )
 
 # ---------------------------------------------------------------------------
@@ -53,24 +61,6 @@ GENERATED_NOTE = (
 # ---------------------------------------------------------------------------
 
 CAPITOL = Point(-97.7404, 30.2747)
-
-MODERN_RIVER = LineString([
-    (-97.9056, 30.3886),  # Mansfield Dam / Lake Travis outlet
-    (-97.8600, 30.3600),
-    (-97.8200, 30.3300),
-    (-97.7806, 30.2975),  # Tom Miller Dam site
-    (-97.7660, 30.2760),
-    (-97.7558, 30.2695),  # Shoal Creek confluence (georeferencing_guide.md GCP)
-    (-97.7375, 30.2658),  # Waller Creek confluence (georeferencing_guide.md GCP)
-    (-97.7150, 30.2600),
-    (-97.6800, 30.2450),
-])
-
-LAKE_TRAVIS = LineString([
-    (-97.9500, 30.4300),
-    (-97.9200, 30.4100),
-    (-97.9056, 30.3886),
-])
 
 MODERN_ROADS = {
     "MoPac (Loop 1)": LineString([(-97.7940, 30.4000), (-97.7900, 30.3400), (-97.7870, 30.2800), (-97.8020, 30.2200)]),
@@ -102,11 +92,22 @@ def load(path):
     return gdf
 
 
-def modern_reference_gdf():
-    rows = [{"name": "Colorado River / Lady Bird Lake (schematic)", "kind": "river", "geometry": MODERN_RIVER}]
-    rows.append({"name": "Lake Travis (schematic)", "kind": "lake", "geometry": LAKE_TRAVIS})
-    for name, geom in MODERN_ROADS.items():
-        rows.append({"name": name, "kind": "road", "geometry": geom})
+def draw_water(ax, frame):
+    """The river as a line and the lakes as shapes, and the map cut to the frame."""
+    water = load(WATER_PATH).to_crs(UTM14N)
+    lines = water.geom_type.isin(["LineString", "MultiLineString"])
+    # Drawn opaque in one color: the river also runs through the lakes.
+    if lines.any():
+        water[lines].plot(ax=ax, color=WATER_COLOR, linewidth=3, zorder=1, capstyle="round")
+    if (~lines).any():
+        water[~lines].plot(ax=ax, color=WATER_COLOR, edgecolor=WATER_COLOR, linewidth=1.2, zorder=1)
+    west, south, east, north = gpd.GeoSeries([box(*frame)], crs=WGS84).to_crs(UTM14N).total_bounds
+    ax.set_xlim(west, east)
+    ax.set_ylim(south, north)
+
+
+def modern_roads_gdf():
+    rows = [{"name": name, "geometry": geom} for name, geom in MODERN_ROADS.items()]
     return gpd.GeoDataFrame(rows, crs=WGS84)
 
 
@@ -115,24 +116,15 @@ def landmarks_gdf():
     return gpd.GeoDataFrame(rows, crs=WGS84)
 
 
-def add_scalebar_and_north(ax, gdf_utm, loc=(0.05, 0.06)):
-    xmin, ymin, xmax, ymax = gdf_utm.total_bounds
-    span = xmax - xmin
-    # pick a round-ish scale length in meters
-    for candidate in [500, 1000, 2000, 5000, 10000]:
-        if candidate > span * 0.35:
-            length = candidate
-            break
-    else:
-        length = 10000
-    x0 = xmin + loc[0] * span
-    y0 = ymin + loc[1] * (gdf_utm.total_bounds[3] - gdf_utm.total_bounds[1])
+def add_scalebar_and_north(ax, top=0.97):
+    """Call this once the map has its frame. Both spots are clear of the water, the roads and the legends."""
+    west, east = ax.get_xlim()
+    south, north = ax.get_ylim()
+    length = 5000  # meters
+    x0, y0 = west + 0.61 * (east - west), south + 0.07 * (north - south)
     ax.plot([x0, x0 + length], [y0, y0], color="black", lw=2, solid_capstyle="butt")
-    ax.text(x0 + length / 2, y0 + span * 0.01, f"{length/1000:g} km", ha="center", va="bottom", fontsize=8)
-    # north arrow
-    nx = xmax - loc[0] * span
-    ny = ymax - loc[1] * (gdf_utm.total_bounds[3] - gdf_utm.total_bounds[1]) * 3
-    ax.annotate("N", xy=(nx, ny), xytext=(nx, ny - span * 0.06),
+    ax.text(x0 + length / 2, y0 + 0.006 * (north - south), f"{length/1000:g} km", ha="center", va="bottom", fontsize=8)
+    ax.annotate("N", xy=(0.95, top), xytext=(0.95, top - 0.07), xycoords="axes fraction",
                 arrowprops=dict(facecolor="black", width=3, headwidth=9, headlength=8),
                 ha="center", va="center", fontsize=10, fontweight="bold")
 
@@ -140,6 +132,8 @@ def add_scalebar_and_north(ax, gdf_utm, loc=(0.05, 0.06)):
 def style_axes(fig, ax, title, subtitle):
     ax.set_xticks([])
     ax.set_yticks([])
+    ax.set_xlabel("")
+    ax.set_ylabel("")
     for spine in ax.spines.values():
         spine.set_visible(False)
     ax.set_facecolor("#f4f1ea")
@@ -163,26 +157,20 @@ def dam_label(row):
 
 
 # ---------------------------------------------------------------------------
-# Map 1: 1839 trail alignments over schematic modern reference layer
+# Map 1: 1839 trail alignments over a modern reference layer
 # ---------------------------------------------------------------------------
 
 def build_trails_map():
     trails = load(TRAILS_PATH)
-    modern = modern_reference_gdf()
+    roads = modern_roads_gdf().to_crs(UTM14N)
     marks = landmarks_gdf()
 
     trails_utm = trails.to_crs(UTM14N)
-    modern_utm = modern.to_crs(UTM14N)
     marks_utm = marks.to_crs(UTM14N)
 
     fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
 
-    river = modern_utm[modern_utm["kind"] == "river"]
-    lake = modern_utm[modern_utm["kind"] == "lake"]
-    roads = modern_utm[modern_utm["kind"] == "road"]
-
-    river.plot(ax=ax, color="#7fb3d5", linewidth=6, alpha=0.55, zorder=1, capstyle="round")
-    lake.plot(ax=ax, color="#7fb3d5", linewidth=10, alpha=0.4, zorder=1, capstyle="round")
+    draw_water(ax, FRAME)
     roads.plot(ax=ax, color="#b0b0b0", linewidth=1.6, linestyle=(0, (5, 2)), zorder=2)
 
     for _, row in roads.iterrows():
@@ -207,18 +195,19 @@ def build_trails_map():
                     path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])
 
     style_axes(fig, ax, "1839 Republic-Era Trails, Austin & Vicinity",
-               "Digitized alignments from the W. H. Sandusky map (1839) over a schematic modern reference layer")
+               "Digitized alignments from the W. H. Sandusky map (1839) over the river of today and approximate modern roads")
 
     legend_elems = [
         Line2D([0], [0], color=ERA_COLORS["Republic of Texas"], lw=3, label="1839 trail alignment (digitized, planning-grade)"),
         Line2D([0], [0], color="#b0b0b0", lw=1.6, linestyle=(0, (5, 2)), label="Modern road corridor (schematic, approximate)"),
-        Line2D([0], [0], color="#7fb3d5", lw=6, alpha=0.55, label="Colorado River / lakes (schematic course)"),
+        Line2D([0], [0], color=WATER_COLOR, lw=6, label=WATER_LABEL),
         Line2D([0], [0], marker="o", color="none", markerfacecolor="#333333", markersize=7, label="Landmark"),
     ]
     ax.legend(handles=legend_elems, loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9)
 
-    add_scalebar_and_north(ax, gpd.GeoDataFrame(geometry=list(trails_utm.geometry) + list(marks_utm.geometry), crs=UTM14N))
-    footer(fig, "Source: data/geojson/1839_austin_trails.geojson (map_source: City of Austin and Vicinity, 1839, W. H. Sandusky). " + GENERATED_NOTE)
+    add_scalebar_and_north(ax)
+    footer(fig, "Source: data/geojson/1839_austin_trails.geojson (map_source: City of Austin and Vicinity, 1839, W. H. Sandusky). "
+           + WATER_NOTE + "Roads are approximate, not surveyed. See outputs/maps/index.md.")
 
     fig.subplots_adjust(left=0.03, right=0.97, top=0.83, bottom=0.06)
     fig.savefig(os.path.join(OUT_DIR, "1839_austin_trails_overlay.png"), dpi=200, facecolor="white")
@@ -233,17 +222,16 @@ def build_trails_map():
 def build_dams_map():
     dams = load(DAMS_PATH)
     dams_utm = dams.to_crs(UTM14N)
-    river_utm = gpd.GeoDataFrame(geometry=[MODERN_RIVER], crs=WGS84).to_crs(UTM14N)
-    lake_utm = gpd.GeoDataFrame(geometry=[LAKE_TRAVIS], crs=WGS84).to_crs(UTM14N)
 
     # Nudge the two co-located points (Austin Dam 1893, Tom Miller Dam 1940 -- same river
     # crossing) apart for legibility; Mansfield Dam sits far enough upstream to need none.
     offsets = {"Austin Dam (1893-1900)": (-700, 900), "Tom Miller Dam": (900, -900)}
 
     fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
-    river_utm.plot(ax=ax, color="#7fb3d5", linewidth=7, alpha=0.55, zorder=1, capstyle="round")
-    lake_utm.plot(ax=ax, color="#7fb3d5", linewidth=12, alpha=0.4, zorder=1, capstyle="round")
-    ax.text(*list(lake_utm.geometry.iloc[0].coords)[0], "Lake Travis", fontsize=8, color="#3d7ea6", zorder=2)
+    draw_water(ax, DAMS_FRAME)
+    places = {"Lake Travis": Point(-97.915, 30.434), "Lake Austin": Point(-97.873, 30.338), "Lady Bird Lake": Point(-97.757, 30.257)}
+    for name, at in gpd.GeoSeries(places, crs=WGS84).to_crs(UTM14N).items():
+        ax.text(at.x, at.y, name, fontsize=8, color="#3d7ea6", zorder=2, ha="center")
 
     for _, row in dams_utm.iterrows():
         year = row["construction_year"]
@@ -286,8 +274,8 @@ def build_dams_map():
     tl_ax.axis("off")
     tl_ax.set_title("Timeline", fontsize=7.5, loc="left", pad=2)
 
-    add_scalebar_and_north(ax, dams_utm)
-    footer(fig, "Source: data/geojson/colorado_river_dams.geojson. " + GENERATED_NOTE)
+    add_scalebar_and_north(ax, top=0.78)  # below the timeline
+    footer(fig, "Source: data/geojson/colorado_river_dams.geojson. " + WATER_NOTE + "See outputs/maps/index.md.")
 
     fig.subplots_adjust(left=0.03, right=0.97, top=0.83, bottom=0.06)
     fig.savefig(os.path.join(OUT_DIR, "colorado_river_dams_timeline.png"), dpi=200, facecolor="white")
@@ -302,17 +290,12 @@ def build_dams_map():
 def build_overview_map():
     trails = load(TRAILS_PATH).to_crs(UTM14N)
     dams = load(DAMS_PATH).to_crs(UTM14N)
-    modern = modern_reference_gdf().to_crs(UTM14N)
+    roads = modern_roads_gdf().to_crs(UTM14N)
     marks = landmarks_gdf().to_crs(UTM14N)
 
     fig, ax = plt.subplots(figsize=(9.5, 9.5), dpi=200)
 
-    river = modern[modern["kind"] == "river"]
-    lake = modern[modern["kind"] == "lake"]
-    roads = modern[modern["kind"] == "road"]
-
-    river.plot(ax=ax, color="#7fb3d5", linewidth=6, alpha=0.5, zorder=1, capstyle="round")
-    lake.plot(ax=ax, color="#7fb3d5", linewidth=10, alpha=0.35, zorder=1, capstyle="round")
+    draw_water(ax, FRAME)
     roads.plot(ax=ax, color="#c2c2c2", linewidth=1.3, linestyle=(0, (5, 2)), zorder=2)
     for _, row in roads.iterrows():
         pt = row.geometry.interpolate(0.12, normalized=True)
@@ -354,7 +337,7 @@ def build_overview_map():
         Line2D([0], [0], color=ERA_COLORS["Republic of Texas"], lw=3, label="1839 trail alignment"),
         Line2D([0], [0], marker="s", color="none", markerfacecolor="#555555", markersize=9, label="Dam (color = construction year, see below)"),
         Line2D([0], [0], color="#c2c2c2", lw=1.3, linestyle=(0, (5, 2)), label="Modern road corridor (schematic)"),
-        Line2D([0], [0], color="#7fb3d5", lw=6, alpha=0.5, label="Colorado River / lakes (schematic)"),
+        Line2D([0], [0], color=WATER_COLOR, lw=6, label=WATER_LABEL),
     ]
     # A second ax.legend() replaces the first, so the first is added back by hand.
     main_legend = ax.legend(handles=legend_elems, loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9)
@@ -364,8 +347,9 @@ def build_overview_map():
     ax.legend(handles=dam_legend, title="Dam year", loc="lower right", fontsize=7, title_fontsize=7.5, frameon=True, framealpha=0.9)
     ax.add_artist(main_legend)
 
-    add_scalebar_and_north(ax, gpd.GeoDataFrame(geometry=list(trails.geometry) + list(dams.geometry), crs=UTM14N))
-    footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, data/geojson/colorado_river_dams.geojson. " + GENERATED_NOTE)
+    add_scalebar_and_north(ax)
+    footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, data/geojson/colorado_river_dams.geojson. " + WATER_NOTE
+           + "Roads are approximate, not surveyed. See outputs/maps/index.md.")
 
     fig.subplots_adjust(left=0.03, right=0.97, top=0.83, bottom=0.06)
     fig.savefig(os.path.join(OUT_DIR, "austin_infrastructure_overview.png"), dpi=200, facecolor="white")
