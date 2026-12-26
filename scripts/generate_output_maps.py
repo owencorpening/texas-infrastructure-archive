@@ -81,7 +81,7 @@ ERA_COLORS = {
 DAM_ERA_COLORS = {
     1893: "#b23a48",  # Austin Dam (1893-1900) -- failed
     1940: "#2f6f4f",  # Tom Miller Dam
-    1941: "#2c5f8a",  # Mansfield Dam
+    1942: "#2c5f8a",  # Mansfield Dam
 }
 
 
@@ -223,8 +223,8 @@ def build_dams_map():
     dams = load(DAMS_PATH)
     dams_utm = dams.to_crs(UTM14N)
 
-    # Nudge the two co-located points (Austin Dam 1893, Tom Miller Dam 1940 -- same river
-    # crossing) apart for legibility; Mansfield Dam sits far enough upstream to need none.
+    # Nudge the two co-located points (Austin Dam 1893, Tom Miller Dam 1940 -- built on its
+    # remains) apart for legibility; Mansfield Dam sits far enough upstream to need none.
     offsets = {"Austin Dam (1893-1900)": (-700, 900), "Tom Miller Dam": (900, -900)}
 
     fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
@@ -243,7 +243,7 @@ def build_dams_map():
             ax.plot([x, lx], [y, ly], color=color, lw=0.8, linestyle=":", zorder=3)
         ax.scatter([x], [y], s=170, color=color, edgecolor="white", linewidth=1.5, zorder=4)
         ax.annotate(dam_label(row), xy=(lx, ly), fontsize=8, fontweight="bold", color=color, ha="center",
-                    xytext=(0, 14), textcoords="offset points",
+                    xytext=(0, 14 if dy >= 0 else -4), textcoords="offset points", va="bottom" if dy >= 0 else "top",
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")])
 
     style_axes(fig, ax, "Colorado River Dams, Austin Area",
@@ -321,7 +321,7 @@ def build_overview_map():
             ax.plot([x, lx], [y, ly], color=color, lw=0.8, linestyle=":", zorder=3)
         ax.scatter([x], [y], s=140, marker="s", color=color, edgecolor="white", linewidth=1.3, zorder=6)
         ax.annotate(dam_label(row), xy=(lx, ly), fontsize=7, fontweight="bold", color=color,
-                    ha="center", xytext=(0, 12), textcoords="offset points",
+                    ha="center", xytext=(0, 12 if dy >= 0 else -4), textcoords="offset points", va="bottom" if dy >= 0 else "top",
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")], zorder=6)
 
     marks.plot(ax=ax, color="#333333", markersize=22, zorder=6)
@@ -331,7 +331,7 @@ def build_overview_map():
                     path_effects=[pe.withStroke(linewidth=2.5, foreground="white")], zorder=6)
 
     style_axes(fig, ax, "Austin-Area Historical Infrastructure Overview",
-               "1839 Republic-era trails and Colorado River dams (1893–1941) in shared context")
+               "1839 Republic-era trails and Colorado River dams (1893–1942) in shared context")
 
     legend_elems = [
         Line2D([0], [0], color=ERA_COLORS["Republic of Texas"], lw=3, label="1839 trail alignment"),
@@ -385,6 +385,8 @@ def dam_popup(props):
         lines.append(f"Impoundment: {props['impoundment']}")
     if props.get("notes"):
         lines.append(f"<i>{props['notes']}</i>")
+    if props.get("source"):
+        lines.append(f"Position: <a href=\"{props['source_url']}\">{props['source']}</a>")
     return "<br>".join(lines)
 
 

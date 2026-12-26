@@ -13,7 +13,7 @@ regenerate its files after any edit to the source GeoJSON.
 | File | Description | Source data |
 |---|---|---|
 | `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville) over today's river and approximate modern roads | `1839_austin_trails.geojson`, `colorado_river_modern.geojson` |
-| `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Tom Miller Dam 1940; Mansfield Dam 1941) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
+| `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Tom Miller Dam 1940; Mansfield Dam 1942) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
 | `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview | All three files above |
 | `joe_texas_locations.{png,svg,html}` | Statewide map (with a zoomed Austin-area inset) of locations from Owen's genealogy/oral-history project with Joe — family origin, extended-family, and work locations | `data/geojson/joe_texas_locations.geojson` |
 
@@ -32,8 +32,11 @@ infrastructure-archive subject matter otherwise covered here.
   roads against this shoreline. The interactive maps show the river of their own background map.
   Until 2026-12-25 the river was a line of nine points placed by hand, up to 6.8 km from the real
   course at the bend below Mansfield Dam.
-- **Dam points**: they lie 430 to 480 m from the river in this data, because the points are
-  approximate. They haven't been moved.
+- **Dam points**: Tom Miller Dam and Mansfield Dam are where the National Inventory of Dams puts
+  them, 8 m and 6 m from the river line. Until 2026-12-26 the points had no source and were 430 to
+  480 m off, and Mansfield Dam was dated 1941 instead of 1942. Data.gov lists the inventory's data as
+  CC0, though it also marks its access level "non-public"; the inventory's own site shows these
+  positions to anyone, without signing in.
 - **Modern reference layer**: the static PNG/SVG maps do not carry a photographic or
   street-tile basemap. Instead they draw a small, hand-placed set of modern reference
   corridors and landmarks (MoPac, IH-35, Riverside Dr/Burleson Rd, Manor
@@ -46,8 +49,8 @@ infrastructure-archive subject matter otherwise covered here.
   is opened, over the viewer's own network connection — they are not bundled into the file.
   Each interactive map includes popups sourced from the GeoJSON `properties` (provenance,
   notes, construction/collapse years, etc.) and a layer toggle on the overview map.
-- **Dam label offsets**: Austin Dam (1893) and Tom Miller Dam (1940) sit at the same river
-  crossing in the source data (identical coordinates), so their static-map labels are
+- **Dam label offsets**: Austin Dam (1893) and Tom Miller Dam (1940) share one
+  point: Tom Miller Dam was built on the remains of the first, according to the LCRA. So their static-map labels are
   offset with a thin leader line for legibility. The underlying point geometry is unchanged.
 - Provenance for each dataset lives in the source files' own `properties` (see
   `data/geojson/README.md`'s conventions). No `docs/infrastructure/` folder existed in this
