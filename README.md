@@ -11,9 +11,11 @@ This repository preserves historical Texas civil infrastructure materials, with 
 - `docs/infrastructure/` - reference notes for roads, waterways, dams, and related systems
 - `scripts/` - helper scripts for processing, validation, and exports
 
-## Current Item
+`assets/photos/` and `docs/infrastructure/` are planned; nothing is in them yet.
 
-- `assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg` - 1839 map of City of Austin and Vicinity attributed to W. H. Sandusky
+## Current Items
+
+17 maps from 1835 to 1893, starting with `assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg`, the 1839 map of City of Austin and Vicinity attributed to W. H. Sandusky.
 
 ## Browse
 
@@ -21,6 +23,24 @@ This repository preserves historical Texas civil infrastructure materials, with 
 - [Map metadata index](docs/maps/index.md)
 - [GeoJSON data README](data/geojson/README.md)
 - [Outputs README](outputs/README.md)
+
+## Checks
+
+```bash
+python3 scripts/check_archive.py       # every map's record, the index pages, the map data
+python3 -m unittest discover -s tests  # the check itself, and the scripts that draw maps
+```
+
+Both need only Python 3.10 or newer and no network. They run on every pull request.
+
+The check fails when a scan has no `provenance.json`, `url.txt` or `license.txt`, when those disagree, when an index page misses a map or a link doesn't open, or when a feature in `data/geojson/` is misshapen, outside Texas, listed twice or without a source. What only a person can settle, such as a license never confirmed at the source, it lists as "to look up" without failing.
+
+The tests that draw maps are skipped unless `geopandas`, `matplotlib` and `folium` are installed. Run them after changing a script:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install geopandas matplotlib folium
+.venv/bin/python -m unittest discover -s tests
+```
 
 ## Purpose
 

@@ -64,6 +64,11 @@ def load_locations():
     gdf = gpd.read_file(JOE_PATH)
     if gdf.crs is None:
         gdf = gdf.set_crs(WGS84)
+    # Points are drawn category by category, so one in no known category would
+    # silently be left off the map.
+    unknown = gdf[~gdf["category"].isin(list(CATEGORY_COLORS))]
+    if len(unknown):
+        raise SystemExit(f"no colour for the category of: {', '.join(unknown['name'])}. Add it to CATEGORY_COLORS.")
     return gdf
 
 
