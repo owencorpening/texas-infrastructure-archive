@@ -4,6 +4,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 RIVER = REPO / "data/geojson/colorado_river_modern.geojson"
+DAMS = REPO / "data/geojson/colorado_river_dams.geojson"
 NAMES = ["Colorado River", "Lake Travis", "Lake Austin", "Lady Bird Lake"]
 
 
@@ -24,6 +26,42 @@ class Saved(unittest.TestCase):
             for key in ("source", "source_url", "source_date", "date_fetched", "license"):
                 self.assertTrue(feature["properties"].get(key), key)
         self.assertLess(RIVER.stat().st_size, 60_000)
+
+
+def meters_apart(a, b):
+    """Between two (longitude, latitude) points a few km apart at most."""
+    return math.hypot((a[0] - b[0]) * math.cos(math.radians(a[1])), a[1] - b[1]) * 111_195
+
+
+def meters_to_line(point, line):
+    """To the nearest place on a line, not only to its corners."""
+    best = math.inf
+    for (x1, y1), (x2, y2) in zip(line, line[1:]):
+        narrow = math.cos(math.radians(point[1]))
+        dx, dy = (x2 - x1) * narrow, y2 - y1
+        along = ((point[0] - x1) * narrow * dx + (point[1] - y1) * dy) / ((dx * dx + dy * dy) or 1)
+        along = min(1, max(0, along))
+        best = min(best, meters_apart(point, (x1 + along * (x2 - x1), y1 + along * (y2 - y1))))
+    return best
+
+
+class Dams(unittest.TestCase):
+    def test_each_dam_is_on_the_river(self):
+        """Within 30 m: the river line is thinned to about 20 m."""
+        river = next(f for f in json.loads(RIVER.read_text())["features"] if f["properties"]["name"] == "Colorado River")
+        shape = river["geometry"]
+        lines = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
+        dams = json.loads(DAMS.read_text())["features"]
+        self.assertEqual(len(dams), 3)
+        for dam in dams:
+            with self.subTest(dam["properties"]["name"]):
+                self.assertLess(min(meters_to_line(dam["geometry"]["coordinates"], line) for line in lines), 30)
+
+    def test_the_distance(self):
+        line = [[-97.8, 30.0], [-97.8, 30.2]]
+        self.assertAlmostEqual(meters_to_line((-97.8, 30.1), line), 0, places=3)
+        self.assertAlmostEqual(meters_to_line((-97.79, 30.1), line), 962, delta=2)
+        self.assertAlmostEqual(meters_to_line((-97.8, 30.21), line), 1112, delta=2)
 
 
 @unittest.skipIf(importlib.util.find_spec("shapely") is None, "needs shapely, not installed here")

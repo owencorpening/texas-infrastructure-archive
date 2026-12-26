@@ -26,7 +26,7 @@ INDEX_PAGES = ("docs/maps/index.md", "docs/maps/gallery.md", "assets/maps/index.
 
 # Data files with features that name no source, though data/geojson/README.md
 # asks for one. Take a file out of this list once its sources are in.
-SOURCE_UNKNOWN = {"colorado_river_dams.geojson"}
+SOURCE_UNKNOWN: set[str] = set()
 
 # A coarse line around Texas, a little outside the real border (longitude,
 # latitude). It catches a wrong place, not a point a few miles off.

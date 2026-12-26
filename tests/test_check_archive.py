@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -209,10 +210,11 @@ class Data(Made):
         dams = "data/geojson/colorado_river_dams.geojson"
         (self.root / "data/geojson/made.geojson").rename(self.root / dams)
         self.write("data/geojson/README.md", "- `colorado_river_dams.geojson`")
-        self.finds("take it out of SOURCE_UNKNOWN")
-        self.replace(dams, '"source": "made up"', '"x": 1')
-        archive = check_archive.Archive(self.root).run()
-        self.assertEqual((archive.problems, len(archive.look_up)), ([], 1))
+        with mock.patch.object(check_archive, "SOURCE_UNKNOWN", {"colorado_river_dams.geojson"}):
+            self.finds("take it out of SOURCE_UNKNOWN")
+            self.replace(dams, '"source": "made up"', '"x": 1')
+            archive = check_archive.Archive(self.root).run()
+            self.assertEqual((archive.problems, len(archive.look_up)), ([], 1))
 
     def test_around_texas(self):
         for name, lon, lat in (("El Paso", -106.49, 31.76), ("Brownsville", -97.5, 25.9), ("Texline", -103.02, 36.37),

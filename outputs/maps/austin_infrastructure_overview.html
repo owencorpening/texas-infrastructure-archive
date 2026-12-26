@@ -3,13 +3,12 @@
 <head>
     
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
@@ -17,10 +16,11 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_b46e348f39610b8019008d18c92ca055 {
+                #map_385d3c8319d35d2e85b5db1431783991 {
                     position: relative;
-                    width: 100.0%;
-                    height: 100.0%;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
                     left: 0.0%;
                     top: 0.0%;
                 }
@@ -35,14 +35,218 @@
             }
             </style>
 
-            <style>#map {
-                position:absolute;
-                top:0;
-                bottom:0;
-                right:0;
-                left:0;
-                }
-            </style>
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
 
             <script>
                 L_NO_TOUCH = false;
@@ -62,14 +266,14 @@
     </div>
     
     
-            <div class="folium-map" id="map_b46e348f39610b8019008d18c92ca055" ></div>
+            <div class="folium-map" id="map_385d3c8319d35d2e85b5db1431783991" ></div>
         
 </body>
 <script>
     
     
-            var map_b46e348f39610b8019008d18c92ca055 = L.map(
-                "map_b46e348f39610b8019008d18c92ca055",
+            var map_385d3c8319d35d2e85b5db1431783991 = L.map(
+                "map_385d3c8319d35d2e85b5db1431783991",
                 {
                     center: [30.3, -97.8],
                     crs: L.CRS.EPSG3857,
@@ -86,7 +290,7 @@
 
         
     
-            var tile_layer_b0f20040e844150f81a1b503294d4046 = L.tileLayer(
+            var tile_layer_6149023362e2478f3ae5a5ac4934c7ae = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -103,160 +307,160 @@
             );
         
     
-            tile_layer_b0f20040e844150f81a1b503294d4046.addTo(map_b46e348f39610b8019008d18c92ca055);
+            tile_layer_6149023362e2478f3ae5a5ac4934c7ae.addTo(map_385d3c8319d35d2e85b5db1431783991);
         
     
-            var feature_group_579f9d1237f48e1c4a958f4271e26378 = L.featureGroup(
+            var feature_group_c8b048559cb76d7a5d8b25030d9bb767 = L.featureGroup(
                 {
 }
             );
         
     
-            var poly_line_532a0c3522491966f3779ac869527df0 = L.polyline(
+            var poly_line_9d698f199a7119af56f9662112b7db5c = L.polyline(
                 [[30.2672, -97.7431], [30.2454, -97.7268], [30.2155, -97.7039], [30.16, -97.68]],
                 {"bubblingMouseEvents": true, "color": "#8a5a2b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8a5a2b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(feature_group_579f9d1237f48e1c4a958f4271e26378);
+            ).addTo(feature_group_c8b048559cb76d7a5d8b25030d9bb767);
         
     
-        var popup_762630a32b3e4e914a07bffe2cc910a8 = L.popup({
+        var popup_7d7ce6cce28146fba1a86172972e837e = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_a171c8db5de1cc1b4addb4eeea93b567 = $(`<div id="html_a171c8db5de1cc1b4addb4eeea93b567" style="width: 100.0%; height: 100.0%;"><b>Road to Pilot Knob</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Modern alignment: Approximate alignment with present-day Riverside Dr and Burleson Rd corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
-                popup_762630a32b3e4e914a07bffe2cc910a8.setContent(html_a171c8db5de1cc1b4addb4eeea93b567);
+                var html_31895665ccad8103b3123e1c1386abe8 = $(`<div id="html_31895665ccad8103b3123e1c1386abe8" style="width: 100.0%; height: 100.0%;"><b>Road to Pilot Knob</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Modern alignment: Approximate alignment with present-day Riverside Dr and Burleson Rd corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
+                popup_7d7ce6cce28146fba1a86172972e837e.setContent(html_31895665ccad8103b3123e1c1386abe8);
             
         
 
-        poly_line_532a0c3522491966f3779ac869527df0.bindPopup(popup_762630a32b3e4e914a07bffe2cc910a8)
+        poly_line_9d698f199a7119af56f9662112b7db5c.bindPopup(popup_7d7ce6cce28146fba1a86172972e837e)
         ;
 
         
     
     
-            var poly_line_eb441f8154c12bf3b36130a97170fcf2 = L.polyline(
+            var poly_line_8cbe7896451011302585e2fb5c31a213 = L.polyline(
                 [[30.285, -97.72], [30.2965, -97.7065], [30.3085, -97.689], [30.32, -97.67]],
                 {"bubblingMouseEvents": true, "color": "#8a5a2b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8a5a2b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(feature_group_579f9d1237f48e1c4a958f4271e26378);
+            ).addTo(feature_group_c8b048559cb76d7a5d8b25030d9bb767);
         
     
-        var popup_2f7d68df64f722c5a1188c42046102e2 = L.popup({
+        var popup_5d8dd290fe11ad6322599a15420d21d8 = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_d13aa8e88c0af55bed35a4b1c9e4620f = $(`<div id="html_d13aa8e88c0af55bed35a4b1c9e4620f" style="width: 100.0%; height: 100.0%;"><b>Road to Nashville</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Context: Townsite departure route heading northeast toward the Manor and Brazos River corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
-                popup_2f7d68df64f722c5a1188c42046102e2.setContent(html_d13aa8e88c0af55bed35a4b1c9e4620f);
+                var html_da256028bdc889a5bda7044cf29b87d2 = $(`<div id="html_da256028bdc889a5bda7044cf29b87d2" style="width: 100.0%; height: 100.0%;"><b>Road to Nashville</b><br>Era: Republic of Texas<br>Map source: City of Austin and Vicinity (1839)<br>Context: Townsite departure route heading northeast toward the Manor and Brazos River corridor<br><i>Approximate line digitized from the Sandusky map as a planning-grade route.</i></div>`)[0];
+                popup_5d8dd290fe11ad6322599a15420d21d8.setContent(html_da256028bdc889a5bda7044cf29b87d2);
             
         
 
-        poly_line_eb441f8154c12bf3b36130a97170fcf2.bindPopup(popup_2f7d68df64f722c5a1188c42046102e2)
+        poly_line_8cbe7896451011302585e2fb5c31a213.bindPopup(popup_5d8dd290fe11ad6322599a15420d21d8)
         ;
 
         
     
     
-            feature_group_579f9d1237f48e1c4a958f4271e26378.addTo(map_b46e348f39610b8019008d18c92ca055);
+            feature_group_c8b048559cb76d7a5d8b25030d9bb767.addTo(map_385d3c8319d35d2e85b5db1431783991);
         
     
-            var feature_group_58f842cd45548311b0f1f604f94b7553 = L.featureGroup(
+            var feature_group_7d74d9a18e1651eee475ac035086919e = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_marker_2ee08bc05f50f36c319bf5892579c75d = L.circleMarker(
-                [30.2975, -97.7806],
+            var circle_marker_7ee467b33d8af17a1fbe870749191748 = L.circleMarker(
+                [30.294058, -97.786405],
                 {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b23a48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_58f842cd45548311b0f1f604f94b7553);
+            ).addTo(feature_group_7d74d9a18e1651eee475ac035086919e);
         
     
-        var popup_4062fc364329b5a0eb9f483dc44e834f = L.popup({
+        var popup_c894ee74a22e150a8b0a811339053d2c = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_bd641eba630156a1d88f55b96ca7dc59 = $(`<div id="html_bd641eba630156a1d88f55b96ca7dc59" style="width: 100.0%; height: 100.0%;"><b>Austin Dam (1893-1900)</b><br>Construction year: 1893<br>Collapse year: 1900<br><i>The original Austin Dam failed catastrophically and was later replaced by the Tom Miller Dam site.</i></div>`)[0];
-                popup_4062fc364329b5a0eb9f483dc44e834f.setContent(html_bd641eba630156a1d88f55b96ca7dc59);
+                var html_da496534d6db62e1b6ad90106364062e = $(`<div id="html_da496534d6db62e1b6ad90106364062e" style="width: 100.0%; height: 100.0%;"><b>Austin Dam (1893-1900)</b><br>Construction year: 1893<br>Collapse year: 1900<br><i>Last stone laid May 2, 1893; broke in the flood of April 7, 1900. A second Austin Dam followed on the site, and Tom Miller Dam stands on the remains of both. No source gives this dam's own coordinates, so it has Tom Miller Dam's.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01086/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01086 (Tom Miller Dam); same site according to the Lower Colorado River Authority (LCRA)</a></div>`)[0];
+                popup_c894ee74a22e150a8b0a811339053d2c.setContent(html_da496534d6db62e1b6ad90106364062e);
             
         
 
-        circle_marker_2ee08bc05f50f36c319bf5892579c75d.bindPopup(popup_4062fc364329b5a0eb9f483dc44e834f)
+        circle_marker_7ee467b33d8af17a1fbe870749191748.bindPopup(popup_c894ee74a22e150a8b0a811339053d2c)
         ;
 
         
     
     
-            var circle_marker_a6ba59a9f15b1e92982d60ca65777ee8 = L.circleMarker(
-                [30.2975, -97.7806],
+            var circle_marker_fe3d61f719afe9fd6f59c2ecc49fb16f = L.circleMarker(
+                [30.294058, -97.786405],
                 {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f6f4f", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_58f842cd45548311b0f1f604f94b7553);
+            ).addTo(feature_group_7d74d9a18e1651eee475ac035086919e);
         
     
-        var popup_97046758fe4a4fc4996faa34b6fe5250 = L.popup({
+        var popup_c31da10fd31bf15bb12ead4b95ca80b6 = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_ab969b69eb250aa82bb433324c187d89 = $(`<div id="html_ab969b69eb250aa82bb433324c187d89" style="width: 100.0%; height: 100.0%;"><b>Tom Miller Dam</b><br>Construction year: 1940<br>Operator: LCRA<br><i>Placed at the same general river crossing as the earlier Austin Dam.</i></div>`)[0];
-                popup_97046758fe4a4fc4996faa34b6fe5250.setContent(html_ab969b69eb250aa82bb433324c187d89);
+                var html_9ece02c6c738e274f09d7c64a28be7f3 = $(`<div id="html_9ece02c6c738e274f09d7c64a28be7f3" style="width: 100.0%; height: 100.0%;"><b>Tom Miller Dam</b><br>Construction year: 1940<br>Operator: LCRA<br>Impoundment: Lake Austin<br><i>Built by LCRA on the remains of the two earlier Austin Dams. Completed in 1940 according to LCRA; the NID and the Texas Water Development Board say 1939, with first power on March 31, 1940.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01086/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01086</a></div>`)[0];
+                popup_c31da10fd31bf15bb12ead4b95ca80b6.setContent(html_9ece02c6c738e274f09d7c64a28be7f3);
             
         
 
-        circle_marker_a6ba59a9f15b1e92982d60ca65777ee8.bindPopup(popup_97046758fe4a4fc4996faa34b6fe5250)
+        circle_marker_fe3d61f719afe9fd6f59c2ecc49fb16f.bindPopup(popup_c31da10fd31bf15bb12ead4b95ca80b6)
         ;
 
         
     
     
-            var circle_marker_33c7b4514553c336d066bc214b132df9 = L.circleMarker(
-                [30.3886, -97.9056],
+            var circle_marker_6f98fc8b3eadef81967e6a96a6c2d901 = L.circleMarker(
+                [30.392217, -97.907341],
                 {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c5f8a", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_58f842cd45548311b0f1f604f94b7553);
+            ).addTo(feature_group_7d74d9a18e1651eee475ac035086919e);
         
     
-        var popup_adba338fb319905fc642818365627b93 = L.popup({
+        var popup_108a5021cf9d71be844dff7ab25574eb = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_c5b5f0b654774c9083cad1eeefbe5f97 = $(`<div id="html_c5b5f0b654774c9083cad1eeefbe5f97" style="width: 100.0%; height: 100.0%;"><b>Mansfield Dam</b><br>Construction year: 1941<br>Operator: LCRA<br>Impoundment: Lake Travis<br><i>Forms the upstream reservoir system west of Austin.</i></div>`)[0];
-                popup_adba338fb319905fc642818365627b93.setContent(html_c5b5f0b654774c9083cad1eeefbe5f97);
+                var html_45e16239c2db8437b523e968b3830e95 = $(`<div id="html_45e16239c2db8437b523e968b3830e95" style="width: 100.0%; height: 100.0%;"><b>Mansfield Dam</b><br>Construction year: 1942<br>Operator: LCRA<br>Impoundment: Lake Travis<br><i>Built 1937 to 1942 by LCRA and the U.S. Bureau of Reclamation, first as Marshall Ford Dam. A lower dam was complete in July 1939 and was then raised; first power on January 27, 1941; finished in May 1942.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01087/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01087</a></div>`)[0];
+                popup_108a5021cf9d71be844dff7ab25574eb.setContent(html_45e16239c2db8437b523e968b3830e95);
             
         
 
-        circle_marker_33c7b4514553c336d066bc214b132df9.bindPopup(popup_adba338fb319905fc642818365627b93)
+        circle_marker_6f98fc8b3eadef81967e6a96a6c2d901.bindPopup(popup_108a5021cf9d71be844dff7ab25574eb)
         ;
 
         
     
     
-            feature_group_58f842cd45548311b0f1f604f94b7553.addTo(map_b46e348f39610b8019008d18c92ca055);
+            feature_group_7d74d9a18e1651eee475ac035086919e.addTo(map_385d3c8319d35d2e85b5db1431783991);
         
     
-            var layer_control_f17b446373329e65e63cf9b5aef2aa33_layers = {
+            var layer_control_2dd3eed351a4a62e092acd9921206570_layers = {
                 base_layers : {
-                    "openstreetmap" : tile_layer_b0f20040e844150f81a1b503294d4046,
+                    "openstreetmap" : tile_layer_6149023362e2478f3ae5a5ac4934c7ae,
                 },
                 overlays :  {
-                    "1839 trail alignments (Republic era)" : feature_group_579f9d1237f48e1c4a958f4271e26378,
-                    "Colorado River dams" : feature_group_58f842cd45548311b0f1f604f94b7553,
+                    "1839 trail alignments (Republic era)" : feature_group_c8b048559cb76d7a5d8b25030d9bb767,
+                    "Colorado River dams" : feature_group_7d74d9a18e1651eee475ac035086919e,
                 },
             };
-            let layer_control_f17b446373329e65e63cf9b5aef2aa33 = L.control.layers(
-                layer_control_f17b446373329e65e63cf9b5aef2aa33_layers.base_layers,
-                layer_control_f17b446373329e65e63cf9b5aef2aa33_layers.overlays,
+            let layer_control_2dd3eed351a4a62e092acd9921206570 = L.control.layers(
+                layer_control_2dd3eed351a4a62e092acd9921206570_layers.base_layers,
+                layer_control_2dd3eed351a4a62e092acd9921206570_layers.overlays,
                 {
   "position": "topright",
   "collapsed": false,
   "autoZIndex": true,
 }
-            ).addTo(map_b46e348f39610b8019008d18c92ca055);
+            ).addTo(map_385d3c8319d35d2e85b5db1431783991);
 
         
 </script>
