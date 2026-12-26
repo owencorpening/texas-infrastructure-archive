@@ -39,6 +39,8 @@ else:
     Figure.savefig = savefig
 log = open(sys.argv[1], 'w')
 def note(event, args):
+    if event == 'socket.connect':
+        log.write('the network\\n'); log.flush()
     if event == 'open' and isinstance(args[0], (str, bytes)):
         mode, flags = args[1], args[2] or 0
         if (mode and set(mode) & set('wax+')) or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT):
@@ -111,7 +113,7 @@ class Copy(unittest.TestCase):
         self.assertEqual({k: v for k, v in after.items() if k in before}, before, "it changed a file it should only read")
         allowed = (str(self.copy / "outputs"), str(self.home), os.devnull)
         elsewhere = [line for line in (self.top / "log").read_text().splitlines() if not line.startswith(allowed)]
-        self.assertEqual(elsewhere, [], "it wrote outside outputs/")
+        self.assertEqual(elsewhere, [], "it wrote outside outputs/, or used the network")
         new = {k: v for k, v in after.items() if k not in before}
         self.assertTrue(all(k.startswith("outputs/") for k in new), sorted(new))
         return done, new
@@ -151,6 +153,9 @@ class Drawing(Copy):
         self.write("data/geojson/colorado_river_dams.geojson", collection(
             ({"name": "First Made-up Dam", "construction_year": 1901}, "Point", [-97.81, 30.31]),
             ({"name": "Second Made-up Dam", "construction_year": 1910, "collapse_year": 1915}, "Point", [-97.91, 30.37])))
+        self.write("data/geojson/colorado_river_modern.geojson", collection(
+            ({"name": "Made-up River"}, "MultiLineString", [[[-97.9, 30.4], [-97.8, 30.3]], [[-97.8, 30.3], [-97.7, 30.25]]]),
+            ({"name": "Made-up Lake"}, "Polygon", [[[-97.9, 30.4], [-97.88, 30.4], [-97.88, 30.42], [-97.9, 30.4]]])))
         done, new = self.run_script("generate_output_maps.py")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(len(new), 9)
@@ -163,6 +168,12 @@ class Drawing(Copy):
             drawn = self.holds(new, "austin_infrastructure_overview", {**road, **dams})
             self.assertIn("Dam year", drawn)
             self.assertIn("1839 trail alignment", drawn)
+        for name in ("1839_austin_trails_overlay", "austin_infrastructure_overview"):
+            with self.subTest("the map says that the river is today's", name=name):
+                drawn = " ".join(json.loads((self.home / f"{name}.svg.json").read_text()))
+                self.assertIn("lakes today (modern course)", drawn)
+                self.assertIn("river of 1839 ran differently", drawn)
+                self.assertIn("Roads are approximate", drawn)
 
     def test_joes_locations(self):
         places = {"Made-up Farm": ("origin", [-97.6, 30.2]), "Made-up Town": ("extended-family", [-99.1, 31.5]),

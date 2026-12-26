@@ -12,9 +12,9 @@ regenerate its files after any edit to the source GeoJSON.
 
 | File | Description | Source data |
 |---|---|---|
-| `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville) over a schematic modern reference layer, showing what's changed | `data/geojson/1839_austin_trails.geojson` |
-| `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Tom Miller Dam 1940; Mansfield Dam 1941) | `data/geojson/colorado_river_dams.geojson` |
-| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview | Both files above |
+| `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville) over today's river and approximate modern roads | `1839_austin_trails.geojson`, `colorado_river_modern.geojson` |
+| `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Tom Miller Dam 1940; Mansfield Dam 1941) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
+| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview | All three files above |
 | `joe_texas_locations.{png,svg,html}` | Statewide map (with a zoomed Austin-area inset) of locations from Owen's genealogy/oral-history project with Joe — family origin, extended-family, and work locations | `data/geojson/joe_texas_locations.geojson` |
 
 `joe_texas_locations.*` is personal/biographical content about a real person (Joe, a
@@ -25,9 +25,18 @@ infrastructure-archive subject matter otherwise covered here.
 
 - **Coordinates**: all output geometry is read directly from the source GeoJSON (WGS84
   lon/lat), reprojected to EPSG:32614 (UTM 14N) only for accurate static-map scale bars.
+- **River and lakes**: the static maps draw the Colorado River, Lake Travis, Lake Austin and Lady
+  Bird Lake as they are **today**, from TxGIO's copy of the USGS National Hydrography Dataset
+  (public domain, `data/geojson/colorado_river_modern.geojson`), thinned to about 20 m. The river
+  of 1839 ran differently in places, and the lakes came with later dams, so don't read the 1839
+  roads against this shoreline. The interactive maps show the river of their own background map.
+  Until 2026-12-25 the river was a line of nine points placed by hand, up to 6.8 km from the real
+  course at the bend below Mansfield Dam.
+- **Dam points**: they lie 430 to 480 m from the river in this data, because the points are
+  approximate. They haven't been moved.
 - **Modern reference layer**: the static PNG/SVG maps do not carry a photographic or
   street-tile basemap. Instead they draw a small, hand-placed set of modern reference
-  corridors and landmarks (river/lake course, MoPac, IH-35, Riverside Dr/Burleson Rd, Manor
+  corridors and landmarks (MoPac, IH-35, Riverside Dr/Burleson Rd, Manor
   Rd/US 290, the Capitol, Barton Springs) for visual orientation. These are general-knowledge
   landmark locations, not surveyed data — the same "approximate / planning-grade" spirit the
   repo already uses for its own digitized trail lines. Treat this layer as schematic context,
