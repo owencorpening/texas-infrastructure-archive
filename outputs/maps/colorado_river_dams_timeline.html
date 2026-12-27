@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_17a1237a2c92492d1973542f496f4e03 {
+                #map_c4f9bdf45b868c1e671135d7d7e19386 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -266,14 +266,14 @@
     </div>
     
     
-            <div class="folium-map" id="map_17a1237a2c92492d1973542f496f4e03" ></div>
+            <div class="folium-map" id="map_c4f9bdf45b868c1e671135d7d7e19386" ></div>
         
 </body>
 <script>
     
     
-            var map_17a1237a2c92492d1973542f496f4e03 = L.map(
-                "map_17a1237a2c92492d1973542f496f4e03",
+            var map_c4f9bdf45b868c1e671135d7d7e19386 = L.map(
+                "map_c4f9bdf45b868c1e671135d7d7e19386",
                 {
                     center: [30.3, -97.8],
                     crs: L.CRS.EPSG3857,
@@ -290,14 +290,14 @@
 
         
     
-            var tile_layer_cac2dffe3da767e86b6ad82e1cdf8586 = L.tileLayer(
-                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            var tile_layer_6e813af81c452f7212f7a0fbfd3bbf6b = L.tileLayer(
+                "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
-  "maxZoom": 19,
-  "maxNativeZoom": 19,
+  "maxZoom": 18,
+  "maxNativeZoom": 16,
   "noWrap": false,
-  "attribution": "\u00a9 OpenStreetMap contributors",
+  "attribution": "Map services and data available from \u003ca href=\"https://www.usgs.gov/programs/national-geospatial-program\"\u003eU.S. Geological Survey, National Geospatial Program\u003c/a\u003e",
   "subdomains": "abc",
   "detectRetina": false,
   "tms": false,
@@ -307,104 +307,104 @@
             );
         
     
-            tile_layer_cac2dffe3da767e86b6ad82e1cdf8586.addTo(map_17a1237a2c92492d1973542f496f4e03);
+            tile_layer_6e813af81c452f7212f7a0fbfd3bbf6b.addTo(map_c4f9bdf45b868c1e671135d7d7e19386);
         
     
-            var feature_group_6561db5302537fbf650c6dec3c8213f6 = L.featureGroup(
+            var feature_group_6b99a467c8daaf6ce5857624ace50f64 = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_marker_bcd6e206483bf98e1ae083895067d145 = L.circleMarker(
+            var circle_marker_363370a5acc0b11fd396548720e4b09b = L.circleMarker(
                 [30.294058, -97.786405],
                 {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b23a48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_6561db5302537fbf650c6dec3c8213f6);
+            ).addTo(feature_group_6b99a467c8daaf6ce5857624ace50f64);
         
     
-        var popup_79555018fc7e72e20bba058b763c051c = L.popup({
+        var popup_6ad5b7e319a1c56e48fa7ba76f26c061 = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_24b6086538fec3fa28d595df68c88de6 = $(`<div id="html_24b6086538fec3fa28d595df68c88de6" style="width: 100.0%; height: 100.0%;"><b>Austin Dam (1893-1900)</b><br>Construction year: 1893<br>Collapse year: 1900<br><i>Last stone laid May 2, 1893; broke in the flood of April 7, 1900. A second Austin Dam followed on the site, and Tom Miller Dam stands on the remains of both. No source gives this dam's own coordinates, so it has Tom Miller Dam's.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01086/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01086 (Tom Miller Dam); same site according to the Lower Colorado River Authority (LCRA)</a></div>`)[0];
-                popup_79555018fc7e72e20bba058b763c051c.setContent(html_24b6086538fec3fa28d595df68c88de6);
+                var html_9fa240e5cc72c9dfa6b657338c0edc2b = $(`<div id="html_9fa240e5cc72c9dfa6b657338c0edc2b" style="width: 100.0%; height: 100.0%;"><b>Austin Dam (1893-1900)</b><br>Construction year: 1893<br>Collapse year: 1900<br><i>Last stone laid May 2, 1893; broke in the flood of April 7, 1900. A second Austin Dam followed on the site, and Tom Miller Dam stands on the remains of both. No source gives this dam's own coordinates, so it has Tom Miller Dam's.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01086/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01086 (Tom Miller Dam); same site according to the Lower Colorado River Authority (LCRA)</a></div>`)[0];
+                popup_6ad5b7e319a1c56e48fa7ba76f26c061.setContent(html_9fa240e5cc72c9dfa6b657338c0edc2b);
             
         
 
-        circle_marker_bcd6e206483bf98e1ae083895067d145.bindPopup(popup_79555018fc7e72e20bba058b763c051c)
+        circle_marker_363370a5acc0b11fd396548720e4b09b.bindPopup(popup_6ad5b7e319a1c56e48fa7ba76f26c061)
         ;
 
         
     
     
-            var circle_marker_df97f6309382d8d724ed75399abcc27b = L.circleMarker(
+            var circle_marker_b575b838805306704b1df36b5256e7ae = L.circleMarker(
                 [30.294058, -97.786405],
                 {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f6f4f", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_6561db5302537fbf650c6dec3c8213f6);
+            ).addTo(feature_group_6b99a467c8daaf6ce5857624ace50f64);
         
     
-        var popup_79eb06a0977d4d297d58e0de8263049f = L.popup({
+        var popup_dd2e67bced1581fd4e4176b70c96c582 = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_7902b90ec9afb0660c2ebc1b4f7bef1e = $(`<div id="html_7902b90ec9afb0660c2ebc1b4f7bef1e" style="width: 100.0%; height: 100.0%;"><b>Tom Miller Dam</b><br>Construction year: 1940<br>Operator: LCRA<br>Impoundment: Lake Austin<br><i>Built by LCRA on the remains of the two earlier Austin Dams. Completed in 1940 according to LCRA; the NID and the Texas Water Development Board say 1939, with first power on March 31, 1940.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01086/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01086</a></div>`)[0];
-                popup_79eb06a0977d4d297d58e0de8263049f.setContent(html_7902b90ec9afb0660c2ebc1b4f7bef1e);
+                var html_a14a6d31d55748a1fa8e7cc4705c8ac2 = $(`<div id="html_a14a6d31d55748a1fa8e7cc4705c8ac2" style="width: 100.0%; height: 100.0%;"><b>Tom Miller Dam</b><br>Construction year: 1940<br>Operator: LCRA<br>Impoundment: Lake Austin<br><i>Built by LCRA on the remains of the two earlier Austin Dams. Completed in 1940 according to LCRA; the NID and the Texas Water Development Board say 1939, with first power on March 31, 1940.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01086/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01086</a></div>`)[0];
+                popup_dd2e67bced1581fd4e4176b70c96c582.setContent(html_a14a6d31d55748a1fa8e7cc4705c8ac2);
             
         
 
-        circle_marker_df97f6309382d8d724ed75399abcc27b.bindPopup(popup_79eb06a0977d4d297d58e0de8263049f)
+        circle_marker_b575b838805306704b1df36b5256e7ae.bindPopup(popup_dd2e67bced1581fd4e4176b70c96c582)
         ;
 
         
     
     
-            var circle_marker_35e4fe35d278ec262d194749188becd4 = L.circleMarker(
+            var circle_marker_7b7506e665534db9c2c4d43a1e89d07c = L.circleMarker(
                 [30.392217, -97.907341],
                 {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c5f8a", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_6561db5302537fbf650c6dec3c8213f6);
+            ).addTo(feature_group_6b99a467c8daaf6ce5857624ace50f64);
         
     
-        var popup_4f9de127d2625997c51d4c4798632acc = L.popup({
+        var popup_c72c3d511cf9067e38e00116a4256752 = L.popup({
   "maxWidth": 320,
 });
 
         
             
-                var html_0f57561069ed9ff0c69e3e34442c0888 = $(`<div id="html_0f57561069ed9ff0c69e3e34442c0888" style="width: 100.0%; height: 100.0%;"><b>Mansfield Dam</b><br>Construction year: 1942<br>Operator: LCRA<br>Impoundment: Lake Travis<br><i>Built 1937 to 1942 by LCRA and the U.S. Bureau of Reclamation, first as Marshall Ford Dam. A lower dam was complete in July 1939 and was then raised; first power on January 27, 1941; finished in May 1942.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01087/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01087</a></div>`)[0];
-                popup_4f9de127d2625997c51d4c4798632acc.setContent(html_0f57561069ed9ff0c69e3e34442c0888);
+                var html_7ccf5839efc80903201e5b2cd1e20bad = $(`<div id="html_7ccf5839efc80903201e5b2cd1e20bad" style="width: 100.0%; height: 100.0%;"><b>Mansfield Dam</b><br>Construction year: 1942<br>Operator: LCRA<br>Impoundment: Lake Travis<br><i>Built 1937 to 1942 by LCRA and the U.S. Bureau of Reclamation, first as Marshall Ford Dam. A lower dam was complete in July 1939 and was then raised; first power on January 27, 1941; finished in May 1942.</i><br>Position: <a href="https://nid.sec.usace.army.mil/api/dams/TX01087/inventory">National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01087</a></div>`)[0];
+                popup_c72c3d511cf9067e38e00116a4256752.setContent(html_7ccf5839efc80903201e5b2cd1e20bad);
             
         
 
-        circle_marker_35e4fe35d278ec262d194749188becd4.bindPopup(popup_4f9de127d2625997c51d4c4798632acc)
+        circle_marker_7b7506e665534db9c2c4d43a1e89d07c.bindPopup(popup_c72c3d511cf9067e38e00116a4256752)
         ;
 
         
     
     
-            feature_group_6561db5302537fbf650c6dec3c8213f6.addTo(map_17a1237a2c92492d1973542f496f4e03);
+            feature_group_6b99a467c8daaf6ce5857624ace50f64.addTo(map_c4f9bdf45b868c1e671135d7d7e19386);
         
     
-            var layer_control_6d324138837cb9336b55ba702e8ab5ce_layers = {
+            var layer_control_2e564cd185b274869cca2e0dcab71fd7_layers = {
                 base_layers : {
-                    "openstreetmap" : tile_layer_cac2dffe3da767e86b6ad82e1cdf8586,
+                    "USGS Topo (today)" : tile_layer_6e813af81c452f7212f7a0fbfd3bbf6b,
                 },
                 overlays :  {
-                    "Colorado River dams" : feature_group_6561db5302537fbf650c6dec3c8213f6,
+                    "Colorado River dams" : feature_group_6b99a467c8daaf6ce5857624ace50f64,
                 },
             };
-            let layer_control_6d324138837cb9336b55ba702e8ab5ce = L.control.layers(
-                layer_control_6d324138837cb9336b55ba702e8ab5ce_layers.base_layers,
-                layer_control_6d324138837cb9336b55ba702e8ab5ce_layers.overlays,
+            let layer_control_2e564cd185b274869cca2e0dcab71fd7 = L.control.layers(
+                layer_control_2e564cd185b274869cca2e0dcab71fd7_layers.base_layers,
+                layer_control_2e564cd185b274869cca2e0dcab71fd7_layers.overlays,
                 {
   "position": "topright",
   "collapsed": false,
   "autoZIndex": true,
 }
-            ).addTo(map_17a1237a2c92492d1973542f496f4e03);
+            ).addTo(map_c4f9bdf45b868c1e671135d7d7e19386);
 
         
 </script>

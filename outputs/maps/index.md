@@ -44,9 +44,13 @@ infrastructure-archive subject matter otherwise covered here.
   landmark locations, not surveyed data — the same "approximate / planning-grade" spirit the
   repo already uses for its own digitized trail lines. Treat this layer as schematic context,
   not a precise basemap.
-- **Interactive HTML maps**: built with Folium/Leaflet and reference a live OpenStreetMap tile
-  layer (`© OpenStreetMap contributors`). Tiles load in the viewer's own browser when the file
-  is opened, over the viewer's own network connection — they are not bundled into the file.
+- **Interactive HTML maps**: built with Folium/Leaflet over the USGS National Map's topographic
+  background, which is in the public domain and needs no key. Open the file from disk or serve it;
+  both work. The background and the map library load over the viewer's own network connection; they
+  are not bundled into the file, so the maps need the internet. If only the background fails to
+  load, the roads, dams and places still show. It has no detail past zoom 16; closer in, it is
+  enlarged. Until 2026-12-27 the background was OpenStreetMap's own tiles, which refuse a page
+  opened from disk ("Access blocked") because it sends no Referer.
   Each interactive map includes popups sourced from the GeoJSON `properties` (provenance,
   notes, construction/collapse years, etc.) and a layer toggle on the overview map.
 - **Dam label offsets**: Austin Dam (1893) and Tom Miller Dam (1940) share one
