@@ -7,6 +7,7 @@ data file, so it can't lean on anything else in the repo.
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -86,6 +87,35 @@ def collection(*features):
         for props, kind, coordinates in features]})
 
 
+def background_problems(page):
+    """Why the background of an interactive map would fail when the file is opened from disk (issue #10)."""
+    layers = re.findall(r"L\.tileLayer\(\s*(\"[^\"]*\")", page)
+    problems = [] if layers else ["no background"]
+    for address in map(json.loads, layers):
+        # Only addresses tried from disk, without a Referer. OpenStreetMap's own tiles refuse that.
+        if not address.startswith("https://basemap.nationalmap.gov/"):
+            problems.append(f"not known to work from disk: {address}")
+    if "U.S. Geological Survey, National Geospatial Program" not in page:
+        problems.append("the credit that the USGS asks for is missing")
+    return problems
+
+
+class Background(unittest.TestCase):
+    """Needs no map packages, so it also runs on pull requests."""
+
+    def test_the_maps_in_the_repo_work_from_disk(self):
+        pages = sorted((REPO / "outputs/maps").glob("*.html"))
+        self.assertTrue(pages)
+        for page in pages:
+            with self.subTest(page.name):
+                self.assertEqual(background_problems(page.read_text(encoding="utf-8")), [])
+
+    def test_openstreetmaps_own_tiles_are_refused(self):
+        page = 'L.tileLayer(\n "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {})'
+        self.assertIn("not known to work from disk: https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                      background_problems(page))
+
+
 class Copy(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -139,6 +169,7 @@ class Drawing(Copy):
         self.assertTrue(new[f"outputs/maps/{name}.png"].startswith(b"\x89PNG"))
         self.assertIn(b"</svg>", new[f"outputs/maps/{name}.svg"])
         page = new[f"outputs/maps/{name}.html"].decode()
+        self.assertEqual(background_problems(page), [])
         drawn = "\n".join(json.loads((self.home / f"{name}.svg.json").read_text()))
         for title, (lon, lat) in features.items():
             self.assertIn(title, drawn)

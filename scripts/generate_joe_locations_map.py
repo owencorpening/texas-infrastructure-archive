@@ -12,7 +12,7 @@ Notes:
   boundary vertices from general geographic knowledge, not a surveyed/authoritative
   boundary file) rather than a photographic basemap. It's for orientation only.
 
-  The interactive HTML map (via folium/Leaflet) DOES reference a live OpenStreetMap
+  The interactive HTML map (via folium/Leaflet) DOES reference a live USGS National Map
   tile layer, which loads in the viewer's own browser when the file is opened.
 """
 
@@ -32,6 +32,19 @@ OUT_DIR = os.path.join(REPO, "outputs", "maps")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 JOE_PATH = os.path.join(DATA_DIR, "joe_texas_locations.geojson")
+
+# Background of the interactive maps. Not OpenStreetMap's own tiles: its tile policy requires a
+# Referer, which a page opened from disk doesn't send, so every tile came back as "Access blocked".
+# The National Map is in the public domain, needs no key, and asks only for this credit:
+# https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map
+BACKGROUND = {
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+    "name": "USGS Topo (today)",
+    "attr": 'Map services and data available from <a href="https://www.usgs.gov/programs/national-geospatial-program">'
+            'U.S. Geological Survey, National Geospatial Program</a>',
+    "max_native_zoom": 16,  # it has no closer tiles; past this the browser enlarges them
+    "max_zoom": 18,
+}
 
 WGS84 = "EPSG:4326"
 UTM14N = "EPSG:32614"
@@ -187,8 +200,8 @@ def build_interactive():
     with open(JOE_PATH) as f:
         gj = json.load(f)
 
-    m = folium.Map(location=[31.0, -99.5], zoom_start=6, tiles="OpenStreetMap",
-                    attr="© OpenStreetMap contributors")
+    m = folium.Map(location=[31.0, -99.5], zoom_start=6, tiles=None)
+    folium.TileLayer(**BACKGROUND).add_to(m)
 
     for cat, color in CATEGORY_COLORS.items():
         layer = folium.FeatureGroup(name=CATEGORY_LABELS[cat])

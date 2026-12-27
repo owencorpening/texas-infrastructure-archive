@@ -15,7 +15,7 @@ Notes on the "modern reference" layer:
   reference coordinates are general-knowledge landmark locations, not surveyed data, and are
   labeled as approximate everywhere they appear.
 
-  The interactive HTML maps (via folium/Leaflet) DO reference a live OpenStreetMap tile layer.
+  The interactive HTML maps (via folium/Leaflet) DO reference a live USGS National Map tile layer.
   That tile layer loads in the viewer's own browser over the viewer's own network connection
   when the HTML file is opened -- it is not fetched at generation time.
 """
@@ -39,6 +39,19 @@ os.makedirs(OUT_DIR, exist_ok=True)
 TRAILS_PATH = os.path.join(DATA_DIR, "1839_austin_trails.geojson")
 DAMS_PATH = os.path.join(DATA_DIR, "colorado_river_dams.geojson")
 WATER_PATH = os.path.join(DATA_DIR, "colorado_river_modern.geojson")
+
+# Background of the interactive maps. Not OpenStreetMap's own tiles: its tile policy requires a
+# Referer, which a page opened from disk doesn't send, so every tile came back as "Access blocked".
+# The National Map is in the public domain, needs no key, and asks only for this credit:
+# https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map
+BACKGROUND = {
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+    "name": "USGS Topo (today)",
+    "attr": 'Map services and data available from <a href="https://www.usgs.gov/programs/national-geospatial-program">'
+            'U.S. Geological Survey, National Geospatial Program</a>',
+    "max_native_zoom": 16,  # it has no closer tiles; past this the browser enlarges them
+    "max_zoom": 18,
+}
 
 WGS84 = "EPSG:4326"
 UTM14N = "EPSG:32614"  # meters, appropriate for Austin, TX -- used only for accurate scale bars
@@ -358,7 +371,7 @@ def build_overview_map():
 
 
 # ---------------------------------------------------------------------------
-# Interactive HTML (folium/Leaflet). Live OSM tiles load in the viewer's
+# Interactive HTML (folium/Leaflet). Live USGS tiles load in the viewer's
 # own browser when the file is opened -- not fetched at generation time.
 # ---------------------------------------------------------------------------
 
@@ -396,8 +409,8 @@ def build_interactive(mode):
     with open(DAMS_PATH) as f:
         dams_gj = json.load(f)
 
-    m = folium.Map(location=[30.30, -97.80], zoom_start=11, tiles="OpenStreetMap",
-                    attr="© OpenStreetMap contributors")
+    m = folium.Map(location=[30.30, -97.80], zoom_start=11, tiles=None)
+    folium.TileLayer(**BACKGROUND).add_to(m)
 
     if mode in ("trails", "overview"):
         trail_layer = folium.FeatureGroup(name="1839 trail alignments (Republic era)")
