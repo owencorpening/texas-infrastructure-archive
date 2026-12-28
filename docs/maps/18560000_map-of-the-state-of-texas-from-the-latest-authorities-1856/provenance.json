@@ -13,5 +13,16 @@
     "population notes"
   ],
   "image_file": "assets/maps/18560000_map-of-the-state-of-texas-from-the-latest-authorities-1856.jpg",
-  "notes": "Title spelling in the source record uses 'Lastest'."
+  "notes": "Title spelling in the source record uses 'Lastest'.",
+  "rights": {
+    "status": "not stated by the source",
+    "statements": [
+      {
+        "statement": "The contents of The Portal to Texas History (digital content including images, text, and sound and video recordings) are made publicly available by the collection-holding partners for use in research, teaching, and private study. For the full terms of use, see https://texashistory.unt.edu/terms-of-use/",
+        "stated_by": "The Portal to Texas History",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth50234/",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
 }

@@ -11,5 +11,16 @@
     "U.S. Traders Road"
   ],
   "image_file": "assets/maps/18410000_map-of-texas-ikin.jpg",
-  "notes": "From Arthur Ikin's 'Texas: its history, topography, agriculture, commerce and general statistics'."
+  "notes": "From Arthur Ikin's 'Texas: its history, topography, agriculture, commerce and general statistics'.",
+  "rights": {
+    "status": "not stated by the source",
+    "statements": [
+      {
+        "statement": "The contents of The Portal to Texas History (digital content including images, text, and sound and video recordings) are made publicly available by the collection-holding partners for use in research, teaching, and private study. For the full terms of use, see https://texashistory.unt.edu/terms-of-use/",
+        "stated_by": "The Portal to Texas History",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth50217/",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
 }
