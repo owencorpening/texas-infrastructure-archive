@@ -10,5 +10,22 @@
     "geographic features"
   ],
   "image_file": "assets/maps/18350000_texas-1835.jpg",
-  "notes": "Map predates the Texas Declaration of Independence."
+  "notes": "Map predates the Texas Declaration of Independence.",
+  "rights": {
+    "status": "non-commercial use only",
+    "statements": [
+      {
+        "statement": "Any use of content downloaded or printed from this site is limited to non-commercial personal or educational use, including fair use as directed by U.S. copyright laws. For more information or for reproduction requests, please contact Special Collections",
+        "stated_by": "University of Texas at Arlington Libraries, which holds the map",
+        "url": "https://mavmatrix.uta.edu/specialcollections_cartographicconnections/124/",
+        "checked": "2026-12-27"
+      },
+      {
+        "statement": "The contents of The Portal to Texas History (digital content including images, text, and sound and video recordings) are made publicly available by the collection-holding partners for use in research, teaching, and private study. For the full terms of use, see https://texashistory.unt.edu/terms-of-use/",
+        "stated_by": "The Portal to Texas History",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth50212/",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
 }

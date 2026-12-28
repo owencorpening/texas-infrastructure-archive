@@ -15,5 +15,16 @@
     "northern Texas inset"
   ],
   "image_file": "assets/maps/18600000_johnsons-new-map-of-the-state-of-texas.jpg",
-  "notes": "Source record gives an approximate 1860s date."
+  "notes": "Source record gives an approximate 1860s date.",
+  "rights": {
+    "status": "not stated by the source",
+    "statements": [
+      {
+        "statement": "The contents of The Portal to Texas History (digital content including images, text, and sound and video recordings) are made publicly available by the collection-holding partners for use in research, teaching, and private study. For the full terms of use, see https://texashistory.unt.edu/terms-of-use/",
+        "stated_by": "The Portal to Texas History",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth20774/",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
 }

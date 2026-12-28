@@ -11,5 +11,16 @@
     "western U.S. inset"
   ],
   "image_file": "assets/maps/18410001_map-of-texas-arrowsmith.jpg",
-  "notes": "Atlas-style map with Texas and adjacent areas."
+  "notes": "Atlas-style map with Texas and adjacent areas.",
+  "rights": {
+    "status": "not stated by the source",
+    "statements": [
+      {
+        "statement": "The contents of The Portal to Texas History (digital content including images, text, and sound and video recordings) are made publicly available by the collection-holding partners for use in research, teaching, and private study. For the full terms of use, see https://texashistory.unt.edu/terms-of-use/",
+        "stated_by": "The Portal to Texas History",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth493577/",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
 }
