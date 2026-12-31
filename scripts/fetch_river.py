@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fetch the Colorado River and its lakes around Austin from TxGIO, once, and save
+Fetch the Colorado River and its lakes, from Lake Buchanan to Austin, from TxGIO, once, and save
 them small as data/geojson/colorado_river_modern.geojson. The maps read that
 file, so making them needs no network. Run this only to refresh it:
 
@@ -26,19 +26,28 @@ OUT = Path(__file__).resolve().parent.parent / "data/geojson/colorado_river_mode
 SERVICE = "https://feature.geographic.texas.gov/arcgis/rest/services/Hydrography/Tx_Rivers_Streams_Waterbodies/MapServer"
 LAYERS = {  # layer number: what to take from it
     1: ["Colorado River"],
-    0: ["Lake Travis", "Lake Austin", "Lady Bird Lake"],
+    0: ["Lake Buchanan", "Inks Lake", "Lake Lyndon B Johnson", "Lake Marble Falls", "Lake Travis", "Lake Austin", "Lady Bird Lake"],
 }
-AREA = (-97.98, 30.15, -97.63, 30.46)  # a little more than the maps show
+# TxGIO's record of this lake has no name. It is Inks Lake by its size and level: 3.181 sq km at
+# 270.7 m there; 788 acres at 888.22 ft according to the Texas Water Development Board.
+UNNAMED = {"69727741": "Inks Lake"}  # permanent_identifier: name
+AREA = (-98.6, 30.15, -97.63, 30.97)  # a little more than the maps show
 THIN = 0.0002  # degrees, about 20 m: one dot of the printed maps
 WAIT = 3  # seconds between requests
 
 
 def ask(layer, names):
     """One layer's features with these names, as GeoJSON features."""
+    where = "gnis_name IN (%s)" % ",".join(f"'{n}'" for n in names)
+    ids = [i for i, name in UNNAMED.items() if name in names]
+    fields = "gnis_name,fdate"
+    if ids:  # the river layer has no such field
+        fields += ",permanent_identifier"
+        where += " OR permanent_identifier IN (%s)" % ",".join(f"'{i}'" for i in ids)
     query = urllib.parse.urlencode({
-        "where": "gnis_name IN (%s)" % ",".join(f"'{n}'" for n in names),
+        "where": where,
         "geometry": ",".join(map(str, AREA)), "geometryType": "esriGeometryEnvelope", "inSR": 4326,
-        "outSR": 4326, "outFields": "gnis_name,fdate", "geometryPrecision": 5, "f": "geojson"})
+        "outSR": 4326, "outFields": fields, "geometryPrecision": 5, "f": "geojson"})
     with urllib.request.urlopen(f"{SERVICE}/{layer}/query?{query}", timeout=60) as answer:
         data = json.loads(answer.read())
     if "error" in data or data.get("type") != "FeatureCollection":
@@ -46,6 +55,11 @@ def ask(layer, names):
     if data.get("exceededTransferLimit") or data.get("properties", {}).get("exceededTransferLimit"):
         raise ValueError("the service sent only part of the features")
     return data["features"]
+
+
+def name_of(feature):
+    known = feature["properties"]
+    return known["gnis_name"] or UNNAMED.get(known.get("permanent_identifier"))
 
 
 def rounded(value):
@@ -56,7 +70,7 @@ def small(features, names, today):
     """One feature for each name: its pieces joined, cut to the area and thinned."""
     result = []
     for name in names:
-        found = [f for f in features if f["properties"]["gnis_name"] == name]
+        found = [f for f in features if name_of(f) == name]
         whole = unary_union([shape(f["geometry"]) for f in found])
         if whole.geom_type == "MultiLineString":
             whole = linemerge(whole)

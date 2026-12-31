@@ -13,8 +13,8 @@ regenerate its files after any edit to the source GeoJSON.
 | File | Description | Source data |
 |---|---|---|
 | `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville) over today's river and approximate modern roads | `1839_austin_trails.geojson`, `colorado_river_modern.geojson` |
-| `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Tom Miller Dam 1940; Mansfield Dam 1942) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
-| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview | All three files above |
+| `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Buchanan and Inks 1938; Tom Miller 1940; Mansfield 1942; Alvin Wirtz and Max Starcke 1951; Longhorn 1960) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
+| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview. The PNG and SVG show the dams around Austin; the HTML has all of them | All three files above |
 | `joe_texas_locations.{png,svg,html}` | Statewide map (with a zoomed Austin-area inset) of locations from Owen's genealogy/oral-history project with Joe — family origin, extended-family, and work locations | `data/geojson/joe_texas_locations.geojson` |
 
 `joe_texas_locations.*` is personal/biographical content about a real person (Joe, a
@@ -25,18 +25,21 @@ infrastructure-archive subject matter otherwise covered here.
 
 - **Coordinates**: all output geometry is read directly from the source GeoJSON (WGS84
   lon/lat), reprojected to EPSG:32614 (UTM 14N) only for accurate static-map scale bars.
-- **River and lakes**: the static maps draw the Colorado River, Lake Travis, Lake Austin and Lady
-  Bird Lake as they are **today**, from TxGIO's copy of the USGS National Hydrography Dataset
+- **River and lakes**: the static maps draw the Colorado River and its lakes, from Lake Buchanan to
+  Lady Bird Lake, as they are **today**, from TxGIO's copy of the USGS National Hydrography Dataset
   (public domain, `data/geojson/colorado_river_modern.geojson`), thinned to about 20 m. The river
   of 1839 ran differently in places, and the lakes came with later dams, so don't read the 1839
   roads against this shoreline. The interactive maps show the river of their own background map.
   Until 2026-12-25 the river was a line of nine points placed by hand, up to 6.8 km from the real
   course at the bend below Mansfield Dam.
-- **Dam points**: Tom Miller Dam and Mansfield Dam are where the National Inventory of Dams puts
-  them, 8 m and 6 m from the river line. Until 2026-12-26 the points had no source and were 430 to
+- **Dam points**: each dam is where the National Inventory of Dams puts it, 16 m or less from the
+  river line. Until 2026-12-26 the points of Tom Miller Dam and Mansfield Dam had no source and were 430 to
   480 m off, and Mansfield Dam was dated 1941 instead of 1942. Data.gov lists the inventory's data as
   CC0, though it also marks its access level "non-public"; the inventory's own site shows these
   positions to anyone, without signing in.
+- **Dam years**: the year a dam was completed. Where sources disagree, the map uses LCRA's year and
+  the point's notes give the other: Tom Miller Dam (the inventory says 1939) and Buchanan Dam (the
+  inventory says 1937).
 - **Modern reference layer**: the static PNG/SVG maps do not carry a photographic or
   street-tile basemap. Instead they draw a small, hand-placed set of modern reference
   corridors and landmarks (MoPac, IH-35, Riverside Dr/Burleson Rd, Manor
@@ -55,7 +58,7 @@ infrastructure-archive subject matter otherwise covered here.
   notes, construction/collapse years, etc.) and a layer toggle on the overview map.
 - **Dam label offsets**: Austin Dam (1893) and Tom Miller Dam (1940) share one
   point: Tom Miller Dam was built on the remains of the first, according to the LCRA. So their static-map labels are
-  offset with a thin leader line for legibility. The underlying point geometry is unchanged.
+  offset with a thin leader line for legibility, as are most others on the dams map. The underlying point geometry is unchanged.
 - Provenance for each dataset lives in the source files' own `properties` (see
   `data/geojson/README.md`'s conventions). No `docs/infrastructure/` folder existed in this
   repo checkout at generation time — the repo's top-level `README.md` describes it as the

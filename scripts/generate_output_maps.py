@@ -58,7 +58,7 @@ UTM14N = "EPSG:32614"  # meters, appropriate for Austin, TX -- used only for acc
 
 # What the maps show, as west, south, east, north. The water goes on past the edge.
 FRAME = (-97.965, 30.15, -97.64, 30.445)
-DAMS_FRAME = (-97.965, 30.225, -97.665, 30.445)
+DAMS_FRAME = (-98.56, 30.19, -97.64, 30.965)  # Lake Buchanan to Austin
 
 WATER_COLOR = "#a9cbe0"
 WATER_LABEL = "Colorado River and lakes today (modern course)"
@@ -93,8 +93,11 @@ ERA_COLORS = {
 
 DAM_ERA_COLORS = {
     1893: "#b23a48",  # Austin Dam (1893-1900) -- failed
+    1938: "#b5651d",  # Buchanan Dam and Inks Dam
     1940: "#2f6f4f",  # Tom Miller Dam
     1942: "#2c5f8a",  # Mansfield Dam
+    1951: "#6b4c9a",  # Alvin Wirtz Dam and Max Starcke Dam
+    1960: "#0f8b8d",  # Longhorn Dam
 }
 
 
@@ -107,7 +110,9 @@ def load(path):
 
 def draw_water(ax, frame):
     """The river as a line and the lakes as shapes, and the map cut to the frame."""
-    water = load(WATER_PATH).to_crs(UTM14N)
+    west, south, east, north = frame
+    water = load(WATER_PATH)
+    water = water.clip(box(west - 0.01, south - 0.01, east + 0.01, north + 0.01)).to_crs(UTM14N)
     lines = water.geom_type.isin(["LineString", "MultiLineString"])
     # Drawn opaque in one color: the river also runs through the lakes.
     if lines.any():
@@ -129,12 +134,12 @@ def landmarks_gdf():
     return gpd.GeoDataFrame(rows, crs=WGS84)
 
 
-def add_scalebar_and_north(ax, top=0.97):
-    """Call this once the map has its frame. Both spots are clear of the water, the roads and the legends."""
+def add_scalebar_and_north(ax, top=0.97, left=0.61, length=5000):
+    """Call this once the map has its frame. Both spots are clear of the water, the roads and the legends.
+    The length is in meters."""
     west, east = ax.get_xlim()
     south, north = ax.get_ylim()
-    length = 5000  # meters
-    x0, y0 = west + 0.61 * (east - west), south + 0.07 * (north - south)
+    x0, y0 = west + left * (east - west), south + 0.07 * (north - south)
     ax.plot([x0, x0 + length], [y0, y0], color="black", lw=2, solid_capstyle="butt")
     ax.text(x0 + length / 2, y0 + 0.006 * (north - south), f"{length/1000:g} km", ha="center", va="bottom", fontsize=8)
     ax.annotate("N", xy=(0.95, top), xytext=(0.95, top - 0.07), xycoords="axes fraction",
@@ -237,12 +242,16 @@ def build_dams_map():
     dams_utm = dams.to_crs(UTM14N)
 
     # Nudge the two co-located points (Austin Dam 1893, Tom Miller Dam 1940 -- built on its
-    # remains) apart for legibility; Mansfield Dam sits far enough upstream to need none.
-    offsets = {"Austin Dam (1893-1900)": (-700, 900), "Tom Miller Dam": (900, -900)}
+    # remains) apart, and the other labels off the lakes and off each other, for legibility.
+    offsets = {"Austin Dam (1893-1900)": (3500, 4500), "Tom Miller Dam": (-6500, -3000), "Longhorn Dam": (-1000, -2800),
+               "Mansfield Dam": (7500, 1500), "Buchanan Dam": (-6500, -1500), "Inks Dam": (6500, -2500),
+               "Alvin Wirtz Dam": (-4500, -4500), "Max Starcke Dam": (5000, 3000)}
 
     fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
     draw_water(ax, DAMS_FRAME)
-    places = {"Lake Travis": Point(-97.915, 30.434), "Lake Austin": Point(-97.873, 30.338), "Lady Bird Lake": Point(-97.757, 30.257)}
+    places = {"Lake Buchanan": Point(-98.29, 30.87), "Inks Lake": Point(-98.335, 30.752), "Lake LBJ": Point(-98.46, 30.62),
+              "Lake Marble Falls": Point(-98.29, 30.527), "Lake Travis": Point(-98.0, 30.53),
+              "Lake Austin": Point(-97.935, 30.297), "Lady Bird Lake": Point(-97.70, 30.275)}
     for name, at in gpd.GeoSeries(places, crs=WGS84).to_crs(UTM14N).items():
         ax.text(at.x, at.y, name, fontsize=8, color="#3d7ea6", zorder=2, ha="center")
 
@@ -259,7 +268,7 @@ def build_dams_map():
                     xytext=(0, 14 if dy >= 0 else -4), textcoords="offset points", va="bottom" if dy >= 0 else "top",
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")])
 
-    style_axes(fig, ax, "Colorado River Dams, Austin Area",
+    style_axes(fig, ax, "Colorado River Dams, Lake Buchanan to Austin",
                "Construction-era timeline of water infrastructure on the Colorado River")
 
     legend_elems = [
@@ -269,25 +278,28 @@ def build_dams_map():
     ax.legend(handles=legend_elems, title="Construction year", loc="lower left", fontsize=8, title_fontsize=8.5, frameon=True, framealpha=0.9)
 
     # timeline inset (placed within the map's empty upper-right area, well clear of the title band)
-    tl_ax = fig.add_axes([0.60, 0.68, 0.35, 0.08])
-    dams_sorted = dams.sort_values("construction_year").reset_index(drop=True)
-    tl_ax.hlines(0, 1885, 1948, color="#999999", lw=1.5, zorder=1)
-    for i, (_, row) in enumerate(dams_sorted.iterrows()):
-        y = row["construction_year"]
-        up = (i % 2 == 0)
+    tl_ax = fig.add_axes([0.46, 0.70, 0.42, 0.08])
+    tl_ax.hlines(0, 1885, 1965, color="#999999", lw=1.5, zorder=1)
+    years = sorted({int(y) for y in dams["construction_year"]})
+    for i, y in enumerate(years):
+        close_before = i > 0 and y - years[i - 1] < 6
+        close_after = i + 1 < len(years) and years[i + 1] - y < 6
+        # Of years close together, the middle ones go below and the outer ones lean away.
+        up = not (close_before and close_after)
+        side = "center" if close_before == close_after else "left" if close_before else "right"
         tl_ax.scatter([y], [0], s=55, color=DAM_ERA_COLORS.get(y, "#555555"), zorder=2, edgecolor="white")
-        tl_ax.annotate(str(y), (y, 0), xytext=(0, 9 if up else -13), textcoords="offset points",
-                        ha="center", fontsize=6.5, va="bottom" if up else "top")
+        tl_ax.annotate(str(y), (y, 0), xytext=(0, 9 if up else -9), textcoords="offset points",
+                        ha=side, fontsize=6.5, va="bottom" if up else "top")
     for cy in sorted({int(y) for y in dams.get("collapse_year", pd.Series(dtype=float)).dropna()}):
         tl_ax.scatter([cy], [0], s=35, marker="x", color="#b23a48", zorder=2)
         tl_ax.annotate(f"{cy} failure", (cy, 0), xytext=(-2, -13), textcoords="offset points",
                         ha="right", fontsize=6, color="#b23a48", va="top")
-    tl_ax.set_xlim(1885, 1948)
+    tl_ax.set_xlim(1885, 1965)
     tl_ax.set_ylim(-1.6, 1.6)
     tl_ax.axis("off")
     tl_ax.set_title("Timeline", fontsize=7.5, loc="left", pad=2)
 
-    add_scalebar_and_north(ax, top=0.78)  # below the timeline
+    add_scalebar_and_north(ax, top=0.78, left=0.28, length=20000)  # below the timeline
     footer(fig, "Source: data/geojson/colorado_river_dams.geojson. " + WATER_NOTE + "See outputs/maps/index.md.")
 
     fig.subplots_adjust(left=0.03, right=0.97, top=0.83, bottom=0.06)
@@ -302,7 +314,8 @@ def build_dams_map():
 
 def build_overview_map():
     trails = load(TRAILS_PATH).to_crs(UTM14N)
-    dams = load(DAMS_PATH).to_crs(UTM14N)
+    dams = load(DAMS_PATH)
+    dams = dams[dams.within(box(*FRAME))].to_crs(UTM14N)  # those upstream are on the dams map
     roads = modern_roads_gdf().to_crs(UTM14N)
     marks = landmarks_gdf().to_crs(UTM14N)
 
@@ -323,7 +336,7 @@ def build_overview_map():
                     color=ERA_COLORS["Republic of Texas"], xytext=(10, 10), textcoords="offset points",
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")], zorder=5)
 
-    offsets = {"Austin Dam (1893-1900)": (-1400, 1700), "Tom Miller Dam": (1600, -1700)}
+    offsets = {"Austin Dam (1893-1900)": (-1400, 1700), "Tom Miller Dam": (-3200, -1700), "Longhorn Dam": (2600, -1500)}
     for _, row in dams.iterrows():
         year = row["construction_year"]
         color = DAM_ERA_COLORS.get(year, "#555555")
@@ -344,7 +357,7 @@ def build_overview_map():
                     path_effects=[pe.withStroke(linewidth=2.5, foreground="white")], zorder=6)
 
     style_axes(fig, ax, "Austin-Area Historical Infrastructure Overview",
-               "1839 Republic-era trails and Colorado River dams (1893–1942) in shared context")
+               f"1839 Republic-era trails and Colorado River dams ({dams['construction_year'].min()}–{dams['construction_year'].max()}) in shared context")
 
     legend_elems = [
         Line2D([0], [0], color=ERA_COLORS["Republic of Texas"], lw=3, label="1839 trail alignment"),
@@ -356,7 +369,7 @@ def build_overview_map():
     main_legend = ax.legend(handles=legend_elems, loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9)
 
     dam_legend = [plt.Line2D([0], [0], marker="s", color="none", markerfacecolor=c, markersize=8, label=f"{yr}")
-                  for yr, c in DAM_ERA_COLORS.items()]
+                  for yr, c in DAM_ERA_COLORS.items() if yr in set(dams["construction_year"])]
     ax.legend(handles=dam_legend, title="Dam year", loc="lower right", fontsize=7, title_fontsize=7.5, frameon=True, framealpha=0.9)
     ax.add_artist(main_legend)
 
@@ -431,11 +444,15 @@ def build_interactive(mode):
                                  popup=folium.Popup(dam_popup(feat["properties"]), max_width=320)).add_to(dam_layer)
         dam_layer.add_to(m)
 
+    if mode == "dams":
+        west, south, east, north = DAMS_FRAME
+        m.fit_bounds([(south, west), (north, east)])
+
     folium.LayerControl(collapsed=False).add_to(m)
 
     title_map = {
         "trails": "1839 Republic-Era Trails, Austin & Vicinity",
-        "dams": "Colorado River Dams, Austin Area — Construction Timeline",
+        "dams": "Colorado River Dams, Lake Buchanan to Austin — Construction Timeline",
         "overview": "Austin-Area Historical Infrastructure Overview",
     }
     title_html = f'''
