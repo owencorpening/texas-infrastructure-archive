@@ -177,6 +177,8 @@ class Drawing(Copy):
         self.write("data/geojson/el_camino_real_de_los_tejas.geojson", collection(
             ({"name": "Made-up Trail, One County", "trail": "Made-up Trail"}, "LineString", [[-97.75, 30.16], [-97.7, 30.2]]),
             ({"name": "Made-up Trail, Far County"}, "MultiLineString", [[[-99.1, 28.1], [-99.0, 28.2]], [[-99.0, 28.2], [-98.9, 28.2]]])))
+        self.write("data/geojson/cattle_drive_markers.geojson", collection(
+            ({"name": "Made-up Marker", "inscription": ["Made-up wording"], "source": "Made-up Database"}, "Point", [-97.9, 29.8])))
         self.write("data/geojson/chisholm_trail.geojson", collection(
             ({"name": "Made-up Cattle Trail", "source": "Made-up Study", "notes": "Made-up warning"}, "LineString",
              [[-97.8, 30.16], [-97.75, 30.3]])))
@@ -210,12 +212,13 @@ class Drawing(Copy):
                 self.assertEqual(background_problems(page), [])
                 for text in ("Made-up Trail, One County", "Made-up Trail, Far County", "[28.1, -99.1]",
                              "Made-up Cattle Trail", "Made-up Study", "Made-up warning", "[30.16, -97.8]",
+                             "Made-up Marker", "Made-up wording", "Made-up Database", "[29.8, -97.9]",
                              "Made-up Road", "First Made-up Dam"):
                     self.assertIn(text, page)
                 layers = dict(re.findall(r'"([^"]+)" : (feature_group_\w+)', page))
                 shown[name] = [label for label, layer in layers.items() if f"{layer}.addTo(" in page]
             trails = ["El Camino Real de los Tejas (National Park Service route)",
-                      "Chisholm Trail (approximate, National Park Service study)"]
+                      "Chisholm Trail (approximate, National Park Service study)", "Cattle-drive markers"]
             self.assertEqual(shown["el_camino_real_central_texas"], trails)
             self.assertEqual(shown["austin_infrastructure_overview"],
                              [*trails, "1839 trail alignments (Republic era)", "Colorado River dams"])

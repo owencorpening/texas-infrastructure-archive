@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "name": "cattle_drive_markers",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Cattle Drives",
+        "feature_type": "cattle-drive marker",
+        "city": "San Marcos",
+        "county": "Hays County",
+        "location": "South Old Bastrop Road (County Road 266) at East McCarty Lane (County Road 233)",
+        "inscription": [
+          "Starting in 1866 the broad valley behind this marker was the scene of cattle drives from the south Texas brush country to Kansas railheads, where livestock was then shipped to eastern markets. These old routes where always imprecise because, as one writer observed: “the trails originated wherever a herd was shaped up and ended wherever a market was found.” This San Antonio to Austin segment, which approximates today’s I-35, was a trunk line with many feeders.",
+          "From March through August, the great herds that wound through Hays County found ample grazing and numerous spring-fed streams (many now dried up.) The cattle forded the San Marcos river near today’s Cheatham Street bridge and were bedded along the east bank, generally between Aquarena Springs Drive and I-35. The herds proceeded to the vicinity of present Buda, then exited the county near Onion Creek.",
+          "The arrival of the International and Great Northern Railway Company in 1881 substantially ended the trail drives. And not a moment too soon for homemakers who detested the billowing swarms of houseflies they attracted."
+        ],
+        "notes": "A marker about the cattle drives, not a Chisholm Trail marker: it doesn't name that trail. Its entry doesn't say who put it up.",
+        "source": "The Historical Marker Database, HMdb.org, entry 69113 (position and wording)",
+        "source_url": "https://www.hmdb.org/m.asp?m=69113",
+        "source_date": "2016-06-16",
+        "date_checked": "2026-12-30",
+        "license": "From HMdb.org: may be copied with that credit, not for commercial use without permission"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.950983,
+          29.824633
+        ]
+      }
+    }
+  ]
+}
