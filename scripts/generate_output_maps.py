@@ -3,7 +3,7 @@
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
 Reads 1839_austin_trails.geojson, colorado_river_dams.geojson, colorado_river_modern.geojson,
-el_camino_real_de_los_tejas.geojson and chisholm_trail.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+el_camino_real_de_los_tejas.geojson, chisholm_trail.geojson and cattle_drive_markers.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
 outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
@@ -20,6 +20,7 @@ Notes on the "modern reference" layer:
   when the HTML file is opened -- it is not fetched at generation time.
 """
 
+import html
 import json
 import os
 
@@ -41,6 +42,7 @@ DAMS_PATH = os.path.join(DATA_DIR, "colorado_river_dams.geojson")
 WATER_PATH = os.path.join(DATA_DIR, "colorado_river_modern.geojson")
 CAMINO_PATH = os.path.join(DATA_DIR, "el_camino_real_de_los_tejas.geojson")
 CHISHOLM_PATH = os.path.join(DATA_DIR, "chisholm_trail.geojson")
+MARKERS_PATH = os.path.join(DATA_DIR, "cattle_drive_markers.geojson")
 
 # The 1839 sheet on today's coordinates, from scripts/georeference_sandusky.py.
 SHEET = "18390000_austin_sandusky_city-and-vicinity"
@@ -473,6 +475,26 @@ def add_route(m, path, name, color, dashes=None):
     layer.add_to(m)
 
 
+def add_markers(m):
+    """The cattle-drive markers, with their wording."""
+    layer = folium.FeatureGroup(name="Cattle-drive markers")
+    with open(MARKERS_PATH) as f:
+        features = json.load(f)["features"]
+    for feat in features:
+        props = feat["properties"]
+        lon, lat = feat["geometry"]["coordinates"]
+        popup = "<br>".join([
+            f"<b>{props.get('name','')}</b> ({props.get('feature_type','')})",
+            props.get("location", ""),
+            *(html.escape(part) for part in props.get("inscription", [])),
+            f"<i>{props.get('notes','')}</i>",
+            f"Position and wording: <a href=\"{props.get('source_url','')}\">{props.get('source','')}</a>",
+        ])
+        folium.CircleMarker(location=(lat, lon), radius=8, color=CHISHOLM_COLOR, weight=3, fill=True, fill_color="white",
+                            fill_opacity=1, popup=folium.Popup(popup, max_width=340, max_height=300)).add_to(layer)
+    layer.add_to(m)
+
+
 def add_old_map(m):
     """The 1839 sheet as a see-through layer, off until it is ticked. The picture is stored in the page."""
     with open(SHEET_POINTS) as f:
@@ -498,6 +520,7 @@ def build_interactive(mode):
     if mode in ("overview", "camino"):
         add_route(m, CAMINO_PATH, CAMINO_LABEL, CAMINO_COLOR)
         add_route(m, CHISHOLM_PATH, CHISHOLM_LABEL, CHISHOLM_COLOR, "10 6")
+        add_markers(m)
 
     # On the two trails' own map the other layers are off until they are ticked.
     others = mode != "camino"

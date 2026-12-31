@@ -5,6 +5,7 @@ This folder holds vector spatial data derived from historical maps and infrastru
 ## Current Datasets
 
 - `1839_austin_trails.geojson` - The four roads on the 1839 Sandusky map of Austin, two with a name and two without. `map_label` is the label as written on the map, `confidence` how sure the reading is, and `historical_alignment` the modern road, given only where one is fairly sure. Positions are off by about 400 m on average. Written by `scripts/trace_sandusky_roads.py`; change the traces there, not here
+- `cattle_drive_markers.geojson` - The Cattle Drives marker in San Marcos, with its wording, from [HMdb.org](https://www.hmdb.org/m.asp?m=69113). It is about the San Antonio to Austin cattle drives but doesn't name the Chisholm Trail. **HMdb.org doesn't allow commercial use without permission**; otherwise credit it. Written by hand
 - `chisholm_trail.geojson` - The Texas part of the Chisholm Trail, from the Kingsville area through San Antonio, Austin and Fort Worth to the Red River, **approximate**, one feature for each county and branch. See the note below. To fetch it again: `.venv/bin/python scripts/fetch_chisholm_trail.py`
 - `colorado_river_dams.geojson` - Colorado River dam points from Lake Buchanan to Austin. Positions from the National Inventory of Dams; `construction_year` is the year a dam was completed, and each feature links its sources
 - `colorado_river_modern.geojson` - Today's Colorado River and its lakes from Lake Buchanan to Austin, from TxGIO's Texas Rivers, Streams & Waterbodies (USGS data, CC0). To fetch it again: `.venv/bin/python scripts/fetch_river.py`
@@ -29,7 +30,7 @@ This folder holds vector spatial data derived from historical maps and infrastru
 - **Accuracy:** the Park Service tested no positions, and drew the route before checking it on the ground, so it may not match the historic trace. The study says that from San Antonio to Austin the trail ran close to today's Interstate 35, and that the branch from the south came by Cuero, Gonzales and Lockhart
 - **What the Park Service traced from:** mostly lines plotted on the DeLorme Texas Atlas and Gazetteer, a commercial atlas, and a map named `East_Texas_Cattle_Trails.tif`; near the Red River, Army maps of 1872 and 1875. `traced_from` has it for each feature. Nothing was traced for this archive
 - **Changes:** only the pieces in Texas named Chisholm Trail, joined by county and branch, and thinned to within about 20 m: 2,586 points became 694
-- **Left out:** markers. On 2026-12-30 neither the Texas Historical Commission's Atlas nor the Historical Marker Database listed a Chisholm Trail marker in Austin, San Marcos, Kyle or Buda, or anywhere in Hays or Travis County
+- **Left out:** markers. On 2026-12-30 neither the Texas Historical Commission's Atlas nor the Historical Marker Database listed a Chisholm Trail marker in Austin, San Marcos, Kyle or Buda, or anywhere in Hays or Travis County. The Cattle Drives marker in San Marcos is about the same drives and has its own file, `cattle_drive_markers.geojson`
 
 ## Conventions
 
