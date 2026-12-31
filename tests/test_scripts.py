@@ -182,9 +182,13 @@ class Drawing(Copy):
         self.write("data/geojson/chisholm_trail.geojson", collection(
             ({"name": "Made-up Cattle Trail", "source": "Made-up Study", "notes": "Made-up warning"}, "LineString",
              [[-97.8, 30.16], [-97.75, 30.3]])))
+        for number, trail in enumerate(("great_western", "shawnee", "goodnight_loving")):
+            self.write(f"data/geojson/{trail}_trail.geojson", collection(
+                ({"name": f"Made-up {trail}", "source": f"Made-up {trail} source", "notes": f"Made-up {trail} warning"}, "LineString",
+                 [[-100.5 + number, 31.5], [-100.5 + number, 40.5]])))
         done, new = self.run_script("generate_output_maps.py")
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(len(new), 10)
+        self.assertEqual(len(new), 11)
         road = {"Made-up Road": (-97.71, 30.21)}
         dams = {"First Made-up Dam": (-97.81, 30.31), "Second Made-up Dam": (-97.91, 30.37)}
         self.holds(new, "1839_austin_trails_overlay", road)
@@ -222,6 +226,20 @@ class Drawing(Copy):
             self.assertEqual(shown["el_camino_real_central_texas"], trails)
             self.assertEqual(shown["austin_infrastructure_overview"],
                              [*trails, "1839 trail alignments (Republic era)", "Colorado River dams"])
+        with self.subTest("the four cattle trails are on at first, each in its own color, and El Camino Real is off"):
+            page = pages["outputs/maps/texas_cattle_trails.html"]
+            self.assertEqual(background_problems(page), [])
+            layers = dict(re.findall(r'"([^"]+)" : (feature_group_\w+)', page))
+            self.assertEqual([label for label, layer in layers.items() if f"{layer}.addTo(" in page],
+                             ["Goodnight-Loving Trail", "Great Western Trail", "Chisholm Trail", "Shawnee Trail"])
+            self.assertIn("El Camino Real de los Tejas (National Park Service route)", layers)
+            self.assertEqual(len(set(re.findall(r'"color": "(#\w+)"', page))), 5)
+            legend = page[page.index('id="legend"'):]
+            for text in ("from 1866", "from 1874", "about 1867 to 1884", "mid-1850s", "Fort Sumner", "Ogallala", "Abilene", "Sedalia"):
+                self.assertIn(text, legend)
+            for text in ("Made-up Cattle Trail", "Made-up Study", *(f"Made-up {trail}{end}" for end in (" source", " warning")
+                         for trail in ("great_western", "shawnee", "goodnight_loving"))):
+                self.assertIn(text, page)
         for name in ("1839_austin_trails_overlay", "austin_infrastructure_overview"):
             with self.subTest("the map says that the river is today's", name=name):
                 drawn = " ".join(json.loads((self.home / f"{name}.svg.json").read_text()))
