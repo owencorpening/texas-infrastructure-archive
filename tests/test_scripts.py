@@ -177,6 +177,9 @@ class Drawing(Copy):
         self.write("data/geojson/el_camino_real_de_los_tejas.geojson", collection(
             ({"name": "Made-up Trail, One County", "trail": "Made-up Trail"}, "LineString", [[-97.75, 30.16], [-97.7, 30.2]]),
             ({"name": "Made-up Trail, Far County"}, "MultiLineString", [[[-99.1, 28.1], [-99.0, 28.2]], [[-99.0, 28.2], [-98.9, 28.2]]])))
+        self.write("data/geojson/chisholm_trail.geojson", collection(
+            ({"name": "Made-up Cattle Trail", "source": "Made-up Study", "notes": "Made-up warning"}, "LineString",
+             [[-97.8, 30.16], [-97.75, 30.3]])))
         done, new = self.run_script("generate_output_maps.py")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(len(new), 10)
@@ -190,6 +193,7 @@ class Drawing(Copy):
             self.assertIn("Dam year", drawn)
             self.assertIn("1839 trail alignment", drawn)
             self.assertIn("El Camino Real de los Tejas", drawn)
+            self.assertIn("Chisholm Trail (approximate", drawn)
         with self.subTest("the 1839 map is in the overview alone, and off at first"):
             pages = {k: v.decode() for k, v in new.items() if k.endswith(".html")}
             stored = "data:image/webp;base64," + base64.b64encode(b"made-up picture").decode()
@@ -199,26 +203,28 @@ class Drawing(Copy):
             layer = re.search(r"var (image_overlay_\w+) = L\.imageOverlay", page)[1]
             self.assertIn(f'"1839 Sandusky map (see-through)" : {layer}', page)
             self.assertNotIn(f"{layer}.addTo(", page)
-        with self.subTest("the trail is whole and on at first; on its own map the other layers are off"):
+        with self.subTest("both trails are whole and on at first; on their own map the other layers are off"):
             shown = {}
             for name in ("austin_infrastructure_overview", "el_camino_real_central_texas"):
                 page = pages[f"outputs/maps/{name}.html"]
                 self.assertEqual(background_problems(page), [])
                 for text in ("Made-up Trail, One County", "Made-up Trail, Far County", "[28.1, -99.1]",
+                             "Made-up Cattle Trail", "Made-up Study", "Made-up warning", "[30.16, -97.8]",
                              "Made-up Road", "First Made-up Dam"):
                     self.assertIn(text, page)
                 layers = dict(re.findall(r'"([^"]+)" : (feature_group_\w+)', page))
                 shown[name] = [label for label, layer in layers.items() if f"{layer}.addTo(" in page]
-            trail = "El Camino Real de los Tejas (National Park Service route)"
-            self.assertEqual(shown["el_camino_real_central_texas"], [trail])
+            trails = ["El Camino Real de los Tejas (National Park Service route)",
+                      "Chisholm Trail (approximate, National Park Service study)"]
+            self.assertEqual(shown["el_camino_real_central_texas"], trails)
             self.assertEqual(shown["austin_infrastructure_overview"],
-                             [trail, "1839 trail alignments (Republic era)", "Colorado River dams"])
+                             [*trails, "1839 trail alignments (Republic era)", "Colorado River dams"])
         for name in ("1839_austin_trails_overlay", "austin_infrastructure_overview"):
             with self.subTest("the map says that the river is today's", name=name):
                 drawn = " ".join(json.loads((self.home / f"{name}.svg.json").read_text()))
                 self.assertIn("lakes today (modern course)", drawn)
                 self.assertIn("river of 1839 ran differently", drawn)
-                self.assertIn("Roads are approximate", drawn)
+                self.assertIn("approximate, not surveyed", drawn)
 
     def test_joes_locations(self):
         places = {"Made-up Farm": ("origin", [-97.6, 30.2]), "Made-up Town": ("extended-family", [-99.1, 31.5]),
