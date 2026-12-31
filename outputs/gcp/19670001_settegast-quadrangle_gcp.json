@@ -1,0 +1,66 @@
+{
+  "map": "assets/maps/19670001_settegast-quadrangle.jpg",
+  "method": "The coordinates the U.S. Geological Survey stored in the PDF; polyconic, NAD27",
+  "points": [
+    {
+      "name": "southwest corner",
+      "pixel": [
+        216.8,
+        3778.5
+      ],
+      "printed_nad27": [
+        -95.375,
+        29.75
+      ],
+      "wgs84": [
+        -95.375236,
+        29.75023
+      ]
+    },
+    {
+      "name": "southeast corner",
+      "pixel": [
+        3318.6,
+        3778.5
+      ],
+      "printed_nad27": [
+        -95.25,
+        29.75
+      ],
+      "wgs84": [
+        -95.250233,
+        29.75023
+      ]
+    },
+    {
+      "name": "northeast corner",
+      "pixel": [
+        3316.7,
+        224.0
+      ],
+      "printed_nad27": [
+        -95.25,
+        29.875
+      ],
+      "wgs84": [
+        -95.250233,
+        29.875226
+      ]
+    },
+    {
+      "name": "northwest corner",
+      "pixel": [
+        218.7,
+        224.0
+      ],
+      "printed_nad27": [
+        -95.375,
+        29.875
+      ],
+      "wgs84": [
+        -95.375237,
+        29.875226
+      ]
+    }
+  ]
+}

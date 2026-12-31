@@ -1,0 +1,25 @@
+{
+  "title": "Settegast, Texas, 1967",
+  "year": 1967,
+  "cartographer": "U.S. Geological Survey",
+  "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Settegast_121316_1967_24000_geo.pdf",
+  "key_features": [
+    "downtown Houston, north part",
+    "Buffalo Bayou",
+    "rail yards",
+    "Settegast"
+  ],
+  "image_file": "assets/maps/19670001_settegast-quadrangle.jpg",
+  "notes": "Topographic quadrangle, 1:24,000, from TopoView (https://ngmdb.usgs.gov/topoview/). It covers 29.75 to 29.875 north and 95.375 to 95.25 west. The sheet south of it, Park Place, has the rest of downtown. The JPG is a smaller copy of the PDF. It is placed on today's coordinates in outputs/georeferenced/, with the coordinates stored in the PDF.",
+  "rights": {
+    "status": "public domain",
+    "statements": [
+      {
+        "statement": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "stated_by": "U.S. Geological Survey",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "checked": "2026-12-30"
+      }
+    ]
+  }
+}
