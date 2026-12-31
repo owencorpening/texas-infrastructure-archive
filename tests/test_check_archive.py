@@ -187,6 +187,15 @@ class Data(Made):
             {"type": "FeatureCollection", "features": [feature()]}).replace("30.3", "NaN"))
         self.finds("not a longitude")
 
+    def test_only_a_listed_file_may_leave_texas_and_only_in_its_box(self):
+        line = [[-94.0, 31.5], [-93.1, 31.7]]
+        self.data(feature("a", "LineString", line))
+        self.finds("outside Texas")
+        with mock.patch.dict(check_archive.BEYOND_TEXAS, {"made.geojson": (-94.1, 31.2, -93.0, 32.0)}):
+            self.assertEqual(self.problems(), [])
+            self.data(feature("a", "LineString", line + [[-92.5, 31.7]]))
+            self.finds("outside Texas")
+
     def test_names_sources_and_the_list(self):
         self.data(feature("Mill"), feature(" mill "))
         self.finds("used twice")

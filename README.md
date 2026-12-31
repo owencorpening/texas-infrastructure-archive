@@ -33,7 +33,7 @@ python3 -m unittest discover -s tests  # the check itself, and the scripts that 
 
 Both need only Python 3.10 or newer and no network. They run on every pull request.
 
-The check fails when a scan has no `provenance.json`, `url.txt` or `license.txt`, when those disagree, when an index page misses a map or a link doesn't open, or when a feature in `data/geojson/` is misshapen, outside Texas, listed twice or without a source. What only a person can settle, such as a license never confirmed at the source, it lists as "to look up" without failing.
+The check fails when a scan has no `provenance.json`, `url.txt` or `license.txt`, when those disagree, when an index page misses a map or a link doesn't open, or when a feature in `data/geojson/` is misshapen, outside Texas (a file that rightly goes further is listed in the script), listed twice or without a source. What only a person can settle, such as a license never confirmed at the source, it lists as "to look up" without failing.
 
 The tests that draw maps are skipped unless `geopandas`, `matplotlib` and `folium` are installed, and the one that warps the 1839 map unless `rasterio` and `pillow` are. Run them after changing a script:
 

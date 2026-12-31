@@ -34,10 +34,16 @@ AROUND_TEXAS = [
     (-103.2, 36.6), (-99.9, 36.6), (-99.9, 34.7), (-98.0, 34.3), (-96.5, 34.05),
     (-94.35, 33.8), (-93.95, 33.6), (-93.95, 32.0), (-93.4, 31.2), (-93.6, 29.5),
     (-95.0, 28.7), (-96.9, 27.6), (-97.0, 25.75), (-97.6, 25.75), (-99.2, 26.3),
-    (-99.65, 27.5), (-100.8, 29.1), (-101.5, 29.65), (-102.3, 29.7), (-102.7, 29.55),
+    (-99.65, 27.5), (-100.4, 28.2), (-100.8, 29.1), (-101.5, 29.65), (-102.3, 29.7), (-102.7, 29.55),
     (-103.2, 28.85), (-104.6, 29.45), (-105.1, 30.5), (-106.7, 31.65), (-106.75, 32.1),
     (-103.2, 32.1),
 ]
+
+
+# Files that rightly go past Texas, and how far: a box of west, south, east, north.
+BEYOND_TEXAS = {
+    "el_camino_real_de_los_tejas.geojson": (-94.1, 31.2, -93.0, 32.0),  # the trail's end near Natchitoches, Louisiana
+}
 
 
 def inside(lon: float, lat: float, ring=AROUND_TEXAS) -> bool:
@@ -266,7 +272,7 @@ class Archive:
                 seen.add(key)
             self.check_source(file, who, props, no_source)
             shape = feature.get("geometry")
-            for text in shape_problems(shape):
+            for text in shape_problems(shape, BEYOND_TEXAS.get(file.name)):
                 self.problem(file, f"{who}: {text}")
         if file.name in SOURCE_UNKNOWN:
             if no_source:
@@ -307,8 +313,8 @@ def links(text: str) -> list[tuple[str, str]]:
     return found
 
 
-def shape_problems(shape) -> list[str]:
-    """What is wrong with one GeoJSON geometry."""
+def shape_problems(shape, beyond=None) -> list[str]:
+    """What is wrong with one GeoJSON geometry. It may also lie in the box beyond Texas, if there is one."""
     if not isinstance(shape, dict):
         return ["no geometry"]
     kind, coords = shape.get("type"), shape.get("coordinates")
@@ -322,6 +328,8 @@ def shape_problems(shape) -> list[str]:
     def point(p):
         if not (isinstance(p, list) and 2 <= len(p) <= 3 and all(type(n) in (int, float) and math.isfinite(n) for n in p)):
             found.append(f"{p!r} is not a longitude and a latitude")
+        elif beyond and beyond[0] <= p[0] <= beyond[2] and beyond[1] <= p[1] <= beyond[3]:
+            pass
         elif not inside(p[0], p[1]):
             swapped = inside(p[1], p[0])
             found.append(f"{p[:2]} is outside Texas" + ("; latitude and longitude are swapped" if swapped else ""))
