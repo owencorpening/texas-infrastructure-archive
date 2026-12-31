@@ -80,6 +80,141 @@
           30.392217
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Longhorn Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1960,
+        "operator": "City of Austin (Austin Water)",
+        "owner": "City of Austin",
+        "impoundment": "Lady Bird Lake",
+        "notes": "Built by the City of Austin from April 1959 to hold cooling water for the Holly Street Power Plant, which closed in 2007. Completed in 1960 according to the City, the NID and the Texas Water Development Board. Austin Water has run the dam since 2018; Austin Energy did before. The lake was called Town Lake until 2007.",
+        "source": "National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX01088",
+        "source_url": "https://nid.sec.usace.army.mil/api/dams/TX01088/inventory",
+        "facts_source": "City of Austin; Texas Water Development Board",
+        "facts_source_url": "https://www.austintexas.gov/water/longhorn-dam",
+        "facts_source_url_2": "https://www.twdb.texas.gov/surfacewater/rivers/reservoirs/lady_bird",
+        "date_checked": "2026-12-30",
+        "license": "CC0 1.0 (public domain), as the Corps' Dams dataset is listed at https://catalog.data.gov/dataset/dams-c7ed4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.713241,
+          30.250229
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Buchanan Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1938,
+        "operator": "LCRA",
+        "owner": "LCRA",
+        "impoundment": "Lake Buchanan",
+        "notes": "Begun in April 1931 as Hamilton Dam by a private utility company that went bankrupt, and finished by LCRA. Completed in 1938 according to LCRA and the Texas Water Development Board; the NID says 1937, the year the lake began to fill (May 20, 1937). First power in January 1938.",
+        "source": "National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX00989",
+        "source_url": "https://nid.sec.usace.army.mil/api/dams/TX00989/inventory",
+        "facts_source": "LCRA; Texas Water Development Board",
+        "facts_source_url": "https://www.lcra.org/water/dams-and-lakes/",
+        "facts_source_url_2": "https://www.twdb.texas.gov/surfacewater/rivers/reservoirs/buchanan",
+        "date_checked": "2026-12-30",
+        "license": "CC0 1.0 (public domain), as the Corps' Dams dataset is listed at https://catalog.data.gov/dataset/dams-c7ed4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.417912,
+          30.751351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Inks Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1938,
+        "operator": "LCRA",
+        "owner": "LCRA",
+        "impoundment": "Inks Lake",
+        "notes": "Begun in 1936 and completed in 1938 according to LCRA, the NID and the Texas Water Development Board. Named for Roy B. Inks, one of LCRA's first directors.",
+        "source": "National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX00988",
+        "source_url": "https://nid.sec.usace.army.mil/api/dams/TX00988/inventory",
+        "facts_source": "LCRA; Texas Water Development Board",
+        "facts_source_url": "https://www.lcra.org/water/dams-and-lakes/",
+        "facts_source_url_2": "https://www.twdb.texas.gov/surfacewater/rivers/reservoirs/inks",
+        "date_checked": "2026-12-30",
+        "license": "CC0 1.0 (public domain), as the Corps' Dams dataset is listed at https://catalog.data.gov/dataset/dams-c7ed4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.384391,
+          30.730754
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Alvin Wirtz Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1951,
+        "operator": "LCRA",
+        "owner": "LCRA",
+        "impoundment": "Lake LBJ",
+        "notes": "Built September 1948 to November 1951 as Granite Shoals Dam. Completed in 1951 according to LCRA, the NID and the Texas Water Development Board. Renamed for Alvin J. Wirtz, LCRA's first general counsel, in 1952 according to LCRA and the Texas Water Development Board. The lake took Lyndon B. Johnson's name in 1965.",
+        "source": "National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX00986",
+        "source_url": "https://nid.sec.usace.army.mil/api/dams/TX00986/inventory",
+        "facts_source": "LCRA; Texas Water Development Board",
+        "facts_source_url": "https://www.lcra.org/water/dams-and-lakes/",
+        "facts_source_url_2": "https://www.twdb.texas.gov/surfacewater/rivers/reservoirs/lyndon_b_johnson",
+        "date_checked": "2026-12-30",
+        "license": "CC0 1.0 (public domain), as the Corps' Dams dataset is listed at https://catalog.data.gov/dataset/dams-c7ed4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.338071,
+          30.555462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Max Starcke Dam",
+        "feature_type": "dam",
+        "river": "Colorado River",
+        "construction_year": 1951,
+        "operator": "LCRA",
+        "owner": "LCRA",
+        "impoundment": "Lake Marble Falls",
+        "notes": "Built November 1949 to October 1951 as Marble Falls Dam. Completed in 1951 according to LCRA, the NID and the Texas Water Development Board. Renamed in 1962 for Max Starcke, LCRA's second general manager.",
+        "source": "National Inventory of Dams (NID), U.S. Army Corps of Engineers, TX00987",
+        "source_url": "https://nid.sec.usace.army.mil/api/dams/TX00987/inventory",
+        "facts_source": "LCRA; Texas Water Development Board",
+        "facts_source_url": "https://www.lcra.org/water/dams-and-lakes/",
+        "facts_source_url_2": "https://www.twdb.texas.gov/surfacewater/rivers/reservoirs/marble_falls",
+        "date_checked": "2026-12-30",
+        "license": "CC0 1.0 (public domain), as the Corps' Dams dataset is listed at https://catalog.data.gov/dataset/dams-c7ed4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.256594,
+          30.556475
+        ]
+      }
     }
   ]
 }

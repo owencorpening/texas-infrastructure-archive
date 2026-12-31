@@ -15,7 +15,8 @@ from unittest import mock
 REPO = Path(__file__).resolve().parent.parent
 RIVER = REPO / "data/geojson/colorado_river_modern.geojson"
 DAMS = REPO / "data/geojson/colorado_river_dams.geojson"
-NAMES = ["Colorado River", "Lake Travis", "Lake Austin", "Lady Bird Lake"]
+NAMES = ["Colorado River", "Lake Buchanan", "Inks Lake", "Lake Lyndon B Johnson", "Lake Marble Falls",
+         "Lake Travis", "Lake Austin", "Lady Bird Lake"]
 
 
 class Saved(unittest.TestCase):
@@ -25,7 +26,7 @@ class Saved(unittest.TestCase):
         for feature in features:
             for key in ("source", "source_url", "source_date", "date_fetched", "license"):
                 self.assertTrue(feature["properties"].get(key), key)
-        self.assertLess(RIVER.stat().st_size, 60_000)
+        self.assertLess(RIVER.stat().st_size, 200_000)
 
 
 def meters_apart(a, b):
@@ -52,7 +53,7 @@ class Dams(unittest.TestCase):
         shape = river["geometry"]
         lines = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
         dams = json.loads(DAMS.read_text())["features"]
-        self.assertEqual(len(dams), 3)
+        self.assertEqual(len(dams), 8)
         for dam in dams:
             with self.subTest(dam["properties"]["name"]):
                 self.assertLess(min(meters_to_line(dam["geometry"]["coordinates"], line) for line in lines), 30)
@@ -117,6 +118,16 @@ class Fetch(unittest.TestCase):
         self.assertEqual([f["properties"]["name"] for f in features], NAMES)
         self.assertEqual(features[0]["geometry"], {"type": "LineString", "coordinates": [[-97.9, 30.3], [-97.63, 30.3]]})
         self.assertEqual(features[0]["properties"]["source_date"], "2012-01-08")
+
+    def test_inks_lake_has_no_name_in_the_source(self):
+        lakes = self.lakes()
+        inks = next(f for f in lakes["features"] if f["properties"]["gnis_name"] == "Inks Lake")
+        inks["properties"].update(gnis_name=None, permanent_identifier="69727741")
+        asked, _, end = self.run_with(self.river(), lakes)
+        self.assertIsNone(end)
+        self.assertEqual([f["properties"]["name"] for f in json.loads(self.out.read_text())["features"]], NAMES)
+        self.assertNotIn("permanent_identifier", asked[0])  # the river layer refuses it
+        self.assertIn("69727741", asked[1])
 
     def test_a_bad_answer_leaves_the_file_alone(self):
         half = {**self.lakes(), "properties": {"exceededTransferLimit": True}}
