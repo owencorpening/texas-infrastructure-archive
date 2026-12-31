@@ -186,6 +186,9 @@ class Drawing(Copy):
             self.write(f"data/geojson/{trail}_trail.geojson", collection(
                 ({"name": f"Made-up {trail}", "source": f"Made-up {trail} source", "notes": f"Made-up {trail} warning"}, "LineString",
                  [[-100.5 + number, 31.5], [-100.5 + number, 40.5]])))
+        self.write("data/geojson/joe_family_wagon_route.geojson", collection(
+            ({"name": "Made-up Trip", "trip_length": "Made-up math", "source": "Made-up story", "line_source": "Made-up Sheet"},
+             "LineString", [[-97.9, 30.21], [-97.8, 30.22]])))
         done, new = self.run_script("generate_output_maps.py")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(len(new), 11)
@@ -224,6 +227,10 @@ class Drawing(Copy):
             trails = ["El Camino Real de los Tejas (National Park Service route)",
                       "Chisholm Trail (approximate, National Park Service study)", "Cattle-drive markers"]
             self.assertEqual(shown["el_camino_real_central_texas"], trails)
+            for text in ("Made-up Trip", "Made-up math", "Made-up story", "Made-up Sheet", "[30.21, -97.9]",
+                         '"Wagon trip to Fredericksburg (approximate)" :'):
+                self.assertIn(text, pages["outputs/maps/el_camino_real_central_texas.html"])
+                self.assertNotIn(text, pages["outputs/maps/austin_infrastructure_overview.html"])
             self.assertEqual(shown["austin_infrastructure_overview"],
                              [*trails, "1839 trail alignments (Republic era)", "Colorado River dams"])
         with self.subTest("the four cattle trails are on at first, each in its own color, and El Camino Real is off"):
@@ -249,17 +256,26 @@ class Drawing(Copy):
 
     def test_joes_locations(self):
         places = {"Made-up Farm": ("origin", [-97.6, 30.2]), "Made-up Town": ("extended-family", [-99.1, 31.5]),
-                  "Made-up Yard": ("work", [-97.1, 32.7])}
+                  "Made-up Yard": ("work", [-97.1, 32.7]), "Made-up Stop": ("trip", [-97.9, 30.2])}
         self.write("data/geojson/joe_texas_locations.geojson", collection(
             *(({"name": name, "category": category}, "Point", at) for name, (category, at) in places.items())))
+        self.write("data/geojson/joe_family_wagon_route.geojson", collection(
+            ({"name": "Made-up Trip", "trip_length": "Made-up math", "source": "Made-up story", "line_source": "Made-up Sheet"},
+             "LineString", [[-97.9, 30.21], [-97.8, 30.22]])))
         done, new = self.run_script("generate_joe_locations_map.py")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(len(new), 3)
         self.holds(new, "joe_texas_locations", {name: at for name, (_, at) in places.items()})
+        page = new["outputs/maps/joe_texas_locations.html"].decode()
+        for text in ("Made-up Trip", "Made-up math", "Made-up story", "Made-up Sheet", "[30.21, -97.9]"):
+            self.assertIn(text, page)
 
     def test_a_location_in_no_known_category_is_refused_not_left_off(self):
         self.write("data/geojson/joe_texas_locations.geojson", collection(
             ({"name": "Made-up School", "category": "school"}, "Point", [-97.6, 30.2])))
+        self.write("data/geojson/joe_family_wagon_route.geojson", collection(
+            ({"name": "Made-up Trip", "trip_length": "Made-up math", "source": "Made-up story", "line_source": "Made-up Sheet"},
+             "LineString", [[-97.9, 30.21], [-97.8, 30.22]])))
         done, new = self.run_script("generate_joe_locations_map.py")
         self.assertNotEqual(done.returncode, 0)
         self.assertIn("Made-up School", done.stderr)
