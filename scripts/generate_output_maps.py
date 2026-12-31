@@ -2,8 +2,8 @@
 """
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
-Reads 1839_austin_trails.geojson, colorado_river_dams.geojson and colorado_river_modern.geojson
-in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+Reads 1839_austin_trails.geojson, colorado_river_dams.geojson, colorado_river_modern.geojson
+and el_camino_real_de_los_tejas.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
 outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
@@ -39,6 +39,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 TRAILS_PATH = os.path.join(DATA_DIR, "1839_austin_trails.geojson")
 DAMS_PATH = os.path.join(DATA_DIR, "colorado_river_dams.geojson")
 WATER_PATH = os.path.join(DATA_DIR, "colorado_river_modern.geojson")
+CAMINO_PATH = os.path.join(DATA_DIR, "el_camino_real_de_los_tejas.geojson")
 
 # The 1839 sheet on today's coordinates, from scripts/georeference_sandusky.py.
 SHEET = "18390000_austin_sandusky_city-and-vicinity"
@@ -64,6 +65,10 @@ UTM14N = "EPSG:32614"  # meters, appropriate for Austin, TX -- used only for acc
 # What the maps show, as west, south, east, north. The water goes on past the edge.
 FRAME = (-97.965, 30.15, -97.64, 30.445)
 DAMS_FRAME = (-98.56, 30.19, -97.64, 30.965)  # Lake Buchanan to Austin
+CAMINO_FRAME = (-97.99, 29.83, -97.63, 30.31)  # Austin to San Marcos
+
+CAMINO_COLOR = "#c2188f"
+CAMINO_LABEL = "El Camino Real de los Tejas (National Park Service route)"
 
 WATER_COLOR = "#a9cbe0"
 WATER_LABEL = "Colorado River and lakes today (modern course)"
@@ -351,6 +356,11 @@ def build_overview_map():
                     color=ERA_COLORS["Republic of Texas"], xytext=offset, textcoords="offset points", ha=side,
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")], zorder=5)
 
+    camino = load(CAMINO_PATH).clip(box(*FRAME)).to_crs(UTM14N)
+    if not camino.empty:
+        camino.plot(ax=ax, color=CAMINO_COLOR, linewidth=2.2, zorder=3.5,
+                    path_effects=[pe.withStroke(linewidth=4, foreground="white")])
+
     offsets = {"Austin Dam (1893-1900)": (-1400, 1700), "Tom Miller Dam": (-3200, -1700), "Longhorn Dam": (2600, -1500)}
     for _, row in dams.iterrows():
         year = row["construction_year"]
@@ -372,10 +382,11 @@ def build_overview_map():
                     path_effects=[pe.withStroke(linewidth=2.5, foreground="white")], zorder=6)
 
     style_axes(fig, ax, "Austin-Area Historical Infrastructure Overview",
-               f"1839 Republic-era trails and Colorado River dams ({dams['construction_year'].min()}–{dams['construction_year'].max()}) in shared context")
+               f"1839 Republic-era trails, El Camino Real de los Tejas and Colorado River dams ({dams['construction_year'].min()}–{dams['construction_year'].max()}) in shared context")
 
     legend_elems = [
         Line2D([0], [0], color=ERA_COLORS["Republic of Texas"], lw=3, label="1839 trail alignment"),
+        Line2D([0], [0], color=CAMINO_COLOR, lw=2.2, label=CAMINO_LABEL),
         Line2D([0], [0], marker="s", color="none", markerfacecolor="#555555", markersize=9, label="Dam (color = construction year, see below)"),
         Line2D([0], [0], color="#c2c2c2", lw=1.3, linestyle=(0, (5, 2)), label="Modern road corridor (schematic)"),
         Line2D([0], [0], color=WATER_COLOR, lw=6, label=WATER_LABEL),
@@ -389,7 +400,7 @@ def build_overview_map():
     ax.add_artist(main_legend)
 
     add_scalebar_and_north(ax)
-    footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, data/geojson/colorado_river_dams.geojson. " + WATER_NOTE
+    footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, data/geojson/colorado_river_dams.geojson, data/geojson/el_camino_real_de_los_tejas.geojson. " + WATER_NOTE
            + "Roads are approximate, not surveyed. See outputs/maps/index.md.")
 
     fig.subplots_adjust(left=0.03, right=0.97, top=0.83, bottom=0.06)
@@ -435,6 +446,28 @@ def dam_popup(props):
     return "<br>".join(lines)
 
 
+def camino_popup(props):
+    return "<br>".join([
+        f"<b>{props.get('name','')}</b>",
+        props.get("trail", ""),
+        f"<i>{props.get('notes','')}</i>",
+        f"Route: <a href=\"{props.get('source_url','')}\">{props.get('source','')}</a>",
+    ])
+
+
+def add_camino(m):
+    """The whole trail, on at first. Lines are stored as (longitude, latitude), Leaflet wants them the other way."""
+    layer = folium.FeatureGroup(name=CAMINO_LABEL)
+    with open(CAMINO_PATH) as f:
+        features = json.load(f)["features"]
+    for feat in features:
+        shape = feat["geometry"]
+        lines = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
+        folium.PolyLine([[(lat, lon) for lon, lat in line] for line in lines], color=CAMINO_COLOR, weight=4, opacity=0.85,
+                        popup=folium.Popup(camino_popup(feat["properties"]), max_width=320)).add_to(layer)
+    layer.add_to(m)
+
+
 def add_old_map(m):
     """The 1839 sheet as a see-through layer, off until it is ticked. The picture is stored in the page."""
     with open(SHEET_POINTS) as f:
@@ -457,17 +490,21 @@ def build_interactive(mode):
     folium.TileLayer(**BACKGROUND).add_to(m)
     if mode == "overview":
         add_old_map(m)
+    if mode in ("overview", "camino"):
+        add_camino(m)
 
-    if mode in ("trails", "overview"):
-        trail_layer = folium.FeatureGroup(name="1839 trail alignments (Republic era)")
+    # On the trail's own map the other layers are off until they are ticked.
+    others = mode != "camino"
+    if mode in ("trails", "overview", "camino"):
+        trail_layer = folium.FeatureGroup(name="1839 trail alignments (Republic era)", show=others)
         for feat in trails_gj["features"]:
             coords = [(lat, lon) for lon, lat in feat["geometry"]["coordinates"]]
             folium.PolyLine(coords, color="#8a5a2b", weight=4, opacity=0.9,
                              popup=folium.Popup(trail_popup(feat["properties"]), max_width=320)).add_to(trail_layer)
         trail_layer.add_to(m)
 
-    if mode in ("dams", "overview"):
-        dam_layer = folium.FeatureGroup(name="Colorado River dams")
+    if mode in ("dams", "overview", "camino"):
+        dam_layer = folium.FeatureGroup(name="Colorado River dams", show=others)
         for feat in dams_gj["features"]:
             lon, lat = feat["geometry"]["coordinates"]
             year = feat["properties"].get("construction_year")
@@ -477,8 +514,8 @@ def build_interactive(mode):
                                  popup=folium.Popup(dam_popup(feat["properties"]), max_width=320)).add_to(dam_layer)
         dam_layer.add_to(m)
 
-    if mode == "dams":
-        west, south, east, north = DAMS_FRAME
+    if mode in ("dams", "camino"):
+        west, south, east, north = DAMS_FRAME if mode == "dams" else CAMINO_FRAME
         m.fit_bounds([(south, west), (north, east)])
 
     folium.LayerControl(collapsed=False).add_to(m)
@@ -487,6 +524,7 @@ def build_interactive(mode):
         "trails": "1839 Republic-Era Trails, Austin & Vicinity",
         "dams": "Colorado River Dams, Lake Buchanan to Austin — Construction Timeline",
         "overview": "Austin-Area Historical Infrastructure Overview",
+        "camino": "El Camino Real de los Tejas, Austin to San Marcos",
     }
     title_html = f'''
     <div style="position: fixed; top: 10px; left: 60px; z-index: 9999;
@@ -502,6 +540,7 @@ def build_interactive(mode):
         "trails": "1839_austin_trails_overlay.html",
         "dams": "colorado_river_dams_timeline.html",
         "overview": "austin_infrastructure_overview.html",
+        "camino": "el_camino_real_central_texas.html",
     }[mode]
     m.save(os.path.join(OUT_DIR, out_name))
 
@@ -513,4 +552,5 @@ if __name__ == "__main__":
     build_interactive("trails")
     build_interactive("dams")
     build_interactive("overview")
+    build_interactive("camino")
     print("Done. Files written to", OUT_DIR)
