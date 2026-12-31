@@ -1,0 +1,1082 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "San Felipe Road: Post Oak to the 1915 city limit",
+        "road": "San Felipe Road",
+        "feature_type": "road",
+        "origin": "In 1830 Stephen F. Austin's colony built a wagon road to haul cotton by ox wagon from San Felipe to the port at Harrisburg, and after 1836 to Houston. The county archives say a rough path came before it. Today's San Felipe Street follows the old trail only in places.",
+        "first_year": "1830",
+        "first_year_basis": "The year the colony built the wagon road, from the marker text",
+        "source": "Historical marker \"Early Settlement South of the Bayou\", Historical Marker Database",
+        "source_url": "https://www.hmdb.org/m.asp?m=170599",
+        "also_read": [
+          "https://atlas.thc.texas.gov/Details/5015011707",
+          "https://www.hmdb.org/m.asp?m=243642",
+          "https://www.harriscountyarchives.com/Portals/1/Documents/Marker/Memorial%20Villages%20Heritage%20Trail%20markers%20narrative.pdf",
+          "https://bnjd.substack.com/p/streets-of-houston-san-felipe-road"
+        ],
+        "alignment": "Traced from the 1915 map",
+        "line_source": "U.S. Geological Survey, Bellaire, Texas, 1915, where it is labeled \"San Felipe Road\"",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Bellaire_123766_1915_24000_geo.pdf",
+        "confidence": "Good for the 1915 road. How closely that follows the wagon road of 1830 is not known"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.46133,
+            29.74647
+          ],
+          [
+            -95.45613,
+            29.74653
+          ],
+          [
+            -95.44833,
+            29.74647
+          ],
+          [
+            -95.442,
+            29.74653
+          ],
+          [
+            -95.43367,
+            29.74713
+          ],
+          [
+            -95.42567,
+            29.7476
+          ],
+          [
+            -95.42233,
+            29.7478
+          ],
+          [
+            -95.419,
+            29.74833
+          ],
+          [
+            -95.413,
+            29.7488
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "San Felipe Road: jog to West Dallas Street",
+        "road": "San Felipe Road",
+        "feature_type": "road",
+        "origin": "In 1830 Stephen F. Austin's colony built a wagon road to haul cotton by ox wagon from San Felipe to the port at Harrisburg, and after 1836 to Houston. The county archives say a rough path came before it. Today's San Felipe Street follows the old trail only in places.",
+        "first_year": "1830",
+        "first_year_basis": "The year the colony built the wagon road, from the marker text",
+        "source": "Historical marker \"Early Settlement South of the Bayou\", Historical Marker Database",
+        "source_url": "https://www.hmdb.org/m.asp?m=170599",
+        "also_read": [
+          "https://atlas.thc.texas.gov/Details/5015011707",
+          "https://www.hmdb.org/m.asp?m=243642",
+          "https://www.harriscountyarchives.com/Portals/1/Documents/Marker/Memorial%20Villages%20Heritage%20Trail%20markers%20narrative.pdf",
+          "https://bnjd.substack.com/p/streets-of-houston-san-felipe-road"
+        ],
+        "alignment": "Traced from the 1922 map",
+        "line_source": "U.S. Geological Survey, Houston Heights, Texas, 1922, and Bellaire, Texas, 1921",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/31680/TX_Houston%20Heights_128324_1922_31680_geo.pdf",
+        "confidence": "Low. It is the mapped road that joins the two stretches in 1922; the older road may have run straight across"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.413,
+            29.7488
+          ],
+          [
+            -95.4108,
+            29.74904
+          ],
+          [
+            -95.4108,
+            29.7548
+          ],
+          [
+            -95.40864,
+            29.7556
+          ],
+          [
+            -95.4088,
+            29.7572
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "San Felipe Road: West Dallas Street",
+        "road": "San Felipe Road",
+        "feature_type": "road",
+        "origin": "In 1830 Stephen F. Austin's colony built a wagon road to haul cotton by ox wagon from San Felipe to the port at Harrisburg, and after 1836 to Houston. The county archives say a rough path came before it. Today's San Felipe Street follows the old trail only in places.",
+        "first_year": "1830",
+        "first_year_basis": "The year the colony built the wagon road, from the marker text",
+        "source": "Historical marker \"Early Settlement South of the Bayou\", Historical Marker Database",
+        "source_url": "https://www.hmdb.org/m.asp?m=170599",
+        "also_read": [
+          "https://atlas.thc.texas.gov/Details/5015011707",
+          "https://www.hmdb.org/m.asp?m=243642",
+          "https://www.harriscountyarchives.com/Portals/1/Documents/Marker/Memorial%20Villages%20Heritage%20Trail%20markers%20narrative.pdf",
+          "https://bnjd.substack.com/p/streets-of-houston-san-felipe-road"
+        ],
+        "alignment": "Today's street, which lies on the road printed on the 1921 and 1922 maps",
+        "line_source": "U.S. Census Bureau, TIGERweb; checked against U.S. Geological Survey, Houston Heights, Texas, 1922",
+        "line_source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+        "confidence": "Good. A marker for the Old San Felipe Road stands on West Dallas Street"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -95.38222,
+              29.75772
+            ],
+            [
+              -95.39901,
+              29.75731
+            ],
+            [
+              -95.40158,
+              29.75709
+            ],
+            [
+              -95.40234,
+              29.75723
+            ],
+            [
+              -95.40842,
+              29.75714
+            ]
+          ],
+          [
+            [
+              -95.37184,
+              29.75783
+            ],
+            [
+              -95.37782,
+              29.75773
+            ],
+            [
+              -95.37886,
+              29.7579
+            ],
+            [
+              -95.38118,
+              29.75789
+            ],
+            [
+              -95.38208,
+              29.75776
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Washington Avenue: Eureka Junction to the 1915 city limit",
+        "road": "Washington Avenue",
+        "feature_type": "road",
+        "origin": "This was the road from Houston to Washington-on-the-Brazos, an important river port before the railroads. The Old Sixth Ward's history calls it one of the oldest roads in Texas.",
+        "first_year": "1838",
+        "first_year_basis": "Drawn on the Girard map of January 1838, according to the Old Sixth Ward history",
+        "source": "Old Sixth Ward Neighborhood Association, neighborhood history",
+        "source_url": "https://www.old6ward.org/our-history/neighborhood-history",
+        "alignment": "Traced from the 1915 map",
+        "line_source": "U.S. Geological Survey, Houston Heights, Texas, 1915",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Houston%20Heights_128179_1915_24000_geo.pdf",
+        "confidence": "Good for the 1915 road, which has no name on this stretch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.4362,
+            29.7838
+          ],
+          [
+            -95.437,
+            29.7824
+          ],
+          [
+            -95.43,
+            29.77832
+          ],
+          [
+            -95.4294,
+            29.77828
+          ],
+          [
+            -95.4264,
+            29.7746
+          ],
+          [
+            -95.422,
+            29.77088
+          ],
+          [
+            -95.4176,
+            29.7704
+          ],
+          [
+            -95.4136,
+            29.77036
+          ],
+          [
+            -95.4094,
+            29.77032
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Washington Avenue: inside the 1915 city limit",
+        "road": "Washington Avenue",
+        "feature_type": "road",
+        "origin": "This was the road from Houston to Washington-on-the-Brazos, an important river port before the railroads. An 1853 deed names both an old and a new Washington Road; the new one is probably today's avenue.",
+        "first_year": "1838",
+        "first_year_basis": "Drawn on the Girard map of January 1838, according to the Old Sixth Ward history",
+        "source": "Old Sixth Ward Neighborhood Association, neighborhood history",
+        "source_url": "https://www.old6ward.org/our-history/neighborhood-history",
+        "alignment": "Today's street, which lies on the road printed on the 1921 and 1922 maps",
+        "line_source": "U.S. Census Bureau, TIGERweb; checked against U.S. Geological Survey, Houston Heights, Texas, 1922",
+        "line_source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+        "confidence": "Good for the 1922 street. An 1853 deed names both an old and a new Washington Road here, so the first road ran a little off this line"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -95.36612,
+              29.76608
+            ],
+            [
+              -95.36815,
+              29.76655
+            ],
+            [
+              -95.37216,
+              29.76727
+            ],
+            [
+              -95.37942,
+              29.76803
+            ],
+            [
+              -95.38274,
+              29.76831
+            ],
+            [
+              -95.38475,
+              29.76837
+            ],
+            [
+              -95.38759,
+              29.76867
+            ],
+            [
+              -95.39226,
+              29.769
+            ],
+            [
+              -95.40612,
+              29.7705
+            ],
+            [
+              -95.4094,
+              29.77047
+            ]
+          ],
+          [
+            [
+              -95.36228,
+              29.76522
+            ],
+            [
+              -95.3616,
+              29.76537
+            ],
+            [
+              -95.36098,
+              29.76531
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hempstead Road: Fairbanks to Eureka Junction",
+        "road": "Hempstead Road",
+        "feature_type": "road",
+        "origin": "This is the outer part of the same Washington Road, which Spring Branch farmers used to take their produce to Houston. The Houston and Texas Central Railroad was built along it. The Hempstead name came later: the 1915 map still says Washington Road.",
+        "first_year": "1838",
+        "first_year_basis": "As Washington Road, on the Girard map of January 1838, according to the Old Sixth Ward history. That map wasn't seen, so it may not reach this far out",
+        "source": "Harris County Archives, Memorial Villages Heritage Trail narrative",
+        "source_url": "https://www.harriscountyarchives.com/Portals/1/Documents/Marker/Memorial%20Villages%20Heritage%20Trail%20markers%20narrative.pdf",
+        "also_read": [
+          "https://www.old6ward.org/our-history/neighborhood-history"
+        ],
+        "alignment": "Traced from the 1915 map",
+        "line_source": "U.S. Geological Survey, Houston Heights and Hillendahl, Texas, 1915, where it is labeled \"Washington Road\"",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Houston%20Heights_128179_1915_24000_geo.pdf",
+        "confidence": "Good for the 1915 road, which runs beside the railroad"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.5419,
+            29.86
+          ],
+          [
+            -95.52476,
+            29.8481
+          ],
+          [
+            -95.50429,
+            29.83305
+          ],
+          [
+            -95.4919,
+            29.82429
+          ],
+          [
+            -95.48095,
+            29.81667
+          ],
+          [
+            -95.47095,
+            29.80905
+          ],
+          [
+            -95.46,
+            29.80076
+          ],
+          [
+            -95.44667,
+            29.7919
+          ],
+          [
+            -95.4362,
+            29.7838
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Westheimer Road: west of the 1915 city limit",
+        "road": "Westheimer Road",
+        "feature_type": "road",
+        "origin": "In the 1870s Mitchell Westheimer began building a road of about five miles from his land to near downtown. In 1895 he deeded the right-of-way to the city. The road took his name after his death.",
+        "first_year": "1870s",
+        "first_year_basis": "When Westheimer began the road, from the Houston Chronicle",
+        "source": "Houston Chronicle, \"Westheimer charts historic path\"",
+        "source_url": "https://www.chron.com/news/article/westheimer-charts-historic-path-2073206.php",
+        "also_read": [
+          "https://www.heritagesociety.org/westheimer-family"
+        ],
+        "alignment": "Traced from the 1915 map",
+        "line_source": "U.S. Geological Survey, Bellaire and Alief, Texas, 1915, where it is labeled \"Westheimer Road\"",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Bellaire_123766_1915_24000_geo.pdf",
+        "confidence": "Good for the 1915 road. It turned two square corners near Post Oak that today's road cuts across. The five-mile road of the 1870s was shorter than this line"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.59259,
+            29.73628
+          ],
+          [
+            -95.56017,
+            29.73655
+          ],
+          [
+            -95.52569,
+            29.73724
+          ],
+          [
+            -95.50086,
+            29.73752
+          ],
+          [
+            -95.482,
+            29.73767
+          ],
+          [
+            -95.47433,
+            29.7378
+          ],
+          [
+            -95.467,
+            29.73787
+          ],
+          [
+            -95.467,
+            29.74047
+          ],
+          [
+            -95.46133,
+            29.74087
+          ],
+          [
+            -95.44833,
+            29.74147
+          ],
+          [
+            -95.43433,
+            29.74173
+          ],
+          [
+            -95.424,
+            29.74193
+          ],
+          [
+            -95.419,
+            29.7422
+          ],
+          [
+            -95.41313,
+            29.74233
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Westheimer Road: inside the 1915 city limit",
+        "road": "Westheimer Road",
+        "feature_type": "road",
+        "origin": "In the 1870s Mitchell Westheimer began building a road of about five miles from his land to near downtown. In 1895 he deeded the right-of-way to the city. The road took his name after his death.",
+        "first_year": "1870s",
+        "first_year_basis": "When Westheimer began the road, from the Houston Chronicle",
+        "source": "Houston Chronicle, \"Westheimer charts historic path\"",
+        "source_url": "https://www.chron.com/news/article/westheimer-charts-historic-path-2073206.php",
+        "also_read": [
+          "https://www.heritagesociety.org/westheimer-family"
+        ],
+        "alignment": "Today's street, which lies on the road printed on the 1921 and 1922 maps",
+        "line_source": "U.S. Census Bureau, TIGERweb; checked against U.S. Geological Survey, Bellaire, Texas, 1921",
+        "line_source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+        "confidence": "Good for the 1921 street"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.3817,
+            29.74444
+          ],
+          [
+            -95.38201,
+            29.74457
+          ],
+          [
+            -95.38301,
+            29.74465
+          ],
+          [
+            -95.38884,
+            29.74451
+          ],
+          [
+            -95.39004,
+            29.74468
+          ],
+          [
+            -95.39329,
+            29.74465
+          ],
+          [
+            -95.39576,
+            29.74341
+          ],
+          [
+            -95.39714,
+            29.74281
+          ],
+          [
+            -95.40827,
+            29.74277
+          ],
+          [
+            -95.41077,
+            29.74258
+          ],
+          [
+            -95.41313,
+            29.74254
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Katy Road: west of Eureka Junction",
+        "road": "Katy Road",
+        "feature_type": "road",
+        "origin": "By 1915 this was the road beside the Missouri, Kansas and Texas Railroad, west toward Katy. No source read says it began as a trail, so it is here only as an early road. Part of it is Old Katy Road today.",
+        "first_year": "1915",
+        "first_year_basis": "The earliest map read that shows it. The road may be older",
+        "source": "U.S. Geological Survey, Houston Heights, Texas, 1915",
+        "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Houston%20Heights_128179_1915_24000_geo.pdf",
+        "alignment": "Traced from the 1915 map",
+        "line_source": "U.S. Geological Survey, Houston Heights and Hillendahl, Texas, 1915, where it is labeled \"Katy Road\"",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Houston%20Heights_128179_1915_24000_geo.pdf",
+        "confidence": "Good for the 1915 road. Its origin before that is not known"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.625,
+            29.785
+          ],
+          [
+            -95.55,
+            29.78448
+          ],
+          [
+            -95.51381,
+            29.78429
+          ],
+          [
+            -95.49,
+            29.7841
+          ],
+          [
+            -95.4619,
+            29.7839
+          ],
+          [
+            -95.4362,
+            29.7838
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Telephone Road: south of Kensington",
+        "road": "Telephone Road",
+        "feature_type": "road",
+        "origin": "It began as the wagon tracks of the crews who put up the first telephone line between Houston and Galveston. The tracks became a road, named after the line beside it.",
+        "first_year": "1915",
+        "first_year_basis": "The earliest map read that shows it, already named \"Telephone Road\". The road is probably older",
+        "source": "Harris County Public Library, \"Where did Houston streets get their names?\"",
+        "source_url": "https://hcpl.net/blogs/post/where-did-houston-streets-get-their-names/",
+        "alignment": "Traced from the 1915 map",
+        "line_source": "U.S. Geological Survey, Park Place, Texas, 1915, where it is labeled \"Telephone Road\"",
+        "line_source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Park%20Place_128193_1915_24000_geo.pdf",
+        "confidence": "Good for the labeled stretch north of Brays Bayou; fair south of it, where the map gives no name"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.3216,
+            29.7196
+          ],
+          [
+            -95.3188,
+            29.7156
+          ],
+          [
+            -95.3148,
+            29.7108
+          ],
+          [
+            -95.3096,
+            29.7064
+          ],
+          [
+            -95.3052,
+            29.70336
+          ],
+          [
+            -95.3004,
+            29.702
+          ],
+          [
+            -95.30184,
+            29.6984
+          ],
+          [
+            -95.2992,
+            29.6892
+          ],
+          [
+            -95.29656,
+            29.6852
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Telephone Road: north of Kensington",
+        "road": "Telephone Road",
+        "feature_type": "road",
+        "origin": "It began as the wagon tracks of the crews who put up the first telephone line between Houston and Galveston. The tracks became a road, named after the line beside it.",
+        "first_year": "1915",
+        "first_year_basis": "The earliest map read that shows it, already named \"Telephone Road\". The road is probably older",
+        "source": "Harris County Public Library, \"Where did Houston streets get their names?\"",
+        "source_url": "https://hcpl.net/blogs/post/where-did-houston-streets-get-their-names/",
+        "alignment": "Today's street",
+        "line_source": "U.S. Census Bureau, TIGERweb",
+        "line_source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+        "confidence": "Fair. The 1915 map is blank inside the city"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -95.33471,
+              29.74135
+            ],
+            [
+              -95.33271,
+              29.73807
+            ],
+            [
+              -95.33239,
+              29.73727
+            ],
+            [
+              -95.33222,
+              29.73716
+            ]
+          ],
+          [
+            [
+              -95.33257,
+              29.73654
+            ],
+            [
+              -95.33195,
+              29.73632
+            ]
+          ],
+          [
+            [
+              -95.33182,
+              29.73524
+            ],
+            [
+              -95.33142,
+              29.73516
+            ],
+            [
+              -95.3308,
+              29.73487
+            ],
+            [
+              -95.3285,
+              29.73333
+            ],
+            [
+              -95.32135,
+              29.7196
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Post Oak Boulevard: whole street",
+        "road": "Post Oak Boulevard",
+        "feature_type": "road",
+        "origin": "It began as a farm lane on the Morse family's Pleasant Bend Plantation, according to a historical marker.",
+        "first_year": "1915",
+        "first_year_basis": "The earliest map read that shows a road here. The marker gives no year for the lane, which is older",
+        "source": "Historical marker \"Early Settlement South of the Bayou\", Historical Marker Database",
+        "source_url": "https://www.hmdb.org/m.asp?m=170599",
+        "alignment": "Today's street",
+        "line_source": "U.S. Census Bureau, TIGERweb",
+        "line_source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+        "confidence": "Fair. The 1915 map has an unnamed road close to the northern part"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -95.45659,
+              29.75411
+            ],
+            [
+              -95.45715,
+              29.75394
+            ],
+            [
+              -95.45899,
+              29.75316
+            ],
+            [
+              -95.45998,
+              29.75252
+            ],
+            [
+              -95.46031,
+              29.75224
+            ],
+            [
+              -95.46068,
+              29.75176
+            ],
+            [
+              -95.4613,
+              29.75033
+            ],
+            [
+              -95.46108,
+              29.74517
+            ],
+            [
+              -95.46105,
+              29.74193
+            ],
+            [
+              -95.46094,
+              29.74109
+            ],
+            [
+              -95.46072,
+              29.74013
+            ],
+            [
+              -95.46069,
+              29.73944
+            ],
+            [
+              -95.46055,
+              29.73295
+            ],
+            [
+              -95.46068,
+              29.73194
+            ]
+          ],
+          [
+            [
+              -95.45202,
+              29.75379
+            ],
+            [
+              -95.45276,
+              29.75381
+            ],
+            [
+              -95.45334,
+              29.75407
+            ],
+            [
+              -95.45387,
+              29.75415
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Old Spanish Trail: whole street",
+        "road": "Old Spanish Trail",
+        "feature_type": "road",
+        "origin": "Despite the name, this did not grow from a Spanish trail. The Old Spanish Trail was a Florida to California car route that business leaders began promoting in 1915, and the Houston Chronicle says this street wasn't Houston's part of it.",
+        "first_year": "1955",
+        "first_year_basis": "The earliest map read that shows the street. It is not on the 1915 or 1922 maps, so it was built between 1922 and 1955",
+        "source": "Houston Chronicle, \"Long road ahead for Old Spanish Trail centennial\"",
+        "source_url": "https://www.houstonchronicle.com/news/houston-texas/transportation/article/Group-aims-to-make-Old-Spanish-Trail-new-again-6689820.php",
+        "also_read": [
+          "https://hcpl.net/blogs/post/where-did-houston-streets-get-their-names/",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/TX/24000/TX_Park%20Place_116245_1955_24000_geo.pdf"
+        ],
+        "alignment": "Today's street",
+        "line_source": "U.S. Census Bureau, TIGERweb",
+        "line_source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+        "confidence": "Good for today's street"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -95.33189,
+              29.71005
+            ],
+            [
+              -95.33215,
+              29.70985
+            ],
+            [
+              -95.33461,
+              29.70932
+            ],
+            [
+              -95.33617,
+              29.7089
+            ],
+            [
+              -95.3404,
+              29.70717
+            ],
+            [
+              -95.3486,
+              29.70401
+            ],
+            [
+              -95.3505,
+              29.70335
+            ],
+            [
+              -95.35266,
+              29.70275
+            ],
+            [
+              -95.35436,
+              29.70252
+            ],
+            [
+              -95.37169,
+              29.70153
+            ],
+            [
+              -95.37297,
+              29.70133
+            ],
+            [
+              -95.37417,
+              29.70094
+            ],
+            [
+              -95.37584,
+              29.70087
+            ],
+            [
+              -95.37707,
+              29.70066
+            ],
+            [
+              -95.3915,
+              29.69791
+            ],
+            [
+              -95.41214,
+              29.69293
+            ],
+            [
+              -95.41395,
+              29.69246
+            ],
+            [
+              -95.41533,
+              29.69194
+            ],
+            [
+              -95.41608,
+              29.69151
+            ],
+            [
+              -95.41692,
+              29.69086
+            ]
+          ],
+          [
+            [
+              -95.4167,
+              29.69135
+            ],
+            [
+              -95.41584,
+              29.69195
+            ],
+            [
+              -95.41393,
+              29.69264
+            ],
+            [
+              -95.40228,
+              29.69542
+            ],
+            [
+              -95.39477,
+              29.69731
+            ],
+            [
+              -95.39058,
+              29.69828
+            ],
+            [
+              -95.37845,
+              29.70054
+            ],
+            [
+              -95.37581,
+              29.70099
+            ],
+            [
+              -95.3743,
+              29.70102
+            ],
+            [
+              -95.37387,
+              29.70114
+            ],
+            [
+              -95.37329,
+              29.70145
+            ],
+            [
+              -95.37233,
+              29.70161
+            ],
+            [
+              -95.35415,
+              29.70266
+            ],
+            [
+              -95.3519,
+              29.70303
+            ],
+            [
+              -95.34865,
+              29.70413
+            ],
+            [
+              -95.34349,
+              29.7062
+            ],
+            [
+              -95.34047,
+              29.70732
+            ],
+            [
+              -95.33672,
+              29.70888
+            ],
+            [
+              -95.33583,
+              29.70918
+            ],
+            [
+              -95.33302,
+              29.7099
+            ],
+            [
+              -95.33223,
+              29.71006
+            ],
+            [
+              -95.33189,
+              29.71005
+            ]
+          ],
+          [
+            [
+              -95.33189,
+              29.71005
+            ],
+            [
+              -95.32584,
+              29.71143
+            ],
+            [
+              -95.32525,
+              29.71149
+            ],
+            [
+              -95.32477,
+              29.71148
+            ],
+            [
+              -95.32399,
+              29.71132
+            ],
+            [
+              -95.32176,
+              29.71066
+            ],
+            [
+              -95.32068,
+              29.71045
+            ],
+            [
+              -95.31841,
+              29.71083
+            ]
+          ],
+          [
+            [
+              -95.31841,
+              29.71083
+            ],
+            [
+              -95.31719,
+              29.71124
+            ],
+            [
+              -95.31681,
+              29.71147
+            ],
+            [
+              -95.3166,
+              29.71176
+            ]
+          ],
+          [
+            [
+              -95.31841,
+              29.71083
+            ],
+            [
+              -95.31772,
+              29.71114
+            ],
+            [
+              -95.31717,
+              29.71155
+            ],
+            [
+              -95.31678,
+              29.712
+            ],
+            [
+              -95.31632,
+              29.71285
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

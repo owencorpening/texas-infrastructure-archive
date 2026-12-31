@@ -27,6 +27,7 @@ Direct links to the downloaded map images in this archive.
 | --- | --- | --- |
 | <a href="18600000_johnsons-new-map-of-the-state-of-texas.jpg"><img src="18600000_johnsons-new-map-of-the-state-of-texas.jpg" alt="Johnson's new map of the state of Texas" width="220"><br>Johnson's new map of the state of Texas</a> | <a href="18750000_grays-new-map-of-texas-and-the-indian-territory.jpg"><img src="18750000_grays-new-map-of-texas-and-the-indian-territory.jpg" alt="Gray's new map of Texas and the Indian Territory" width="220"><br>Gray's new map of Texas and the Indian Territory</a> | <a href="18760000_map-of-texas-1876.jpg"><img src="18760000_map-of-texas-1876.jpg" alt="Map of Texas - 1876" width="220"><br>Map of Texas - 1876</a> |
 | <a href="18790000_pocket-map-of-the-state-of-texas.jpg"><img src="18790000_pocket-map-of-the-state-of-texas.jpg" alt="Pocket map of the state of Texas" width="220"><br>Pocket map of the state of Texas</a> | <a href="18900000_texas-1890s.jpg"><img src="18900000_texas-1890s.jpg" alt="Texas, 1890s" width="220"><br>Texas, 1890s</a> | <a href="18930000_texas-1893.jpg"><img src="18930000_texas-1893.jpg" alt="Texas, 1893" width="220"><br>Texas, 1893</a> |
+| <a href="19670000_houston-heights-quadrangle.jpg"><img src="19670000_houston-heights-quadrangle.jpg" alt="Houston Heights, Texas, 1967" width="220"><br>Houston Heights, Texas, 1967</a> | <a href="19670001_settegast-quadrangle.jpg"><img src="19670001_settegast-quadrangle.jpg" alt="Settegast, Texas, 1967" width="220"><br>Settegast, Texas, 1967</a> | |
 
 ## Notes
 

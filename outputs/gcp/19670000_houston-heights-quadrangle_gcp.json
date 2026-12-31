@@ -1,0 +1,66 @@
+{
+  "map": "assets/maps/19670000_houston-heights-quadrangle.jpg",
+  "method": "The coordinates the U.S. Geological Survey stored in the PDF; polyconic, NAD27",
+  "points": [
+    {
+      "name": "southwest corner",
+      "pixel": [
+        206.3,
+        3775.3
+      ],
+      "printed_nad27": [
+        -95.5,
+        29.75
+      ],
+      "wgs84": [
+        -95.50024,
+        29.75023
+      ]
+    },
+    {
+      "name": "southeast corner",
+      "pixel": [
+        3307.6,
+        3775.3
+      ],
+      "printed_nad27": [
+        -95.375,
+        29.75
+      ],
+      "wgs84": [
+        -95.375236,
+        29.75023
+      ]
+    },
+    {
+      "name": "northeast corner",
+      "pixel": [
+        3305.7,
+        221.4
+      ],
+      "printed_nad27": [
+        -95.375,
+        29.875
+      ],
+      "wgs84": [
+        -95.375237,
+        29.875226
+      ]
+    },
+    {
+      "name": "northwest corner",
+      "pixel": [
+        208.2,
+        221.4
+      ],
+      "printed_nad27": [
+        -95.5,
+        29.875
+      ],
+      "wgs84": [
+        -95.50024,
+        29.875226
+      ]
+    }
+  ]
+}

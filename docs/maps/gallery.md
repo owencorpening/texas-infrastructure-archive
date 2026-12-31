@@ -32,3 +32,8 @@ For the thumbnail gallery of the actual JPGs, see [assets/maps/index.md](../../a
 - [Pocket map of the state of Texas](18790000_pocket-map-of-the-state-of-texas/) - [JPG](../../assets/maps/18790000_pocket-map-of-the-state-of-texas.jpg)
 - [Texas, 1890s](18900000_texas-1890s/) - [JPG](../../assets/maps/18900000_texas-1890s.jpg)
 - [Texas, 1893](18930000_texas-1893/) - [JPG](../../assets/maps/18930000_texas-1893.jpg)
+
+## 1960s
+
+- [Houston Heights, Texas, 1967](19670000_houston-heights-quadrangle/) - [JPG](../../assets/maps/19670000_houston-heights-quadrangle.jpg)
+- [Settegast, Texas, 1967](19670001_settegast-quadrangle/) - [JPG](../../assets/maps/19670001_settegast-quadrangle.jpg)

@@ -15,6 +15,7 @@ This folder holds vector spatial data derived from historical maps and infrastru
 - `el_camino_real_de_los_tejas.geojson` - The whole designated route of El Camino Real de los Tejas National Historic Trail, from the Rio Grande to Natchitoches, Louisiana, one feature for each county or parish. See the note below. To fetch it again: `.venv/bin/python scripts/fetch_camino_real.py`
 - `joe_texas_locations.geojson` - Texas locations of interest from Owen's genealogy/oral-history work with Joe (family origin, extended-family, and work locations)
 - `joe_family_wagon_route.geojson` - The wagon trip of Joe's father's family from near Rosanky by Austin, Oak Hill, Dripping Springs and Johnson City to Fredericksburg, as Joe told it to Owen, one feature for each part. **Approximate**; see the note below. To trace it again: `.venv/bin/python scripts/trace_joe_wagon_route.py`
+- `houston_historic_roads.geojson` - Old Houston roads (San Felipe, Washington, Hempstead, Westheimer, Katy, Telephone, Post Oak, and Old Spanish Trail for its name), each with its origin, the year it first appears and what the line rests on; see the note below. To write it again: `.venv/bin/python scripts/make_houston_roads.py`
 
 ## Provenance: Joe's family wagon route
 
@@ -53,6 +54,15 @@ This folder holds vector spatial data derived from historical maps and infrastru
 - **License:** the Shawnee layer calls itself public domain as a U.S. government work, but also says "designed for educational use only". The Goodnight-Loving layer names no license and says it was "created for educational purposes only". **Ask Bexar County before using that one commercially**
 - **Accuracy:** neither states a scale. The same county layer's Chisholm line is typically 7 km from the Park Service's, and up to 42 km; its Western line is typically 20 km off, and up to 103 km. The Shawnee main line passes 2 km from Waco, 3 km from Sedalia and 36 km from Dallas; the branch to Kansas City is one straight line and the one to St. Louis nearly so. The Goodnight-Loving line passes 3 to 8 km from Fort Belknap, Fort Sumner, Pueblo, Denver and Cheyenne, but 29 km from Horsehead Crossing
 - **Changes:** thinned to within about 20 m: 3,103 points became 387 for the Shawnee, 42 became 39 for the Goodnight-Loving
+
+## Provenance: Houston historic roads
+
+- **Origins:** `source` and `source_url` name the page read for each road, `also_read` any others, all on 2026-12-30. The Handbook of Texas Online refused automated reading, so it is **not** a source here; check the stories against it by hand. The Texas General Land Office's Harris County map of 1884 could only be seen as a small picture, too small to trace
+- **Not seen:** the Girard map of January 1838. The year for Washington Road rests on what the Old Sixth Ward's history says about it
+- **Lines:** `alignment` says how each was drawn. Most are traced by eye on U.S. Geological Survey maps of 1915 (1:24,000: Bellaire, Houston Heights, Hillendahl, Alief, Park Place) and 1922 (1:31,680: Houston Heights), from [TopoView](https://ngmdb.usgs.gov/topoview/), public domain as works of the U.S. federal government. Those of 1915 are blank inside the city, so there the line is today's street from the Census Bureau's TIGERweb. The maps of 1921 and 1922 show the same road on that line for San Felipe (West Dallas Street), Washington and Westheimer
+- **Accuracy:** where a traced road still exists, it is mostly within 50 m of today's street. The lines show the roads of 1915 and 1922, not the exact wagon tracks of the 1830s
+- **`first_year`:** the earliest year a source or map read gives, not proof that the road began then; `first_year_basis` says which
+- **Left out of the 1967 layer:** Uptown and Westheimer. They are on the Bellaire sheet, and TopoView has no edition of it between 1921 and 1982
 
 ## Conventions
 
