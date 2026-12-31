@@ -3,7 +3,7 @@
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
 Reads 1839_austin_trails.geojson, colorado_river_dams.geojson, colorado_river_modern.geojson,
-el_camino_real_de_los_tejas.geojson, chisholm_trail.geojson and cattle_drive_markers.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+el_camino_real_de_los_tejas.geojson, the four cattle trails and cattle_drive_markers.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
 outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
@@ -70,10 +70,25 @@ FRAME = (-97.965, 30.15, -97.64, 30.445)
 DAMS_FRAME = (-98.56, 30.19, -97.64, 30.965)  # Lake Buchanan to Austin
 CAMINO_FRAME = (-97.99, 29.83, -97.63, 30.31)  # Austin to San Marcos
 
+CATTLE_FRAME = (-105.2, 26.0, -90.4, 42.5)  # all four cattle trails, whole
+
 CAMINO_COLOR = "#c2188f"
 CAMINO_LABEL = "El Camino Real de los Tejas (National Park Service route)"
 CHISHOLM_COLOR = "#e87500"  # dashed, since the line is so rough
 CHISHOLM_LABEL = "Chisholm Trail (approximate, National Park Service study)"
+
+# The cattle trails' own map, west to east: file, name, color, then the legend's years and destination.
+# Years and destinations: the Park Service's study (pages 43 to 50 and 182 of its PDF) and, for the Shawnee
+# Trail's markets, https://www.okhistory.org/publications/enc/entry?entry=SH015
+CATTLE_TRAILS = [
+    ("goodnight_loving_trail.geojson", "Goodnight-Loving Trail", "#1a7f37", "from 1866",
+     "Fort Sumner, New Mexico, then Colorado and Wyoming"),
+    ("great_western_trail.geojson", "Great Western Trail", "#5b2a9d", "from 1874", "Dodge City, Kansas, and Ogallala, Nebraska"),
+    ("chisholm_trail.geojson", "Chisholm Trail", CHISHOLM_COLOR, "about 1867 to 1884", "Abilene and other Kansas railheads"),
+    ("shawnee_trail.geojson", "Shawnee Trail", "#1557b0", "from the mid-1850s; drives resumed 1865 to 1866",
+     "Sedalia, St. Louis and Kansas City, Missouri"),
+]
+ROUGHEST = ("Goodnight-Loving Trail", "Shawnee Trail")  # drawn dashed
 
 WATER_COLOR = "#a9cbe0"
 WATER_LABEL = "Colorado River and lakes today (modern course)"
@@ -462,15 +477,17 @@ def route_popup(props):
     ])
 
 
-def add_route(m, path, name, color, dashes=None):
-    """A whole trail, on at first. Lines are stored as (longitude, latitude), Leaflet wants them the other way."""
-    layer = folium.FeatureGroup(name=name)
+def add_route(m, path, name, color, dashes=None, show=True, shared=None):
+    """A whole trail, on at first unless told otherwise. Lines are stored as (longitude, latitude), Leaflet wants them the other way.
+    Pieces with `shared` in their name are drawn wide, so the other trail on the same line can lie on top."""
+    layer = folium.FeatureGroup(name=name, show=show)
     with open(path) as f:
         features = json.load(f)["features"]
     for feat in features:
         shape = feat["geometry"]
         lines = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
-        folium.PolyLine([[(lat, lon) for lon, lat in line] for line in lines], color=color, weight=4, opacity=0.85,
+        wide = shared is not None and shared in feat["properties"].get("name", "")
+        folium.PolyLine([[(lat, lon) for lon, lat in line] for line in lines], color=color, weight=10 if wide else 4, opacity=0.85,
                         dash_array=dashes, popup=folium.Popup(route_popup(feat["properties"]), max_width=320)).add_to(layer)
     layer.add_to(m)
 
@@ -505,6 +522,35 @@ def add_old_map(m):
         image=SHEET_IMAGE, bounds=bounds, opacity=0.65, pane="old-map", show=False, pixelated=False,
         name="1839 Sandusky map (see-through)",
         attribution="1839 map: Austin History Center, Austin Public Library, C00038").add_to(m)
+
+
+def build_cattle_trails():
+    """All four cattle trails, whole, with a legend."""
+    m = folium.Map(location=[34.5, -98.0], zoom_start=5, tiles=None, zoom_snap=0.5)
+    folium.TileLayer(**BACKGROUND).add_to(m)
+    add_route(m, CAMINO_PATH, CAMINO_LABEL, CAMINO_COLOR, show=False)
+    for file, name, color, years, destination in CATTLE_TRAILS:
+        # Dashes for the two roughest. The others come in county pieces too short for dashes when zoomed out.
+        add_route(m, os.path.join(DATA_DIR, file), name, color, "10 8" if name in ROUGHEST else None,
+                  shared="shared with the Chisholm Trail")
+    west, south, east, north = CATTLE_FRAME
+    m.fit_bounds([(south, west), (north, east)])
+    folium.LayerControl(collapsed=False).add_to(m)
+    rows = "".join(f'''
+      <div style="margin-top: 7px; padding-left: 34px; position: relative;">
+        <span style="position: absolute; left: 0; top: 7px; width: 26px; border-top: 4px {"dashed" if name in ROUGHEST else "solid"} {color};"></span>
+        <b>{name}</b>, {years}<br>To {destination}
+      </div>''' for _, name, color, years, destination in CATTLE_TRAILS)
+    m.get_root().html.add_child(folium.Element(f'''
+    <details open id="legend" style="position: fixed; bottom: 26px; left: 10px; z-index: 9999; max-width: min(330px, calc(100vw - 48px));
+                background: white; padding: 10px 14px; border-radius: 6px;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.3); font: 12px/1.4 sans-serif;">
+      <summary style="font-size: 15px; font-weight: bold; cursor: pointer;">Texas Cattle Trails</summary>{rows}
+      <div style="margin-top: 8px; color: #555;">All lines are approximate; the dashed ones are the roughest. South of San Antonio the
+        Great Western and the Chisholm share a line. Click a line for its source.</div>
+    </details>
+    <script>if (innerWidth < 600) document.getElementById("legend").open = false;</script>'''))
+    m.save(os.path.join(OUT_DIR, "texas_cattle_trails.html"))
 
 
 def build_interactive(mode):
@@ -582,4 +628,5 @@ if __name__ == "__main__":
     build_interactive("dams")
     build_interactive("overview")
     build_interactive("camino")
+    build_cattle_trails()
     print("Done. Files written to", OUT_DIR)

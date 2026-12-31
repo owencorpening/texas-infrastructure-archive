@@ -43,6 +43,10 @@ AROUND_TEXAS = [
 # Files that rightly go past Texas, and how far: a box of west, south, east, north.
 BEYOND_TEXAS = {
     "el_camino_real_de_los_tejas.geojson": (-94.1, 31.2, -93.0, 32.0),  # the trail's end near Natchitoches, Louisiana
+    "chisholm_trail.geojson": (-98.8, 33.6, -97.0, 39.1),  # Oklahoma and Kansas
+    "great_western_trail.geojson": (-101.9, 34.0, -98.8, 41.3),  # Oklahoma, Kansas and Nebraska
+    "shawnee_trail.geojson": (-97.5, 33.6, -90.3, 39.2),  # Oklahoma, Kansas and Missouri
+    "goodnight_loving_trail.geojson": (-105.1, 31.8, -103.9, 42.5),  # New Mexico, Colorado and Wyoming
 }
 
 
