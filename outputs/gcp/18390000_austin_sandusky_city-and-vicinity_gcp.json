@@ -1,0 +1,185 @@
+{
+  "map": "assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg",
+  "crs": "EPSG:4326",
+  "method": "similarity (one scale, one turn, one shift), least squares",
+  "meters_per_pixel": 6.397,
+  "top_of_sheet_degrees_east_of_north": 28.36,
+  "rms_error_m": 376,
+  "error_note": "error_m: from the point's real place to where the fit puts it. error_when_left_out_m: the same when the fit doesn't use that point, a fairer idea of the error elsewhere on the sheet.",
+  "pixel_to_lonlat": {
+    "lon": [
+      5.854868879850983e-05,
+      -3.1608397691229584e-05,
+      -97.74380279429494
+    ],
+    "lat": [
+      -2.7412169615104176e-05,
+      -5.077595527680501e-05,
+      30.339913432471786
+    ]
+  },
+  "points": [
+    {
+      "name": "Shoal Creek mouth",
+      "pixel": [
+        591.3,
+        1198.8
+      ],
+      "lonlat": [
+        -97.7497,
+        30.2634
+      ],
+      "error_m": 260,
+      "error_east_m": 252,
+      "error_north_m": -63,
+      "error_when_left_out_m": 301,
+      "source": "OpenStreetMap, 2026-12-30"
+    },
+    {
+      "name": "Waller Creek mouth",
+      "pixel": [
+        766.0,
+        1134.0
+      ],
+      "lonlat": [
+        -97.7424,
+        30.2588
+      ],
+      "error_m": 783,
+      "error_east_m": 731,
+      "error_north_m": 281,
+      "error_when_left_out_m": 891,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "The sheet has the mouth near the southeast corner of the town; it is several blocks farther west."
+    },
+    {
+      "name": "Barton Creek mouth",
+      "pixel": [
+        305.0,
+        1272.5
+      ],
+      "lonlat": [
+        -97.7606,
+        30.2674
+      ],
+      "error_m": 538,
+      "error_east_m": -535,
+      "error_north_m": -51,
+      "error_when_left_out_m": 753,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "Called Spring Creek on the sheet."
+    },
+    {
+      "name": "Old Country Club Creek mouth",
+      "pixel": [
+        1415.0,
+        1105.0
+      ],
+      "lonlat": [
+        -97.6922,
+        30.2453
+      ],
+      "error_m": 356,
+      "error_east_m": -354,
+      "error_north_m": -31,
+      "error_when_left_out_m": 882,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "No name on the sheet; matched by its place and course. OpenStreetMap's line ends near the river, not in it."
+    },
+    {
+      "name": "Hemphill Creek joins Waller Creek",
+      "pixel": [
+        570.0,
+        714.0
+      ],
+      "lonlat": [
+        -97.7343,
+        30.2881
+      ],
+      "error_m": 125,
+      "error_east_m": 125,
+      "error_north_m": -7,
+      "error_when_left_out_m": 165,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "No name on the sheet; the only large branch from the west."
+    },
+    {
+      "name": "South end of the river bend below Waller Creek",
+      "pixel": [
+        831.7,
+        1316.0
+      ],
+      "lonlat": [
+        -97.736,
+        30.2505
+      ],
+      "error_m": 71,
+      "error_east_m": -68,
+      "error_north_m": -23,
+      "error_when_left_out_m": 88,
+      "source": "data/geojson/colorado_river_modern.geojson",
+      "note": "Middle of the river. The bend is broad, so the point could sit some way along it."
+    },
+    {
+      "name": "Capitol Square, center",
+      "pixel": [
+        596.0,
+        992.0
+      ],
+      "lonlat": [
+        -97.7404,
+        30.2747
+      ],
+      "error_m": 166,
+      "error_east_m": 13,
+      "error_north_m": -166,
+      "error_when_left_out_m": 190,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "The sheet draws the square larger than it was laid out."
+    },
+    {
+      "name": "Town grid, northwest corner",
+      "pixel": [
+        459.5,
+        986.8
+      ],
+      "lonlat": [
+        -97.7473,
+        30.2791
+      ],
+      "error_m": 223,
+      "error_east_m": -76,
+      "error_north_m": -209,
+      "error_when_left_out_m": 267,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "West Avenue at 15th Street."
+    },
+    {
+      "name": "Town grid, northeast corner",
+      "pixel": [
+        668.8,
+        875.5
+      ],
+      "lonlat": [
+        -97.7314,
+        30.2747
+      ],
+      "error_m": 283,
+      "error_east_m": -88,
+      "error_north_m": 269,
+      "error_when_left_out_m": 331,
+      "source": "OpenStreetMap, 2026-12-30",
+      "note": "East Avenue, now I-35, at 15th Street."
+    }
+  ],
+  "overlay_bounds": [
+    [
+      30.223142710764364,
+      -97.78785224363683
+    ],
+    [
+      30.335183514175053,
+      -97.660843502034
+    ]
+  ]
+}

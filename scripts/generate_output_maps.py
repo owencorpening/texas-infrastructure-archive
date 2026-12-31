@@ -3,7 +3,7 @@
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
 Reads 1839_austin_trails.geojson, colorado_river_dams.geojson and colorado_river_modern.geojson
-in data/geojson/ (read-only) and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
 outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
@@ -39,6 +39,11 @@ os.makedirs(OUT_DIR, exist_ok=True)
 TRAILS_PATH = os.path.join(DATA_DIR, "1839_austin_trails.geojson")
 DAMS_PATH = os.path.join(DATA_DIR, "colorado_river_dams.geojson")
 WATER_PATH = os.path.join(DATA_DIR, "colorado_river_modern.geojson")
+
+# The 1839 sheet on today's coordinates, from scripts/georeference_sandusky.py.
+SHEET = "18390000_austin_sandusky_city-and-vicinity"
+SHEET_IMAGE = os.path.join(REPO, "outputs", "georeferenced", f"{SHEET}_overlay.webp")
+SHEET_POINTS = os.path.join(REPO, "outputs", "gcp", f"{SHEET}_gcp.json")
 
 # Background of the interactive maps. Not OpenStreetMap's own tiles: its tile policy requires a
 # Referer, which a page opened from disk doesn't send, so every tile came back as "Access blocked".
@@ -85,6 +90,14 @@ MODERN_ROADS = {
 LANDMARKS = {
     "Capitol Square": CAPITOL,
     "Barton Springs": Point(-97.7721, 30.2642),
+}
+
+# Where a road's name goes on the still maps: how far along the road, the offset in points, and the alignment.
+# Roads not listed get the first one.
+ROAD_LABEL = (0.75, (10, 10), "left")
+ROAD_LABELS = {
+    "Unlabeled road east": (1.0, (66, 7), "right"),
+    "Unlabeled road southwest": (0.75, (-5, -27), "center"),
 }
 
 ERA_COLORS = {
@@ -200,10 +213,11 @@ def build_trails_map():
                      path_effects=[pe.withStroke(linewidth=5.5, foreground="white")])
 
     for _, row in trails_utm.iterrows():
-        mid = row.geometry.interpolate(0.75, normalized=True)
+        along, offset, side = ROAD_LABELS.get(row["name"], ROAD_LABEL)
+        mid = row.geometry.interpolate(along, normalized=True)
         ax.annotate(row["name"], xy=(mid.x, mid.y), fontsize=8.5, fontweight="bold",
                     color=ERA_COLORS["Republic of Texas"], zorder=5,
-                    xytext=(10, 10), textcoords="offset points",
+                    xytext=offset, textcoords="offset points", ha=side,
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")])
 
     marks_utm.plot(ax=ax, color="#333333", markersize=28, zorder=6)
@@ -331,9 +345,10 @@ def build_overview_map():
     trails.plot(ax=ax, color=ERA_COLORS["Republic of Texas"], linewidth=3, zorder=4,
                 path_effects=[pe.withStroke(linewidth=5, foreground="white")])
     for _, row in trails.iterrows():
-        mid = row.geometry.interpolate(0.75, normalized=True)
+        along, offset, side = ROAD_LABELS.get(row["name"], ROAD_LABEL)
+        mid = row.geometry.interpolate(along, normalized=True)
         ax.annotate(row["name"], xy=(mid.x, mid.y), fontsize=7.5, fontweight="bold",
-                    color=ERA_COLORS["Republic of Texas"], xytext=(10, 10), textcoords="offset points",
+                    color=ERA_COLORS["Republic of Texas"], xytext=offset, textcoords="offset points", ha=side,
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")], zorder=5)
 
     offsets = {"Austin Dam (1893-1900)": (-1400, 1700), "Tom Miller Dam": (-3200, -1700), "Longhorn Dam": (2600, -1500)}
@@ -392,6 +407,10 @@ def trail_popup(props):
     lines = [f"<b>{props.get('name','')}</b>", f"Era: {props.get('era','')}"]
     if props.get("map_source"):
         lines.append(f"Map source: {props['map_source']}")
+    if "map_label" in props:
+        lines.append(f"Label on the map: {props['map_label'] or 'none'}")
+    if props.get("confidence"):
+        lines.append(f"Confidence: {props['confidence']}")
     if props.get("historical_alignment"):
         lines.append(f"Modern alignment: {props['historical_alignment']}")
     if props.get("historical_context"):
@@ -416,6 +435,18 @@ def dam_popup(props):
     return "<br>".join(lines)
 
 
+def add_old_map(m):
+    """The 1839 sheet as a see-through layer, off until it is ticked. The picture is stored in the page."""
+    with open(SHEET_POINTS) as f:
+        bounds = json.load(f)["overlay_bounds"]
+    # Between the background and the lines, so the roads stay on top and can be clicked.
+    folium.map.CustomPane("old-map", z_index=350).add_to(m)
+    folium.raster_layers.ImageOverlay(
+        image=SHEET_IMAGE, bounds=bounds, opacity=0.65, pane="old-map", show=False, pixelated=False,
+        name="1839 Sandusky map (see-through)",
+        attribution="1839 map: Austin History Center, Austin Public Library, C00038").add_to(m)
+
+
 def build_interactive(mode):
     with open(TRAILS_PATH) as f:
         trails_gj = json.load(f)
@@ -424,6 +455,8 @@ def build_interactive(mode):
 
     m = folium.Map(location=[30.30, -97.80], zoom_start=11, tiles=None)
     folium.TileLayer(**BACKGROUND).add_to(m)
+    if mode == "overview":
+        add_old_map(m)
 
     if mode in ("trails", "overview"):
         trail_layer = folium.FeatureGroup(name="1839 trail alignments (Republic era)")

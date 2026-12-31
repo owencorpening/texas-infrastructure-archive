@@ -35,10 +35,10 @@ Both need only Python 3.10 or newer and no network. They run on every pull reque
 
 The check fails when a scan has no `provenance.json`, `url.txt` or `license.txt`, when those disagree, when an index page misses a map or a link doesn't open, or when a feature in `data/geojson/` is misshapen, outside Texas, listed twice or without a source. What only a person can settle, such as a license never confirmed at the source, it lists as "to look up" without failing.
 
-The tests that draw maps are skipped unless `geopandas`, `matplotlib` and `folium` are installed. Run them after changing a script:
+The tests that draw maps are skipped unless `geopandas`, `matplotlib` and `folium` are installed, and the one that warps the 1839 map unless `rasterio` and `pillow` are. Run them after changing a script:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install geopandas matplotlib folium
+python3 -m venv .venv && .venv/bin/pip install geopandas matplotlib folium rasterio pillow
 .venv/bin/python -m unittest discover -s tests
 ```
 

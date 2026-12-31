@@ -9,16 +9,110 @@
         "feature_type": "historic_trail",
         "era": "Republic of Texas",
         "map_source": "City of Austin and Vicinity (1839)",
-        "historical_alignment": "Approximate alignment with present-day Riverside Dr and Burleson Rd corridor",
-        "notes": "Approximate line digitized from the Sandusky map as a planning-grade route."
+        "map_label": "To Pilot Knob",
+        "confidence": "High that the map shows it and names it. Medium for the modern road.",
+        "historical_alignment": "Roughly Burnet Road north of about 45th Street",
+        "notes": "Leaves the north side of town, passes College Grove and runs north off the sheet. So this is not the Pilot Knob southeast of Austin; there is another about 54 km north, but the map doesn't say which it means. Positions on this sheet are off by about 400 m on average, up to 800 m."
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [-97.7431, 30.2672],
-          [-97.7268, 30.2454],
-          [-97.7039, 30.2155],
-          [-97.6800, 30.1600]
+          [
+            -97.74256,
+            30.2773
+          ],
+          [
+            -97.74312,
+            30.27979
+          ],
+          [
+            -97.74473,
+            30.28304
+          ],
+          [
+            -97.74501,
+            30.28526
+          ],
+          [
+            -97.74441,
+            30.28695
+          ],
+          [
+            -97.7444,
+            30.28891
+          ],
+          [
+            -97.74576,
+            30.29231
+          ],
+          [
+            -97.7458,
+            30.29468
+          ],
+          [
+            -97.74542,
+            30.297
+          ],
+          [
+            -97.7455,
+            30.29953
+          ],
+          [
+            -97.74492,
+            30.30411
+          ],
+          [
+            -97.74468,
+            30.30498
+          ],
+          [
+            -97.74429,
+            30.30755
+          ],
+          [
+            -97.74389,
+            30.31025
+          ],
+          [
+            -97.74312,
+            30.31271
+          ],
+          [
+            -97.7426,
+            30.31561
+          ],
+          [
+            -97.74212,
+            30.3165
+          ],
+          [
+            -97.74204,
+            30.31942
+          ],
+          [
+            -97.74166,
+            30.32088
+          ],
+          [
+            -97.74079,
+            30.32191
+          ],
+          [
+            -97.74017,
+            30.32523
+          ],
+          [
+            -97.73891,
+            30.32713
+          ],
+          [
+            -97.73778,
+            30.32942
+          ],
+          [
+            -97.73661,
+            30.33228
+          ]
         ]
       }
     },
@@ -29,16 +123,326 @@
         "feature_type": "historic_trail",
         "era": "Republic of Texas",
         "map_source": "City of Austin and Vicinity (1839)",
-        "historical_context": "Townsite departure route heading northeast toward the Manor and Brazos River corridor",
-        "notes": "Approximate line digitized from the Sandusky map as a planning-grade route."
+        "map_label": "To Nashville",
+        "confidence": "High that the map shows it and names it. No modern road is close enough along its length to name.",
+        "historical_context": "Townsite departure route heading northeast",
+        "notes": "Leaves the north side of town, crosses Waller Creek and runs northeast off the sheet. Positions on this sheet are off by about 400 m on average, up to 800 m."
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [-97.7200, 30.2850],
-          [-97.7065, 30.2965],
-          [-97.6890, 30.3085],
-          [-97.6700, 30.3200]
+          [
+            -97.74002,
+            30.27736
+          ],
+          [
+            -97.73845,
+            30.28049
+          ],
+          [
+            -97.73716,
+            30.28329
+          ],
+          [
+            -97.73458,
+            30.28707
+          ],
+          [
+            -97.73295,
+            30.28932
+          ],
+          [
+            -97.73043,
+            30.29168
+          ],
+          [
+            -97.72743,
+            30.29553
+          ],
+          [
+            -97.72467,
+            30.29948
+          ],
+          [
+            -97.72319,
+            30.30161
+          ],
+          [
+            -97.72035,
+            30.30532
+          ],
+          [
+            -97.7181,
+            30.30808
+          ],
+          [
+            -97.71638,
+            30.3095
+          ],
+          [
+            -97.71595,
+            30.31068
+          ],
+          [
+            -97.71536,
+            30.31151
+          ],
+          [
+            -97.71298,
+            30.31315
+          ],
+          [
+            -97.71225,
+            30.31419
+          ],
+          [
+            -97.71008,
+            30.31573
+          ],
+          [
+            -97.70766,
+            30.31696
+          ],
+          [
+            -97.70604,
+            30.3181
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Unlabeled road east",
+        "feature_type": "historic_trail",
+        "era": "Republic of Texas",
+        "map_source": "City of Austin and Vicinity (1839)",
+        "map_label": null,
+        "confidence": "High that the map shows it; it has no label. Medium for the modern road, and only for the western half.",
+        "historical_alignment": "Roughly East 7th Street for the first 2.5 km; nothing certain beyond",
+        "notes": "Leaves the east side of town and crosses the prairie north of the river to the edge of the sheet. Positions on this sheet are off by about 400 m on average, up to 800 m."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -97.73249,
+            30.26747
+          ],
+          [
+            -97.7316,
+            30.26745
+          ],
+          [
+            -97.73054,
+            30.26708
+          ],
+          [
+            -97.72843,
+            30.26622
+          ],
+          [
+            -97.72446,
+            30.2641
+          ],
+          [
+            -97.7206,
+            30.26301
+          ],
+          [
+            -97.71527,
+            30.26124
+          ],
+          [
+            -97.7111,
+            30.26066
+          ],
+          [
+            -97.70758,
+            30.26085
+          ],
+          [
+            -97.70503,
+            30.2613
+          ],
+          [
+            -97.70215,
+            30.26107
+          ],
+          [
+            -97.6983,
+            30.26057
+          ],
+          [
+            -97.69558,
+            30.26068
+          ],
+          [
+            -97.69153,
+            30.2599
+          ],
+          [
+            -97.68835,
+            30.25894
+          ],
+          [
+            -97.68585,
+            30.25809
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Unlabeled road southwest",
+        "feature_type": "historic_trail",
+        "era": "Republic of Texas",
+        "map_source": "City of Austin and Vicinity (1839)",
+        "map_label": null,
+        "confidence": "High that the map shows it; it has no label. Its crossing of the river is drawn faintly. No modern road is close enough along its length to name.",
+        "historical_context": "Ends at the house the map labels \"Barton's\", near today's Barton Springs",
+        "notes": "Leaves the southwest corner of town, follows the north bank, crosses the river at the rapids by way of an island, and loops south of a line of hills. Positions on this sheet are off by about 400 m on average, up to 800 m."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -97.74837,
+            30.26553
+          ],
+          [
+            -97.74883,
+            30.26528
+          ],
+          [
+            -97.74896,
+            30.26482
+          ],
+          [
+            -97.7489,
+            30.26407
+          ],
+          [
+            -97.74922,
+            30.26356
+          ],
+          [
+            -97.74994,
+            30.26325
+          ],
+          [
+            -97.75073,
+            30.26296
+          ],
+          [
+            -97.75159,
+            30.26303
+          ],
+          [
+            -97.75288,
+            30.26338
+          ],
+          [
+            -97.7547,
+            30.2641
+          ],
+          [
+            -97.75533,
+            30.26419
+          ],
+          [
+            -97.75581,
+            30.2639
+          ],
+          [
+            -97.75619,
+            30.26342
+          ],
+          [
+            -97.75702,
+            30.26341
+          ],
+          [
+            -97.75773,
+            30.26361
+          ],
+          [
+            -97.75825,
+            30.26327
+          ],
+          [
+            -97.75866,
+            30.2626
+          ],
+          [
+            -97.75986,
+            30.26153
+          ],
+          [
+            -97.76176,
+            30.26091
+          ],
+          [
+            -97.76416,
+            30.26105
+          ],
+          [
+            -97.76578,
+            30.26148
+          ],
+          [
+            -97.76612,
+            30.26131
+          ],
+          [
+            -97.76681,
+            30.26032
+          ],
+          [
+            -97.76829,
+            30.26049
+          ],
+          [
+            -97.76994,
+            30.26015
+          ],
+          [
+            -97.772,
+            30.26013
+          ],
+          [
+            -97.77317,
+            30.26055
+          ],
+          [
+            -97.77369,
+            30.26092
+          ],
+          [
+            -97.77386,
+            30.26199
+          ],
+          [
+            -97.77467,
+            30.26276
+          ],
+          [
+            -97.77453,
+            30.26335
+          ],
+          [
+            -97.77471,
+            30.26415
+          ],
+          [
+            -97.77409,
+            30.26478
+          ],
+          [
+            -97.77343,
+            30.26585
+          ]
         ]
       }
     }
