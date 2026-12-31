@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Generate a statewide map of Joe's Texas locations of interest, from
-data/geojson/joe_texas_locations.geojson (read-only), for Owen's genealogy /
-oral-history project.
+data/geojson/joe_texas_locations.geojson and joe_family_wagon_route.geojson
+(read-only), for Owen's genealogy / oral-history project.
 
 Writes static (PNG/SVG) and interactive (HTML) artifacts to outputs/maps/.
 
@@ -32,6 +32,9 @@ OUT_DIR = os.path.join(REPO, "outputs", "maps")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 JOE_PATH = os.path.join(DATA_DIR, "joe_texas_locations.geojson")
+ROUTE_PATH = os.path.join(DATA_DIR, "joe_family_wagon_route.geojson")
+ROUTE_COLOR = "#2b2b2b"
+ROUTE_LABEL = "Wagon trip to Fredericksburg (approximate)"
 
 # Background of the interactive maps. Not OpenStreetMap's own tiles: its tile policy requires a
 # Referer, which a page opened from disk doesn't send, so every tile came back as "Access blocked".
@@ -53,11 +56,13 @@ CATEGORY_COLORS = {
     "origin": "#8a5a2b",           # family-origin / roots locations
     "extended-family": "#2f6f4f",  # siblings / extended family
     "work": "#2c5f8a",             # work locations
+    "trip": ROUTE_COLOR,           # stops on the wagon trip
 }
 CATEGORY_LABELS = {
     "origin": "Family origin",
     "extended-family": "Extended family",
     "work": "Work",
+    "trip": "Wagon trip stop",
 }
 
 # Schematic Texas state outline (hand-placed vertices, WGS84 lon/lat).
@@ -85,13 +90,14 @@ def load_locations():
     return gdf
 
 
-# Six of the eleven locations cluster tightly around Austin/Bastrop County -- too close
+# Seven of the twelve locations cluster tightly around Austin/Bastrop County -- too close
 # together to label on a statewide map. They get a zoomed inset instead.
 AUSTIN_CLUSTER = {
     "Garfield, TX", "Govalle (Austin), TX", "Boggy Creek Farms area (Austin), TX",
     "Burleson Road (Austin), TX", "Bergstrom Air Force Base (Austin), TX", "Rosanky, TX",
+    "Oak Hill (Austin), TX",
 }
-INSET_BOUNDS_WGS84 = (-97.85, 29.80, -97.15, 30.35)  # lon_min, lat_min, lon_max, lat_max (padded)
+INSET_BOUNDS_WGS84 = (-97.95, 29.80, -97.15, 30.35)  # lon_min, lat_min, lon_max, lat_max (padded)
 
 
 # Manual nudges for labels that would otherwise collide in the tight Austin-area inset.
@@ -99,6 +105,7 @@ LABEL_OFFSETS = {
     "Bergstrom Air Force Base (Austin), TX": (10, 10),
     "Burleson Road (Austin), TX": (-95, -8),
     "Garfield, TX": (10, -16),
+    "Oak Hill (Austin), TX": (-30, -18),
 }
 
 
@@ -127,6 +134,8 @@ def build_static():
         ])], crs=WGS84,
     ).to_crs(UTM14N)
 
+    route_utm = gpd.read_file(ROUTE_PATH).to_crs(UTM14N)
+
     is_cluster = locs_utm["name"].isin(AUSTIN_CLUSTER)
     main_pts = locs_utm[~is_cluster]
     cluster_pts = locs_utm[is_cluster]
@@ -141,6 +150,8 @@ def build_static():
     outline_utm.plot(ax=ax, facecolor="#eae6da", edgecolor="#999999", linewidth=1.2, zorder=1)
     inset_box_utm.boundary.plot(ax=ax, color="#444444", linewidth=1.2, linestyle="--", zorder=3)
 
+    for panel in (ax, inset_ax):
+        route_utm.plot(ax=panel, color=ROUTE_COLOR, linewidth=1.8, linestyle="--", zorder=3)
     _plot_points(ax, main_pts, label=True)
     _plot_points(ax, cluster_pts, label=False, markersize=55)
     bx0, by0, bx1, by1 = inset_box_utm.total_bounds
@@ -168,19 +179,24 @@ def build_static():
         spine.set_linewidth(1.2)
     inset_ax.set_title("Austin area (detail)", fontsize=10, loc="left", color="#444444")
 
+    for panel in (ax, inset_ax):  # GeoPandas names the axes, which mean nothing here
+        panel.set_xlabel("")
+        panel.set_ylabel("")
+
     fig.text(0.025, 0.965, "Joe's Texas — Locations of Interest", fontsize=17,
               fontweight="bold", ha="left", va="top")
-    fig.text(0.025, 0.925, "Family origin, extended-family, and work locations from Owen's genealogy/oral-history project",
+    fig.text(0.025, 0.925, "Family origin, extended-family, and work locations, and a family wagon trip, from Owen's genealogy/oral-history project",
               fontsize=10, color="#555555", ha="left", va="top")
 
     legend_elems = [
         Line2D([0], [0], marker="o", color="none", markerfacecolor=c, markersize=10, label=CATEGORY_LABELS[cat])
         for cat, c in CATEGORY_COLORS.items()
-    ]
+    ] + [Line2D([0], [0], color=ROUTE_COLOR, linewidth=1.8, linestyle="--", label=ROUTE_LABEL)]
     ax.legend(handles=legend_elems, loc="lower left", fontsize=9, frameon=True, framealpha=0.9)
 
     fig.text(0.01, 0.012,
-             "Source: data/geojson/joe_texas_locations.geojson (oral history, Owen's genealogy interviews with Joe). "
+             "Source: data/geojson/joe_texas_locations.geojson and joe_family_wagon_route.geojson (oral history, Owen's genealogy interviews with Joe). "
+             "Wagon route traced on U.S. Geological Survey maps of 1894 to 1910; approximate. "
              "State outline is a schematic approximation, not a surveyed boundary.",
              fontsize=6.5, color="#777777", wrap=True)
 
@@ -196,6 +212,29 @@ def popup_html(props):
     return "<br>".join(lines)
 
 
+def route_popup(props):
+    return "<br>".join([
+        f"<b>{props.get('name', '')}</b>",
+        props.get("story", ""),
+        f"This part: about {props.get('miles', '')} miles. {props.get('trip_length', '')}",
+        f"<i>{props.get('notes', '')} Confidence: {props.get('confidence', '')}</i>",
+        f"Story: {props.get('source', '')}",
+        f"Line: <a href=\"{props.get('line_source_url', '')}\">{props.get('line_source', '')}</a>",
+    ])
+
+
+def add_wagon_route(m, show=True):
+    """The wagon trip as a layer. generate_output_maps.py uses it too."""
+    layer = folium.FeatureGroup(name=ROUTE_LABEL, show=show)
+    with open(ROUTE_PATH) as f:
+        legs = json.load(f)["features"]
+    for leg in legs:
+        folium.PolyLine([(lat, lon) for lon, lat in leg["geometry"]["coordinates"]], color=ROUTE_COLOR, weight=4, opacity=0.85,
+                        dash_array="10 6", popup=folium.Popup(route_popup(leg["properties"]), max_width=340, max_height=300)
+                        ).add_to(layer)
+    layer.add_to(m)
+
+
 def build_interactive():
     with open(JOE_PATH) as f:
         gj = json.load(f)
@@ -203,6 +242,7 @@ def build_interactive():
     m = folium.Map(location=[31.0, -99.5], zoom_start=6, tiles=None)
     folium.TileLayer(**BACKGROUND).add_to(m)
 
+    add_wagon_route(m)  # first, so the places lie on top
     for cat, color in CATEGORY_COLORS.items():
         layer = folium.FeatureGroup(name=CATEGORY_LABELS[cat])
         for feat in gj["features"]:

@@ -14,6 +14,16 @@ This folder holds vector spatial data derived from historical maps and infrastru
 - `colorado_river_modern.geojson` - Today's Colorado River and its lakes from Lake Buchanan to Austin, from TxGIO's Texas Rivers, Streams & Waterbodies (USGS data, CC0). To fetch it again: `.venv/bin/python scripts/fetch_river.py`
 - `el_camino_real_de_los_tejas.geojson` - The whole designated route of El Camino Real de los Tejas National Historic Trail, from the Rio Grande to Natchitoches, Louisiana, one feature for each county or parish. See the note below. To fetch it again: `.venv/bin/python scripts/fetch_camino_real.py`
 - `joe_texas_locations.geojson` - Texas locations of interest from Owen's genealogy/oral-history work with Joe (family origin, extended-family, and work locations)
+- `joe_family_wagon_route.geojson` - The wagon trip of Joe's father's family from near Rosanky by Austin, Oak Hill, Dripping Springs and Johnson City to Fredericksburg, as Joe told it to Owen, one feature for each part. **Approximate**; see the note below. To trace it again: `.venv/bin/python scripts/trace_joe_wagon_route.py`
+
+## Provenance: Joe's family wagon route
+
+- **Story:** Joe, oral history with Owen Corpening. Joe gave the places, not the roads, and no date
+- **Line:** traced on five U.S. Geological Survey maps at 1:125,000, from [TopoView](https://ngmdb.usgs.gov/topoview/): Flatonia (1901), Bastrop (1904), Austin (1910), Blanco (1894) and Fredericksburg (1894). They are public domain as works of the U.S. federal government, and carry their own coordinates. The archive's statewide maps are too small to show single roads
+- **How:** points picked by eye, with the line following the printed road between them, thinned to within about 20 m
+- **Unclear parts:** which way they left Rosanky; a stretch southwest of Bastrop that is only a dashed lane on the map; and the streets inside Austin. There the line takes the most direct mapped road. `confidence` has it for each part. The maps are years apart, and not known to be from the year of the trip
+- **Length:** `trip_length` adds the parts up and divides by 15 and 20 miles a day. It is a rough figure for this line, not something Joe said
+- **Oak Hill** is placed at the survey's benchmark in Oak Hill on the 1910 map. Joe didn't give the exact spot
 
 ## Provenance: El Camino Real de los Tejas
 

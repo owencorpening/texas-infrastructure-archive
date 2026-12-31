@@ -111,6 +111,7 @@
         "source": "Oral history, Owen's genealogy interviews with Joe"
       },
       "geometry": { "type": "Point", "coordinates": [-97.0910, 31.8046] }
-    }
+    },
+    {"type": "Feature", "properties": {"name": "Oak Hill (Austin), TX", "category": "trip", "note": "Overnight stop on the way to Fredericksburg, as Joe's mother remembered it: a mule-drawn wagon, probably four mules, needed rest here", "source": "Joe, oral history with Owen Corpening"}, "geometry": {"type": "Point", "coordinates": [-97.8662, 30.2342]}}
   ]
 }

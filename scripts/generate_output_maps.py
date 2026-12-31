@@ -3,7 +3,7 @@
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
 Reads 1839_austin_trails.geojson, colorado_river_dams.geojson, colorado_river_modern.geojson,
-el_camino_real_de_los_tejas.geojson, the four cattle trails and cattle_drive_markers.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+el_camino_real_de_los_tejas.geojson, the four cattle trails cattle_drive_markers.geojson and joe_family_wagon_route.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
 outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
@@ -23,6 +23,7 @@ Notes on the "modern reference" layer:
 import html
 import json
 import os
+import sys
 
 import geopandas as gpd
 import pandas as pd
@@ -31,6 +32,9 @@ import matplotlib.patheffects as pe
 from matplotlib.lines import Line2D
 from shapely.geometry import LineString, Point, box
 import folium
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from generate_joe_locations_map import add_wagon_route
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(REPO, "data", "geojson")
@@ -588,6 +592,9 @@ def build_interactive(mode):
                                  fill=True, fill_color=color, fill_opacity=0.95,
                                  popup=folium.Popup(dam_popup(feat["properties"]), max_width=320)).add_to(dam_layer)
         dam_layer.add_to(m)
+
+    if mode == "camino":
+        add_wagon_route(m, show=False)
 
     if mode in ("dams", "camino"):
         west, south, east, north = DAMS_FRAME if mode == "dams" else CAMINO_FRAME
