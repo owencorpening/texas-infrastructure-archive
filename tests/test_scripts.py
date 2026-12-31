@@ -4,6 +4,7 @@ Each runs on a temporary copy that holds only the scripts and a small made-up
 data file, so it can't lean on anything else in the repo.
 """
 
+import base64
 import importlib.util
 import json
 import os
@@ -53,28 +54,6 @@ sys.addaudithook(note)
 sys.argv = sys.argv[2:]
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
-
-# Stands in for GDAL. It never touches a path outside the temporary copy.
-FAKE_GDAL = """
-import os
-def own(path):
-    if not path.startswith(os.environ['TEST_COPY'] + os.sep):
-        raise SystemExit('outside the copy: ' + path)
-    return path
-class GCP:
-    def __init__(self, *a): pass
-def Open(path):
-    open(own(path), 'rb').close()
-    return path
-def Translate(path, src, **k): return path
-def WarpOptions(**k): return k
-def Warp(path, src, options=None):
-    with open(own(path), 'w') as f:
-        f.write('warped')
-    return path
-def Unlink(path): pass
-"""
-
 
 def snapshot(folder):
     return {p.relative_to(folder).as_posix(): p.read_bytes()
@@ -149,16 +128,20 @@ class Copy(unittest.TestCase):
         return done, new
 
 
+SHEET = "18390000_austin_sandusky_city-and-vicinity"
+NO_RASTER = [p for p in ("rasterio", "PIL") if importlib.util.find_spec(p) is None]
+
+
+@unittest.skipIf(NO_RASTER, f"needs {', '.join(NO_RASTER)}, not installed here")
 class Georeference(Copy):
     def test_it_stays_in_its_own_copy(self):
-        self.write("assets/maps/18390000_austin_sandusky_city-and-vicinity.jpg", "made up")
-        fake = self.home / "fake/osgeo"
-        fake.mkdir(parents=True)
-        (fake / "__init__.py").write_text("")
-        (fake / "gdal.py").write_text(FAKE_GDAL)
-        done, new = self.run_script("georeference_sandusky.py", fake.parent)
+        from PIL import Image
+        (self.copy / "assets/maps").mkdir(parents=True)
+        Image.new("L", (1500, 1692), 200).save(self.copy / f"assets/maps/{SHEET}.jpg")
+        done, new = self.run_script("georeference_sandusky.py")
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(list(new), ["outputs/georeferenced/18390000_austin_sandusky_city-and-vicinity_georef.tif"])
+        self.assertEqual(sorted(new), [f"outputs/gcp/{SHEET}_gcp.json", f"outputs/georeferenced/{SHEET}_georef.tif",
+                                       f"outputs/georeferenced/{SHEET}_overlay.webp"])
 
 
 @unittest.skipIf(MISSING, f"needs {', '.join(MISSING)}, not installed here")
@@ -178,6 +161,10 @@ class Drawing(Copy):
         return drawn
 
     def test_trails_and_dams(self):
+        self.write(f"outputs/gcp/{SHEET}_gcp.json", json.dumps({"overlay_bounds": [[30.21, -97.81], [30.36, -97.64]]}))
+        picture = self.copy / f"outputs/georeferenced/{SHEET}_overlay.webp"
+        picture.parent.mkdir(parents=True)
+        picture.write_bytes(b"made-up picture")
         self.write("data/geojson/1839_austin_trails.geojson", collection(
             ({"name": "Made-up Road", "era": "Republic of Texas"}, "LineString",
              [[-97.71, 30.21], [-97.69, 30.25], [-97.66, 30.27]])))
@@ -199,6 +186,15 @@ class Drawing(Copy):
             drawn = self.holds(new, "austin_infrastructure_overview", {**road, **dams})
             self.assertIn("Dam year", drawn)
             self.assertIn("1839 trail alignment", drawn)
+        with self.subTest("the 1839 map is in the overview alone, and off at first"):
+            pages = {k: v.decode() for k, v in new.items() if k.endswith(".html")}
+            stored = "data:image/webp;base64," + base64.b64encode(b"made-up picture").decode()
+            self.assertEqual([k for k, page in pages.items() if stored in page],
+                             ["outputs/maps/austin_infrastructure_overview.html"])
+            page = pages["outputs/maps/austin_infrastructure_overview.html"]
+            layer = re.search(r"var (image_overlay_\w+) = L\.imageOverlay", page)[1]
+            self.assertIn(f'"1839 Sandusky map (see-through)" : {layer}', page)
+            self.assertNotIn(f"{layer}.addTo(", page)
         for name in ("1839_austin_trails_overlay", "austin_infrastructure_overview"):
             with self.subTest("the map says that the river is today's", name=name):
                 drawn = " ".join(json.loads((self.home / f"{name}.svg.json").read_text()))

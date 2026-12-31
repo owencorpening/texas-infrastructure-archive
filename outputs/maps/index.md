@@ -12,9 +12,9 @@ regenerate its files after any edit to the source GeoJSON.
 
 | File | Description | Source data |
 |---|---|---|
-| `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville) over today's river and approximate modern roads | `1839_austin_trails.geojson`, `colorado_river_modern.geojson` |
+| `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville, and two roads the map gives no name) over today's river and approximate modern roads | `1839_austin_trails.geojson`, `colorado_river_modern.geojson` |
 | `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Buchanan and Inks 1938; Tom Miller 1940; Mansfield 1942; Alvin Wirtz and Max Starcke 1951; Longhorn 1960) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
-| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview. The PNG and SVG show the dams around Austin; the HTML has all of them | All three files above |
+| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering both datasets for a single historical-infrastructure overview. The HTML can also show the 1839 Sandusky map itself, see-through; tick it in the list at the top right. The PNG and SVG show the dams around Austin; the HTML has all of them | All three files above |
 | `joe_texas_locations.{png,svg,html}` | Statewide map (with a zoomed Austin-area inset) of locations from Owen's genealogy/oral-history project with Joe — family origin, extended-family, and work locations | `data/geojson/joe_texas_locations.geojson` |
 
 `joe_texas_locations.*` is personal/biographical content about a real person (Joe, a
@@ -32,6 +32,12 @@ infrastructure-archive subject matter otherwise covered here.
   roads against this shoreline. The interactive maps show the river of their own background map.
   Until 2026-12-25 the river was a line of nine points placed by hand, up to 6.8 km from the real
   course at the bend below Mansfield Dam.
+- **1839 map and roads**: `scripts/georeference_sandusky.py` fits the Sandusky map to today's coordinates
+  with nine control points, and is off by 376 m at them (root mean square), from 71 to 783 m. Each point's
+  error is in `outputs/gcp/`. The sheet is turned and scaled but not bent, so these errors stay visible: the 1839
+  drawing puts the creek mouths and the street grid in slightly wrong places. Don't read the roads as
+  exact. Until 2026-12-30 the Road to Pilot Knob was drawn southeast, toward the Pilot Knob near
+  the airport; the map has it going **north**. The top of the sheet is not north but about 30 degrees east of it.
 - **Dam points**: each dam is where the National Inventory of Dams puts it, 16 m or less from the
   river line. Until 2026-12-26 the points of Tom Miller Dam and Mansfield Dam had no source and were 430 to
   480 m off, and Mansfield Dam was dated 1941 instead of 1942. Data.gov lists the inventory's data as
