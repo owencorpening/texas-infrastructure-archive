@@ -14,8 +14,8 @@ regenerate its files after any edit to the source GeoJSON.
 |---|---|---|
 | `1839_austin_trails_overlay.{png,svg,html}` | 1839 Republic-era trail alignments (Road to Pilot Knob, Road to Nashville, and two roads the map gives no name) over today's river and approximate modern roads | `1839_austin_trails.geojson`, `colorado_river_modern.geojson` |
 | `colorado_river_dams_timeline.{png,svg,html}` | Colorado River dam points colored/labeled by construction era, with a timeline strip (Austin Dam 1893, failed 1900; Buchanan and Inks 1938; Tom Miller 1940; Mansfield 1942; Alvin Wirtz and Max Starcke 1951; Longhorn 1960) | `colorado_river_dams.geojson`, `colorado_river_modern.geojson` |
-| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering the trails, El Camino Real de los Tejas and the dams for a single historical-infrastructure overview. The HTML can also show the 1839 Sandusky map itself, see-through; tick it in the list at the top right. The PNG and SVG show the dams around Austin; the HTML has all of them | `1839_austin_trails.geojson`, `colorado_river_dams.geojson`, `colorado_river_modern.geojson`, `el_camino_real_de_los_tejas.geojson` |
-| `el_camino_real_central_texas.html` | El Camino Real de los Tejas National Historic Trail, opened on the stretch from Austin to San Marcos; the whole trail is in it. The 1839 roads and the dams can be ticked on in the list at the top right | `el_camino_real_de_los_tejas.geojson`, `1839_austin_trails.geojson`, `colorado_river_dams.geojson` |
+| `austin_infrastructure_overview.{png,svg,html}` | Combined map layering the trails, El Camino Real de los Tejas, the Chisholm Trail and the dams for a single historical-infrastructure overview. The HTML can also show the 1839 Sandusky map itself, see-through; tick it in the list at the top right. The PNG and SVG show the dams around Austin; the HTML has all of them | `1839_austin_trails.geojson`, `colorado_river_dams.geojson`, `colorado_river_modern.geojson`, `el_camino_real_de_los_tejas.geojson`, `chisholm_trail.geojson` |
+| `el_camino_real_central_texas.html` | El Camino Real de los Tejas National Historic Trail and the Texas part of the Chisholm Trail (approximate, dashed), opened on the stretch from Austin to San Marcos; both are in it whole. The 1839 roads and the dams can be ticked on in the list at the top right | `el_camino_real_de_los_tejas.geojson`, `chisholm_trail.geojson`, `1839_austin_trails.geojson`, `colorado_river_dams.geojson` |
 | `joe_texas_locations.{png,svg,html}` | Statewide map (with a zoomed Austin-area inset) of locations from Owen's genealogy/oral-history project with Joe — family origin, extended-family, and work locations | `data/geojson/joe_texas_locations.geojson` |
 
 `joe_texas_locations.*` is personal/biographical content about a real person (Joe, a
@@ -42,6 +42,9 @@ infrastructure-archive subject matter otherwise covered here.
 - **El Camino Real**: the route as the National Park Service designated it, drawn at 1:100,000 before it was
   checked on the ground. It doesn't always follow the historic road, so don't zoom in to find the old road by it. Much of it
   crosses private land. Source, license and changes are in `data/geojson/README.md`.
+- **Chisholm Trail**: from the National Park Service's feasibility study, drawn at about 1:975,744, where 1 mm is
+  about 1 km. It shows which way the herds went, not which road or field they crossed; that's why it is dashed. Zoomed in,
+  don't read anything into its exact place. Source, license and changes are in `data/geojson/README.md`.
 - **Dam points**: each dam is where the National Inventory of Dams puts it, 16 m or less from the
   river line. Until 2026-12-26 the points of Tom Miller Dam and Mansfield Dam had no source and were 430 to
   480 m off, and Mansfield Dam was dated 1941 instead of 1942. Data.gov lists the inventory's data as

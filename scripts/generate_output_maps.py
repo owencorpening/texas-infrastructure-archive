@@ -2,8 +2,8 @@
 """
 Generate map artifacts from data/geojson/ for the Texas Infrastructure Archive.
 
-Reads 1839_austin_trails.geojson, colorado_river_dams.geojson, colorado_river_modern.geojson
-and el_camino_real_de_los_tejas.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
+Reads 1839_austin_trails.geojson, colorado_river_dams.geojson, colorado_river_modern.geojson,
+el_camino_real_de_los_tejas.geojson and chisholm_trail.geojson in data/geojson/, and the 1839 map warped by georeference_sandusky.py (all read-only), and writes static (PNG/SVG) and interactive (HTML) map artifacts to
 outputs/maps/. Needs no network.
 
 Notes on the "modern reference" layer:
@@ -40,6 +40,7 @@ TRAILS_PATH = os.path.join(DATA_DIR, "1839_austin_trails.geojson")
 DAMS_PATH = os.path.join(DATA_DIR, "colorado_river_dams.geojson")
 WATER_PATH = os.path.join(DATA_DIR, "colorado_river_modern.geojson")
 CAMINO_PATH = os.path.join(DATA_DIR, "el_camino_real_de_los_tejas.geojson")
+CHISHOLM_PATH = os.path.join(DATA_DIR, "chisholm_trail.geojson")
 
 # The 1839 sheet on today's coordinates, from scripts/georeference_sandusky.py.
 SHEET = "18390000_austin_sandusky_city-and-vicinity"
@@ -69,6 +70,8 @@ CAMINO_FRAME = (-97.99, 29.83, -97.63, 30.31)  # Austin to San Marcos
 
 CAMINO_COLOR = "#c2188f"
 CAMINO_LABEL = "El Camino Real de los Tejas (National Park Service route)"
+CHISHOLM_COLOR = "#e87500"  # dashed, since the line is so rough
+CHISHOLM_LABEL = "Chisholm Trail (approximate, National Park Service study)"
 
 WATER_COLOR = "#a9cbe0"
 WATER_LABEL = "Colorado River and lakes today (modern course)"
@@ -356,10 +359,11 @@ def build_overview_map():
                     color=ERA_COLORS["Republic of Texas"], xytext=offset, textcoords="offset points", ha=side,
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")], zorder=5)
 
-    camino = load(CAMINO_PATH).clip(box(*FRAME)).to_crs(UTM14N)
-    if not camino.empty:
-        camino.plot(ax=ax, color=CAMINO_COLOR, linewidth=2.2, zorder=3.5,
-                    path_effects=[pe.withStroke(linewidth=4, foreground="white")])
+    for path, color, dashes in ((CAMINO_PATH, CAMINO_COLOR, "solid"), (CHISHOLM_PATH, CHISHOLM_COLOR, (0, (4, 1.5)))):
+        route = load(path).clip(box(*FRAME)).to_crs(UTM14N)
+        if not route.empty:
+            route.plot(ax=ax, color=color, linewidth=2.2, linestyle=dashes, zorder=3.5,
+                       path_effects=[pe.withStroke(linewidth=4, foreground="white")])
 
     offsets = {"Austin Dam (1893-1900)": (-1400, 1700), "Tom Miller Dam": (-3200, -1700), "Longhorn Dam": (2600, -1500)}
     for _, row in dams.iterrows():
@@ -382,11 +386,12 @@ def build_overview_map():
                     path_effects=[pe.withStroke(linewidth=2.5, foreground="white")], zorder=6)
 
     style_axes(fig, ax, "Austin-Area Historical Infrastructure Overview",
-               f"1839 Republic-era trails, El Camino Real de los Tejas and Colorado River dams ({dams['construction_year'].min()}–{dams['construction_year'].max()}) in shared context")
+               f"1839 Republic-era trails, El Camino Real de los Tejas, the Chisholm Trail and Colorado River dams ({dams['construction_year'].min()}–{dams['construction_year'].max()}) in shared context")
 
     legend_elems = [
         Line2D([0], [0], color=ERA_COLORS["Republic of Texas"], lw=3, label="1839 trail alignment"),
         Line2D([0], [0], color=CAMINO_COLOR, lw=2.2, label=CAMINO_LABEL),
+        Line2D([0], [0], color=CHISHOLM_COLOR, lw=2.2, linestyle=(0, (4, 1.5)), label=CHISHOLM_LABEL),
         Line2D([0], [0], marker="s", color="none", markerfacecolor="#555555", markersize=9, label="Dam (color = construction year, see below)"),
         Line2D([0], [0], color="#c2c2c2", lw=1.3, linestyle=(0, (5, 2)), label="Modern road corridor (schematic)"),
         Line2D([0], [0], color=WATER_COLOR, lw=6, label=WATER_LABEL),
@@ -400,8 +405,8 @@ def build_overview_map():
     ax.add_artist(main_legend)
 
     add_scalebar_and_north(ax)
-    footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, data/geojson/colorado_river_dams.geojson, data/geojson/el_camino_real_de_los_tejas.geojson. " + WATER_NOTE
-           + "Roads are approximate, not surveyed. See outputs/maps/index.md.")
+    footer(fig, "Sources: data/geojson/1839_austin_trails.geojson, colorado_river_dams.geojson, el_camino_real_de_los_tejas.geojson, "
+           "chisholm_trail.geojson. " + WATER_NOTE + "Roads and trails are approximate, not surveyed. See outputs/maps/index.md.")
 
     fig.subplots_adjust(left=0.03, right=0.97, top=0.83, bottom=0.06)
     fig.savefig(os.path.join(OUT_DIR, "austin_infrastructure_overview.png"), dpi=200, facecolor="white")
@@ -446,7 +451,7 @@ def dam_popup(props):
     return "<br>".join(lines)
 
 
-def camino_popup(props):
+def route_popup(props):
     return "<br>".join([
         f"<b>{props.get('name','')}</b>",
         props.get("trail", ""),
@@ -455,16 +460,16 @@ def camino_popup(props):
     ])
 
 
-def add_camino(m):
-    """The whole trail, on at first. Lines are stored as (longitude, latitude), Leaflet wants them the other way."""
-    layer = folium.FeatureGroup(name=CAMINO_LABEL)
-    with open(CAMINO_PATH) as f:
+def add_route(m, path, name, color, dashes=None):
+    """A whole trail, on at first. Lines are stored as (longitude, latitude), Leaflet wants them the other way."""
+    layer = folium.FeatureGroup(name=name)
+    with open(path) as f:
         features = json.load(f)["features"]
     for feat in features:
         shape = feat["geometry"]
         lines = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
-        folium.PolyLine([[(lat, lon) for lon, lat in line] for line in lines], color=CAMINO_COLOR, weight=4, opacity=0.85,
-                        popup=folium.Popup(camino_popup(feat["properties"]), max_width=320)).add_to(layer)
+        folium.PolyLine([[(lat, lon) for lon, lat in line] for line in lines], color=color, weight=4, opacity=0.85,
+                        dash_array=dashes, popup=folium.Popup(route_popup(feat["properties"]), max_width=320)).add_to(layer)
     layer.add_to(m)
 
 
@@ -491,9 +496,10 @@ def build_interactive(mode):
     if mode == "overview":
         add_old_map(m)
     if mode in ("overview", "camino"):
-        add_camino(m)
+        add_route(m, CAMINO_PATH, CAMINO_LABEL, CAMINO_COLOR)
+        add_route(m, CHISHOLM_PATH, CHISHOLM_LABEL, CHISHOLM_COLOR, "10 6")
 
-    # On the trail's own map the other layers are off until they are ticked.
+    # On the two trails' own map the other layers are off until they are ticked.
     others = mode != "camino"
     if mode in ("trails", "overview", "camino"):
         trail_layer = folium.FeatureGroup(name="1839 trail alignments (Republic era)", show=others)
@@ -524,7 +530,7 @@ def build_interactive(mode):
         "trails": "1839 Republic-Era Trails, Austin & Vicinity",
         "dams": "Colorado River Dams, Lake Buchanan to Austin — Construction Timeline",
         "overview": "Austin-Area Historical Infrastructure Overview",
-        "camino": "El Camino Real de los Tejas, Austin to San Marcos",
+        "camino": "El Camino Real and the Chisholm Trail, Austin to San Marcos",
     }
     title_html = f'''
     <div style="position: fixed; top: 10px; left: 60px; z-index: 9999;
